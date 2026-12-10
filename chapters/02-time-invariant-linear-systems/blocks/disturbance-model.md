@@ -10,7 +10,7 @@ The first representation is
 
 $$
 y(t)=G(q)u(t)+v(t),
-\tag{2.8}
+\qquad\text{(2.8)}
 $$
 
 where $v(t)$ collects effects that are not explained by the measured input.
@@ -27,7 +27,7 @@ A useful stochastic description of the disturbance is
 
 $$
 v(t)=\sum_{k=0}^{\infty}h(k)e(t-k).
-\tag{2.9}
+\qquad\text{(2.9)}
 $$
 
 where $e(t)$ is a sequence of independent random variables with zero mean and
@@ -36,14 +36,14 @@ disturbance filter is
 
 $$
 H(q)=\sum_{k=0}^{\infty}h(k)q^{-k}.
-\tag{2.18}
+\qquad\text{(2.18)}
 $$
 
 For normalization, Ljung usually chooses the filter to be monic:
 
 $$
 h(0)=1.
-\tag{2.31}
+\qquad\text{(2.31)}
 $$
 
 This does not restrict the disturbance model because a scale factor can be
@@ -53,7 +53,7 @@ Combining the deterministic and stochastic parts gives the basic model
 
 $$
 y(t)=G(q)u(t)+H(q)e(t).
-\tag{2.20}
+\qquad\text{(2.20)}
 $$
 
 The Chapter 2 summary writes the same model as equation (2.97).
@@ -63,7 +63,7 @@ The Chapter 2 summary writes the same model as equation (2.97).
 For a zero-mean white noise sequence,
 
 $$
-E[e(t)e(t-r)]=λ\,δ(r),
+E[e(t)e(t-r)]=λ\thinspace δ(r),
 $$
 
 where $δ(r)$ is one for $r=0$ and zero otherwise. The filtered disturbance
@@ -72,7 +72,7 @@ has covariance
 $$
 R_v(r)=E[v(t)v(t-r)]
       =λ\sum_{k=0}^{\infty}h(k)h(k-r),
-\tag{2.13}
+\qquad\text{(2.13)}
 $$
 
 with $h(k)=0$ for $k<0$. Equation (2.14) defines this quantity as the
@@ -93,14 +93,14 @@ $H(e^{iω})$ produces colored noise.
 
 ## 5. Conceptual block
 
-~~~mermaid
+```mermaid
 flowchart LR
     U["Input u(t)"] --> G["Process G(q)"]
     E["White noise e(t)"] --> H["Disturbance filter H(q)"]
     G --> S["Add y(t)"]
     H --> S
     S --> Y["Output y(t)"]
-~~~
+```
 
 The two paths should not be confused: $G(q)$ maps the measured input to the
 output, whereas $H(q)$ maps the unmeasured innovation to the disturbance.

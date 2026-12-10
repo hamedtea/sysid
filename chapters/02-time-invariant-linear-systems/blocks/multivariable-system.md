@@ -12,7 +12,7 @@ multivariable model is
 
 $$
 y(t)=G(q)u(t)+H(q)e(t),
-\tag{2.90}
+\qquad\text{(2.90)}
 $$
 
 where
@@ -47,7 +47,7 @@ Frobenius norm
 $$
 \lVert A\rVert_F
 =\left(\sum_{i,j}|A_{ij}|^2\right)^{1/2}
-\tag{2.91}
+\qquad\text{(2.91)}
 $$
 
 and defines stability by
@@ -64,14 +64,14 @@ For a vector signal $s(t)$, the covariance matrix at lag $r$ is
 
 $$
 R_s(r)=E\left[s(t)s(t-r)^{T}\right].
-\tag{2.92}
+\qquad\text{(2.92)}
 $$
 
 For two vector signals $s(t)$ and $w(t)$, define the cross-covariance
 
 $$
 R_{sw}(r)=E\left[s(t)w(t-r)^{T}\right].
-\tag{2.93}
+\qquad\text{(2.93)}
 $$
 
 Their spectra are matrix Fourier transforms. The transpose at negative
@@ -84,7 +84,7 @@ If $s(t)=G(q)w(t)$, Theorem 2.2 becomes
 $$
 Φ_s(ω)
 =G(e^{iω})Φ_w(ω)G^{T}(e^{-iω}).
-\tag{2.94}
+\qquad\text{(2.94)}
 $$
 
 For the disturbed model, the corresponding output spectrum is
@@ -93,7 +93,7 @@ $$
 Φ_y(ω)
 =G(e^{iω})Φ_u(ω)G^{T}(e^{-iω})
  +H(e^{iω})ΛH^{T}(e^{-iω}),
-\tag{2.96}
+\qquad\text{(2.96)}
 $$
 
 when the input and innovation are uncorrelated. If they are correlated, the
@@ -111,14 +111,14 @@ Consequently, $Φ_y(ω)$ is Hermitian and positive semidefinite.
 
 ## 5. Conceptual block
 
-~~~mermaid
+```mermaid
 flowchart LR
     U["Vector input u(t)"] --> G["Matrix G(q)"]
     E["Vector innovation e(t)"] --> H["Matrix H(q)"]
     G --> S["Vector sum"]
     H --> S
     S --> Y["Vector output y(t)"]
-~~~
+```
 
 Each input-output channel is represented by one entry of $G(q)$, while the
 disturbance channels are represented by $H(q)$.

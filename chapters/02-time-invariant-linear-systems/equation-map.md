@@ -1,4 +1,4 @@
-# Chapter 2: Equation Map
+# Chapter 2 Equation Map
 
 This file organizes the principal equations of Chapter 2 in the 1999 edition
 of Ljung's *System Identification: Theory for the User*. The equations are
@@ -27,8 +27,8 @@ For a causal linear time-invariant system,
 $$
 y(t)
 =
-\int_{-\infty}^{t}
-g(\tau)u(t-\tau)\,d\tau.
+\int_{0}^{\infty}
+g(\tau)u(t-\tau)\thinspace d\tau.
 $$
 
 The impulse response $g(\tau)$ completely characterizes the system.
@@ -40,8 +40,8 @@ At sampling instants $t=kT$,
 $$
 y(kT)
 =
-\int_{-\infty}^{kT}
-g(\tau)u(kT-\tau)\,d\tau.
+\int_{0}^{\infty}
+g(\tau)u(kT-\tau)\thinspace d\tau.
 $$
 
 For a zero-order-hold input,
@@ -57,7 +57,7 @@ define the sampled impulse response
 $$
 g_T(\ell)
 =
-\int_{(\ell-1)T}^{\ell T}g(\tau)\,d\tau.
+\int_{(\ell-1)T}^{\ell T}g(\tau)\thinspace d\tau.
 $$
 
 Then
@@ -391,7 +391,7 @@ R_s(\tau)
 =
 \frac{1}{2\pi}
 \int_{-\pi}^{\pi}
-\Phi_s(\omega)e^{\mathrm{i}\omega\tau}\,d\omega.
+\Phi_s(\omega)e^{\mathrm{i}\omega\tau}\thinspace d\omega.
 $$
 
 ## 5. Spectral examples and filtering theorems

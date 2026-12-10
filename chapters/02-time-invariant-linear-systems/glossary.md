@@ -87,8 +87,8 @@ The equation details are collected in
 | Cross-spectrum | Fourier transform of the cross-covariance. | $\Phi_{su}(\omega)=\sum_{\tau}R_{su}(\tau)e^{-\mathrm{i}\omega\tau}$. | Equation (2.64) |
 | Inverse spectral relation | Recovers covariance from the spectrum. | $R_s(\tau)=\frac{1}{2\pi}\int_{-\pi}^{\pi}\Phi_s(\omega)e^{\mathrm{i}\omega\tau}d\omega$. | Equation (2.65) |
 | Spectral line | A Dirac-delta peak in the spectrum of a periodic or sinusoidal signal. | Peaks at harmonic frequencies. | Equations (2.67)-(2.69) |
-| Cospectrum | The real part of a cross-spectrum. | $\operatorname{Re}\Phi_{su}(\omega)$. | Cross-spectral analysis |
-| Quadrature spectrum | The imaginary part of a cross-spectrum. | $\operatorname{Im}\Phi_{su}(\omega)$. | Cross-spectral analysis |
+| Cospectrum | The real part of a cross-spectrum. | $\mathrm{Re}\Phi_{su}(\omega)$. | Cross-spectral analysis |
+| Quadrature spectrum | The imaginary part of a cross-spectrum. | $\mathrm{Im}\Phi_{su}(\omega)$. | Cross-spectral analysis |
 | Amplitude spectrum | The magnitude of a cross-spectrum. | $\left|\Phi_{su}(\omega)\right|$. | Cross-spectral analysis |
 | Phase spectrum | The phase of a cross-spectrum. | $\arg\Phi_{su}(\omega)$. | Cross-spectral analysis |
 | Second-order properties | Mean, covariance, and related spectral quantities. | Spectra do not determine the full probability distribution. | Section 2.3 |
