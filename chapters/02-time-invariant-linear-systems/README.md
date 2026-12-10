@@ -20,9 +20,9 @@ The central goal is to move between four views of a system:
 
 The main system representation is
 
-$$
+```math
 y(t)=G(q)u(t)+H(q)e(t).
-$$
+```
 
 Here, $G(q)$ describes the input-output dynamics and $H(q)e(t)$ describes
 additive disturbances.
@@ -101,9 +101,9 @@ matrices, covariance matrices, and spectral-density matrices.
 
 The chapter concludes with the basic representation
 
-$$
+```math
 y(t)=G(q)u(t)+H(q)e(t).
-$$
+```
 
 ## Central concept map
 
@@ -112,7 +112,7 @@ The relationships between the main ideas are shown in
 
 The central chain is
 
-$$
+```math
 g(k)
 \longrightarrow
 G(q)
@@ -122,7 +122,7 @@ G(e^{\mathrm{i}\omega})
 \Phi_s(\omega)
 \longrightarrow
 \text{periodogram and identification}.
-$$
+```
 
 ## Key equations
 
@@ -130,23 +130,23 @@ $$
 
 Equation (2.6) gives the discrete-time impulse-response model:
 
-$$
+```math
 y(t)=\sum_{k=1}^{\infty}g(k)u(t-k).
-$$
+```
 
 The transfer operators are
 
-$$
+```math
 G(q)=\sum_{k=1}^{\infty}g(k)q^{-k},
 \qquad
 H(q)=\sum_{k=0}^{\infty}h(k)q^{-k}.
-$$
+```
 
 The noise model is usually normalized as monic:
 
-$$
+```math
 h(0)=1.
-$$
+```
 
 These are equations (2.16), (2.18), and (2.31).
 
@@ -154,41 +154,41 @@ These are equations (2.16), (2.18), and (2.31).
 
 For $u(t)=\cos(\omega t)$,
 
-$$
+```math
 y(t)=
 \left|G(e^{\mathrm{i}\omega})\right|
 \cos\left(
 \omega t+\arg G(e^{\mathrm{i}\omega})
 \right).
-$$
+```
 
 This is equation (2.33).
 
 ### Finite Fourier transform and periodogram
 
-$$
+```math
 U_N(\omega)
 =
 \frac{1}{\sqrt{N}}
 \sum_{t=1}^{N}u(t)e^{-\mathrm{i}\omega t}.
-$$
+```
 
 The periodogram is
 
-$$
+```math
 I_N(\omega)=\frac{1}{N}\left|U_N(\omega)\right|^2.
-$$
+```
 
 These are equations (2.37) and (2.43).
 
 Parseval's relation provides an energy check:
 
-$$
+```math
 \sum_{t=1}^{N}\left|u(t)\right|^2
 =
 \sum_{k=1}^{N}
 \left|U_N\left(\frac{2\pi k}{N}\right)\right|^2.
-$$
+```
 
 This is equation (2.44).
 
@@ -196,49 +196,49 @@ This is equation (2.44).
 
 For a quasi-stationary signal,
 
-$$
+```math
 \Phi_s(\omega)
 =
 \sum_{\tau=-\infty}^{\infty}
 R_s(\tau)e^{-\mathrm{i}\omega\tau}.
-$$
+```
 
 This is equation (2.63).
 
 For filtered white noise,
 
-$$
+```math
 v(t)=H(q)e(t)
 \quad\Longrightarrow\quad
 \Phi_v(\omega)
 =
 \lambda\left|H(e^{\mathrm{i}\omega})\right|^2.
-$$
+```
 
 This is equation (2.70).
 
 The general filtering theorem is
 
-$$
+```math
 s(t)=G(q)w(t)
 \quad\Longrightarrow\quad
 \Phi_s(\omega)
 =
 \left|G(e^{\mathrm{i}\omega})\right|^2
 \Phi_w(\omega).
-$$
+```
 
 This is the result of equations (2.78)--(2.79).
 
 For the disturbed input-output model,
 
-$$
+```math
 \Phi_y(\omega)
 =
 \left|G(e^{\mathrm{i}\omega})\right|^2\Phi_u(\omega)
 +
 \lambda\left|H(e^{\mathrm{i}\omega})\right|^2.
-$$
+```
 
 This is equation (2.82).
 

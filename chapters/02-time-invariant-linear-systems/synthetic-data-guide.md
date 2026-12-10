@@ -19,21 +19,21 @@ Every synthetic experiment should connect:
 
 The basic model is
 
-$$
+```math
 y(t)=G(q)u(t)+H(q)e(t).
-$$
+```
 
 The clean and disturbed outputs are
 
-$$
+```math
 y_0(t)=G(q)u(t),
-$$
+```
 
-$$
+```math
 y(t)=y_0(t)+v(t),
 \qquad
 v(t)=H(q)e(t).
-$$
+```
 
 ## 2. Reproducibility rules
 
@@ -48,7 +48,7 @@ Every synthetic script must:
 
 The default configuration is
 
-$$
+```math
 N=4096,
 \qquad
 T=1,
@@ -56,7 +56,7 @@ T=1,
 N_{burn}=1000,
 \qquad
 \text{seed}=42.
-$$
+```
 
 The burn-in samples are generated but discarded before analysis so that the
 filtered noise is not dominated by an artificial zero initial condition.
@@ -65,40 +65,40 @@ filtered noise is not dominated by an artificial zero initial condition.
 
 The standard synthetic system is
 
-$$
+```math
 G(q)
 =
 \frac{0.8q^{-1}}{1-0.6q^{-1}},
-$$
+```
 
 with disturbance model
 
-$$
+```math
 H(q)
 =
 \frac{1}{1-0.7q^{-1}}.
-$$
+```
 
 The poles are $0.6$ and $0.7$, so both filters are stable. The noise model is
 monic because its zero-lag coefficient is $h(0)=1$.
 
 Let
 
-$$
+```math
 e(t)\sim\mathcal{N}(0,\lambda),
 \qquad
 \lambda=0.25.
-$$
+```
 
 The output is
 
-$$
+```math
 y(t)
 =
 \frac{0.8q^{-1}}{1-0.6q^{-1}}u(t)
 +
 \frac{1}{1-0.7q^{-1}}e(t).
-$$
+```
 
 ## 4. Input signals
 
@@ -112,9 +112,9 @@ $$
 
 For sinusoidal experiments, choose a DFT-grid frequency:
 
-$$
+```math
 \omega_0=\frac{2\pi r}{N},
-$$
+```
 
 where $r$ is an integer. This prevents spectral leakage in the ideal finite
 record experiment.
@@ -130,21 +130,21 @@ e = np.sqrt(lambda_e) * rng.standard_normal(N_total)
 
 The filtered disturbance is then generated from
 
-$$
+```math
 v(t)=H(q)e(t).
-$$
+```
 
 For the canonical first-order noise model,
 
-$$
+```math
 H(q)=\frac{1}{1-0.7q^{-1}},
-$$
+```
 
 the difference equation is
 
-$$
+```math
 v(t)=0.7v(t-1)+e(t).
-$$
+```
 
 ## 6. Data-generation workflow
 
@@ -164,9 +164,9 @@ Each synthetic experiment should:
 
 The saved arrays should use the names
 
-$$
+```math
 t,quad u,quad e,quad v,quad y_0,quad y.
-$$
+```
 
 ## 7. Simulation map
 
@@ -195,21 +195,21 @@ For a stable system, it should decay toward zero.
 After transients have decayed, estimate the output amplitude and phase. They
 should agree with
 
-$$
+```math
 \left|G(e^{\mathrm{i}\omega_0})\right|
-$$
+```
 
 and
 
-$$
+```math
 \arg G(e^{\mathrm{i}\omega_0}).
-$$
+```
 
 ### Parseval
 
 The relative energy error should be close to numerical precision:
 
-$$
+```math
 \epsilon_{Parseval}
 =
 \frac{
@@ -221,18 +221,18 @@ $$
 }{
 \sum_t|u(t)|^2
 }.
-$$
+```
 
 ### Filtered white noise
 
 The estimated spectrum should have the same shape as
 
-$$
+```math
 \Phi_v(\omega)
 =
 \lambda
 \left|H(e^{\mathrm{i}\omega})\right|^2.
-$$
+```
 
 Pointwise agreement is not expected for one finite realization. Averaging
 multiple realizations or smoothing the periodogram should improve the
@@ -242,28 +242,28 @@ comparison.
 
 For each frequency, verify that
 
-$$
+```math
 |R_N(\omega)|
 \le
 \frac{2C_wC_G}{\sqrt{N}},
-$$
+```
 
 where
 
-$$
+```math
 C_G=\sum_{k=1}^{\infty}k|g(k)|.
-$$
+```
 
 ### Ergodicity
 
 For increasing $N$, compare the sample covariance
 
-$$
+```math
 \widehat R_N(\tau)
 =
 \frac{1}{N}
 \sum_{t=1}^{N}y(t)y(t-\tau)
-$$
+```
 
 with the ensemble covariance obtained from many independent realizations.
 
