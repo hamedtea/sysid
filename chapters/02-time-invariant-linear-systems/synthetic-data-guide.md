@@ -1,9 +1,9 @@
 # Chapter 2 Synthetic-Data Guide
 
-This guide defines how synthetic datasets will be generated for the Chapter 2
-simulations. Synthetic data are used when the true system, disturbance model,
-and noise variance are known. This makes it possible to verify the equations
-numerically before applying the same analysis to real data.
+This guide defines how synthetic datasets are generated for the Chapter 2
+simulations. Synthetic data are useful because the true system, disturbance
+model, and noise variance are known. The equations can therefore be checked
+numerically before the same analysis is applied to real data.
 
 The guide follows the 1999 edition of Ljung's *System Identification: Theory
 for the User*.
@@ -43,7 +43,7 @@ Every synthetic script must:
 - record all system and noise parameters;
 - record the sampling interval and number of samples;
 - use a burn-in period for stochastic filters;
-- save the generated data and metadata separately;
+- save generated data and metadata separately;
 - reproduce the same result when run twice with the same seed.
 
 The default configuration is
@@ -53,30 +53,22 @@ N=4096,
 \qquad
 T=1,
 \qquad
-N_{burn}=1000,
+N_{\mathrm{burn}}=1000,
 \qquad
 \text{seed}=42.
 ```
 
-The burn-in samples are generated but discarded before analysis so that the
-filtered noise is not dominated by an artificial zero initial condition.
+Burn-in samples are generated and discarded before analysis so that filtered
+noise is not dominated by an artificial zero initial condition.
 
 ## 3. Canonical scalar system
 
 The standard synthetic system is
 
 ```math
-G(q)
-=
-\frac{0.8q^{-1}}{1-0.6q^{-1}},
-```
-
-with disturbance model
-
-```math
-H(q)
-=
-\frac{1}{1-0.7q^{-1}}.
+G(q)=\frac{0.8q^{-1}}{1-0.6q^{-1}},
+\qquad
+H(q)=\frac{1}{1-0.7q^{-1}}.
 ```
 
 The poles are $0.6$ and $0.7$, so both filters are stable. The noise model is
@@ -90,45 +82,45 @@ e(t)\sim\mathcal{N}(0,\lambda),
 \lambda=0.25.
 ```
 
-The output is
+Then
 
 ```math
-y(t)
-=
+y(t)=
 \frac{0.8q^{-1}}{1-0.6q^{-1}}u(t)
-+
-\frac{1}{1-0.7q^{-1}}e(t).
++\frac{1}{1-0.7q^{-1}}e(t).
 ```
 
 ## 4. Input signals
 
-| Input | Definition | Main use |
-|---|---|---|
-| Impulse | $u(0)=1$, otherwise $u(t)=0$ | Impulse response and sampling |
-| Sinusoid | $u(t)=A\cos(\omega_0t)$ | Gain and phase |
-| Periodic signal | Repeated finite pattern | Spectral lines |
-| Broadband random input | Zero-mean random sequence | Spectrum transformation |
-| Multisine | Sum of selected sinusoids | Frequency-domain visualization |
+Use the following input types for the corresponding experiments:
+
+- Impulse: $u(0)=1$ and $u(t)=0$ otherwise. Use it for impulse response and
+  sampling.
+- Sinusoid: $u(t)=A\cos(\omega_0t)$. Use it for gain and phase.
+- Periodic signal: repeat a finite pattern. Use it for spectral lines.
+- Broadband random input: use a zero-mean random sequence for spectrum
+  transformation.
+- Multisine: add selected sinusoids for frequency-domain visualization.
 
 For sinusoidal experiments, choose a DFT-grid frequency:
 
 ```math
 \omega_0=\frac{2\pi r}{N},
+\qquad r\in\mathbb{Z}.
 ```
 
-where $r$ is an integer. This prevents spectral leakage in the ideal finite
-record experiment.
+This prevents spectral leakage in the ideal finite-record experiment.
 
 ## 5. Noise generation
 
-Generate white noise using a local random-number generator:
+Generate white noise with a local random-number generator:
 
 ```python
 rng = np.random.default_rng(seed)
 e = np.sqrt(lambda_e) * rng.standard_normal(N_total)
 ```
 
-The filtered disturbance is then generated from
+The filtered disturbance is generated from
 
 ```math
 v(t)=H(q)e(t).
@@ -138,11 +130,7 @@ For the canonical first-order noise model,
 
 ```math
 H(q)=\frac{1}{1-0.7q^{-1}},
-```
-
-the difference equation is
-
-```math
+\qquad
 v(t)=0.7v(t-1)+e(t).
 ```
 
@@ -162,26 +150,34 @@ Each synthetic experiment should:
 10. plot and compare the results;
 11. save the data and metadata.
 
-The saved arrays should use the names
-
-```math
-t,quad u,quad e,quad v,quad y_0,quad y.
-```
+Use descriptive array names such as `t`, `u`, `e`, `v`, `y0`, and `y`. A
+particular experiment may use a different set of names when it has multiple
+channels or a specialized signal.
 
 ## 7. Simulation map
 
-| Simulation | Synthetic experiment | Theoretical result |
-|---|---|---|
-| 01 Impulse response and sampling | Generate a continuous impulse response and integrate it over sampling intervals. | Equations (2.1)-(2.6) |
-| 02 Sinusoidal response | Apply $u(t)=A\cos(\omega t)$ to a known $G(q)$. | Equations (2.33)-(2.36) |
-| 03 DFT and Parseval | Generate a finite signal and calculate its DFT. | Equations (2.37)-(2.44) |
-| 04 Periodogram | Generate a sinusoid and a periodic signal. | Equations (2.43), (2.46), and (2.49) |
-| 05 Filtered white noise | Filter white noise through $H(q)$. | Equation (2.70) |
-| 06 Finite-record filtering | Filter a finite record and measure boundary error. | Theorem 2.1, equations (2.50)-(2.56) |
-| 07 Ergodicity | Generate many realizations and compare time and ensemble averages. | Theorem 2.3, equations (2.88)-(2.89) |
-| 08 MIMO spectra | Generate vector inputs and outputs using matrix filters. | Equations (2.90)-(2.96) |
-| 09 Spectral factorization and ARMA | Generate an ARMA process from $A(q)$ and $C(q)$. | Equations (2.84)-(2.87) |
-| 10 Mixed signal | Add deterministic and stochastic components. | Equations (2.71)-(2.73) |
+The planned experiments are:
+
+1. Impulse response and sampling — generate a continuous impulse response and
+   integrate it over sampling intervals. Use equations (2.1)–(2.6).
+2. Sinusoidal response — apply $u(t)=A\cos(\omega t)$ to a known $G(q)$.
+   Use equations (2.33)–(2.36).
+3. DFT and Parseval — generate a finite signal and calculate its DFT. Use
+   equations (2.37)–(2.44).
+4. Periodogram — generate a sinusoid and a periodic signal. Use equations
+   (2.43), (2.46), and (2.49).
+5. Filtered white noise — filter white noise through $H(q)$. Use equation
+   (2.70).
+6. Finite-record filtering — measure boundary error. Use Theorem 2.1 and
+   equations (2.50)–(2.56).
+7. Ergodicity — compare time and ensemble averages. Use Theorem 2.3 and
+   equations (2.88)–(2.89).
+8. MIMO spectra — generate vector inputs and outputs using matrix filters.
+   Use equations (2.90)–(2.96).
+9. Spectral factorization and ARMA — generate an ARMA process from $A(q)$ and
+   $C(q)$. Use equations (2.84)–(2.87).
+10. Mixed signal — add deterministic and stochastic components. Use equations
+    (2.71)–(2.73).
 
 ## 8. Expected verification checks
 
@@ -197,11 +193,7 @@ should agree with
 
 ```math
 \left|G(e^{\mathrm{i}\omega_0})\right|
-```
-
-and
-
-```math
+\qquad\text{and}\qquad
 \arg G(e^{\mathrm{i}\omega_0}).
 ```
 
@@ -210,12 +202,11 @@ and
 The relative energy error should be close to numerical precision:
 
 ```math
-\epsilon_{Parseval}
+\varepsilon_{\mathrm{Parseval}}
 =
 \frac{
 \left|
-\sum_t|u(t)|^2
--
+\sum_t|u(t)|^2-
 \sum_k|U_N(\omega_k)|^2
 \right|
 }{
@@ -228,29 +219,20 @@ The relative energy error should be close to numerical precision:
 The estimated spectrum should have the same shape as
 
 ```math
-\Phi_v(\omega)
-=
-\lambda
-\left|H(e^{\mathrm{i}\omega})\right|^2.
+\Phi_v(\omega)=
+\lambda\left|H(e^{\mathrm{i}\omega})\right|^2.
 ```
 
 Pointwise agreement is not expected for one finite realization. Averaging
-multiple realizations or smoothing the periodogram should improve the
-comparison.
+multiple realizations or smoothing the periodogram improves the comparison.
 
 ### Finite-record filtering
 
 For each frequency, verify that
 
 ```math
-|R_N(\omega)|
-\le
-\frac{2C_wC_G}{\sqrt{N}},
-```
-
-where
-
-```math
+|R_N(\omega)|\leq\frac{2C_wC_G}{\sqrt{N}},
+\qquad
 C_G=\sum_{k=1}^{\infty}k|g(k)|.
 ```
 
@@ -259,13 +241,11 @@ C_G=\sum_{k=1}^{\infty}k|g(k)|.
 For increasing $N$, compare the sample covariance
 
 ```math
-\widehat R_N(\tau)
-=
-\frac{1}{N}
-\sum_{t=1}^{N}y(t)y(t-\tau)
+\widehat{R}_N(\tau)=
+\frac{1}{N}\sum_{t=1}^{N}y(t)y(t-\tau)
 ```
 
-with the ensemble covariance obtained from many independent realizations.
+with the ensemble covariance obtained from independent realizations.
 
 ## 9. Dataset format
 
@@ -274,35 +254,19 @@ Generated datasets should be stored as
 ```text
 datasets/ch02/synthetic/<dataset-name>/
 ├── data.npz
-├── metadata.yaml
+├── metadata.json
+├── generate_data.py
 └── README.md
 ```
 
-The data.npz file may contain:
-
-```text
-t, u, e, v, y0, y
-```
-
-The metadata file should record:
-
-```yaml
-source: synthetic
-chapter: 2
-sampling_interval: 1.0
-number_of_samples: 4096
-burn_in: 1000
-random_seed: 42
-noise_variance: 0.25
-input_type: sinusoid
-system:
-  G: "0.8 q^-1 / (1 - 0.6 q^-1)"
-  H: "1 / (1 - 0.7 q^-1)"
-```
+The `data.npz` file contains the arrays required by the experiment. Depending
+on the experiment, these may include `t`, `u`, `e`, `v`, `y0`, and `y`.
+The `metadata.json` file records the source, model parameters, sampling
+interval, record length, burn-in length, and random seed.
 
 ## 10. Python organization
 
-Reusable functions belong in:
+Reusable functions belong in
 
 ```text
 src/sysid/ch02/
@@ -314,24 +278,16 @@ src/sysid/ch02/
 └── plotting.py
 ```
 
-The simulation entry points belong in:
+Simulation entry points belong in
 
 ```text
 chapters/02-time-invariant-linear-systems/simulations/
 ```
 
-Each simulation should have:
-
-```text
-README.md
-run_synthetic.py
-run_real.py
-figures/
-```
-
-The synthetic script must not depend on a real dataset. It should generate all
+Each simulation should contain a README, an experiment script, figures, saved
+results, and verification tests. The synthetic script must generate all
 required signals from the parameters written in the script or configuration
-file.
+file; it should not depend on a real dataset.
 
 ## 11. Recommended execution order
 
@@ -345,6 +301,6 @@ file.
 8. Study ergodicity using repeated realizations.
 9. Extend the experiments to ARMA and MIMO systems.
 
-The corresponding theory is documented in
+The corresponding equations are documented in
 [equation-map.md](equation-map.md), and the concepts are connected in
 [concept-map.md](concept-map.md).

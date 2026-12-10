@@ -1,9 +1,7 @@
 # Chapter 2 — Time-Invariant Linear Systems
 
-This chapter is based exclusively on:
-
-> Lennart Ljung, *System Identification: Theory for the User*, 2nd edition,
-> Prentice Hall, 1999.
+This chapter is based on Lennart Ljung, *System Identification: Theory for
+the User*, 2nd edition, Prentice Hall, 1999.
 
 The chapter develops the mathematical language used throughout system
 identification: impulse responses, transfer functions, disturbances, Fourier
@@ -11,21 +9,21 @@ analysis, spectra, ergodicity, and multivariable systems.
 
 ## Purpose
 
-The central goal is to move between four views of a system:
+The central goal is to move between four descriptions of a system:
 
 1. the time-domain impulse response;
 2. the shift-operator representation;
 3. the frequency response;
 4. the spectrum of the signals.
 
-The main system representation is
+The main disturbed input-output model is
 
-$$
-y(t)=G(q)u(t)+H(q)e(t).
-$$
+```math
+y(t) = G(q)u(t) + H(q)e(t).
+```
 
 Here, $G(q)$ describes the input-output dynamics and $H(q)e(t)$ describes
-additive disturbances.
+the additive disturbance.
 
 ## Learning objectives
 
@@ -40,7 +38,7 @@ After completing this chapter, you should be able to:
 - use Parseval's relation to check signal energy;
 - define covariance, cross-covariance, spectrum, and cross-spectrum;
 - explain quasi-stationarity and ergodicity;
-- derive the spectrum of a filtered white-noise process;
+- derive the spectrum of filtered white noise;
 - apply the spectrum transformation theorem;
 - understand spectral factorization and ARMA representations;
 - extend scalar formulas to multivariable systems.
@@ -49,43 +47,23 @@ After completing this chapter, you should be able to:
 
 ### Section 2.1 — Impulse responses, disturbances, and transfer functions
 
-This section introduces:
-
-- linear, time-invariant, and causal systems;
-- the continuous-time impulse response;
-- sampling and zero-order-hold inputs;
-- additive disturbances;
-- filtered white-noise models;
-- shift operators and transfer functions;
-- poles, zeros, stability, strict stability, and monic filters.
+This section introduces linear, time-invariant, and causal systems; continuous-
+and discrete-time impulse responses; zero-order-hold sampling; disturbances;
+filtered white-noise models; shift operators; transfer functions; poles; zeros;
+stability; strict stability; and monic filters.
 
 ### Section 2.2 — Frequency-domain expressions
 
-This section connects the transfer function to sinusoidal behavior and
-introduces:
-
-- the frequency function $G(e^{\mathrm{i}\omega})$;
-- gain and phase;
-- the finite Fourier transform;
-- the discrete Fourier transform;
-- roots-of-unity orthogonality;
-- the periodogram;
-- Parseval's relation;
-- filtering of finite records.
+This section connects transfer functions to sinusoidal behavior and introduces
+the frequency function $G(e^{\mathrm{i}\omega})$, gain, phase, the finite
+Fourier transform, the DFT, roots-of-unity orthogonality, the periodogram,
+Parseval's relation, and finite-record filtering.
 
 ### Section 2.3 — Signal spectra
 
-This section develops:
-
-- quasi-stationary signals;
-- time-averaged covariance;
-- covariance and cross-covariance functions;
-- spectra and cross-spectra;
-- periodic signals and spectral lines;
-- filtered white noise;
-- the spectrum transformation theorem;
-- spectral factorization;
-- AR, MA, and ARMA processes.
+This section develops quasi-stationarity, covariance, cross-covariance,
+spectra, cross-spectra, spectral lines, filtered white noise, spectrum
+transformation, spectral factorization, and AR, MA, and ARMA processes.
 
 ### Section 2.4 — Single realizations and ergodicity
 
@@ -99,96 +77,90 @@ matrices, covariance matrices, and spectral-density matrices.
 
 ### Section 2.6 — Summary
 
-The chapter concludes with the basic representation
+The chapter returns to the disturbed input-output representation
 
-$$
-y(t)=G(q)u(t)+H(q)e(t).
-$$
+```math
+y(t) = G(q)u(t) + H(q)e(t).
+```
 
 ## Central concept map
 
-The relationships between the main ideas are shown in
-[concept-map.md](concept-map.md).
+See [concept-map.md](concept-map.md) for the visual dependency map.
 
 The central chain is
 
-$$
+```math
 g(k)
-\longrightarrow
-G(q)
-\longrightarrow
-G(e^{\mathrm{i}\omega})
-\longrightarrow
-\Phi_s(\omega)
-\longrightarrow
-\text{periodogram and identification}.
-$$
+\longrightarrow G(q)
+\longrightarrow G(e^{\mathrm{i}\omega})
+\longrightarrow \Phi_s(\omega)
+\longrightarrow \text{periodogram and identification}.
+```
 
-## Key equations
+## Principal equations
 
 ### Impulse response and transfer functions
 
 Equation (2.6) gives the discrete-time impulse-response model:
 
-$$
-y(t)=\sum_{k=1}^{\infty}g(k)u(t-k).
-$$
+```math
+y(t) = \sum_{k=1}^{\infty} g(k)u(t-k).
+```
 
 The transfer operators are
 
-$$
-G(q)=\sum_{k=1}^{\infty}g(k)q^{-k},
+```math
+G(q) = \sum_{k=1}^{\infty} g(k)q^{-k},
 \qquad
-H(q)=\sum_{k=0}^{\infty}h(k)q^{-k}.
-$$
+H(q) = \sum_{k=0}^{\infty} h(k)q^{-k}.
+```
 
-The noise model is usually normalized as monic:
+The usual monic normalization for the noise filter is
 
-$$
-h(0)=1.
-$$
+```math
+h(0) = 1.
+```
 
 These are equations (2.16), (2.18), and (2.31).
 
 ### Sinusoidal response
 
-For $u(t)=\cos(\omega t)$,
+For $u(t)=\cos(\omega t)$, the steady-state response is
 
-$$
-y(t)=
-\left|G(e^{\mathrm{i}\omega})\right|
-\cos\left(
-\omega t+\arg G(e^{\mathrm{i}\omega})
-\right).
-$$
+```math
+y(t) = \left|G(e^{\mathrm{i}\omega})\right|
+\cos\!\left(\omega t + \arg G(e^{\mathrm{i}\omega})\right).
+```
 
 This is equation (2.33).
 
-### Finite Fourier transform and periodogram
+### Finite Fourier transform, periodogram, and Parseval
 
-$$
-U_N(\omega)
-=
-\frac{1}{\sqrt{N}}
-\sum_{t=1}^{N}u(t)e^{-\mathrm{i}\omega t}.
-$$
+The normalized finite Fourier transform is
 
-The periodogram is
+```math
+U_N(\omega) = \frac{1}{\sqrt{N}}
+\sum_{t=1}^{N} u(t)e^{-\mathrm{i}\omega t}.
+```
 
-$$
-I_N(\omega)=\left|U_N(\omega)\right|^2.
-$$
+With Ljung's normalization, the periodogram is
 
-These are equations (2.37) and (2.43).
+```math
+I_N(\omega) = \left|U_N(\omega)\right|^2.
+```
 
-Parseval's relation provides an energy check:
+These are equations (2.37) and (2.43). There is no additional factor $1/N$
+in (2.43), because the factor $1/\sqrt{N}$ is already present in
+$U_N(\omega)$.
 
-$$
+Parseval's relation is
+
+```math
 \sum_{t=1}^{N}\left|u(t)\right|^2
 =
 \sum_{k=1}^{N}
-\left|U_N\left(\frac{2\pi k}{N}\right)\right|^2.
-$$
+\left|U_N\!\left(\frac{2\pi k}{N}\right)\right|^2.
+```
 
 This is equation (2.44).
 
@@ -196,92 +168,55 @@ This is equation (2.44).
 
 For a quasi-stationary signal,
 
-$$
+```math
 \Phi_s(\omega)
 =
 \sum_{\tau=-\infty}^{\infty}
 R_s(\tau)e^{-\mathrm{i}\omega\tau}.
-$$
+```
 
-This is equation (2.63).
+This is equation (2.63). For filtered white noise,
 
-For filtered white noise,
-
-$$
+```math
 v(t)=H(q)e(t)
 \quad\Longrightarrow\quad
-\Phi_v(\omega)
-=
-\lambda\left|H(e^{\mathrm{i}\omega})\right|^2.
-$$
+\Phi_v(\omega)=\lambda\left|H(e^{\mathrm{i}\omega})\right|^2.
+```
 
-This is equation (2.70).
+This is equation (2.70). The general filtering theorem gives
 
-The general filtering theorem is
-
-$$
+```math
 s(t)=G(q)w(t)
 \quad\Longrightarrow\quad
-\Phi_s(\omega)
-=
-\left|G(e^{\mathrm{i}\omega})\right|^2
-\Phi_w(\omega).
-$$
+\Phi_s(\omega)=\left|G(e^{\mathrm{i}\omega})\right|^2\Phi_w(\omega).
+```
 
-This is the result of equations (2.78)--(2.79).
-
-For the disturbed input-output model,
-
-$$
-\Phi_y(\omega)
-=
-\left|G(e^{\mathrm{i}\omega})\right|^2\Phi_u(\omega)
-+
-\lambda\left|H(e^{\mathrm{i}\omega})\right|^2.
-$$
-
-This is equation (2.82).
+This is the result of equations (2.78)–(2.79).
 
 ## Synthetic and real-data analysis
 
-Every major concept will be demonstrated in two ways.
+Every major concept is intended to be demonstrated with both synthetic and
+real data.
 
 ### Synthetic data
 
-Synthetic data are generated from a known $G(q)$, $H(q)$, and noise variance.
-They are used to verify equations numerically.
-
-Examples include:
-
-- impulse-response sampling;
-- sinusoidal gain and phase;
-- DFT and Parseval verification;
-- periodograms;
-- filtered white noise;
-- finite-record boundary effects;
-- ergodicity through Monte Carlo experiments;
-- ARMA processes;
-- multivariable spectra.
+Synthetic data are generated from known $G(q)$, $H(q)$, and noise variance.
+They are used to verify the equations numerically. The experiments cover
+impulse-response sampling, sinusoidal gain and phase, DFT and Parseval,
+periodograms, filtered white noise, finite-record effects, ergodicity, ARMA
+processes, and multivariable spectra.
 
 ### Real data
 
-Real data are used to show how the same concepts behave in practice. The
-analysis includes:
+Real-data analysis should include time-domain plots, mean and trend checks,
+DFT and periodogram analysis, covariance and autocorrelation, input-output
+cross-spectra, approximate quasi-stationarity checks, and comparison with
+theoretical spectral behavior.
 
-- time-domain plots;
-- mean and trend inspection;
-- DFT and periodogram analysis;
-- covariance and autocorrelation;
-- input-output cross-spectra;
-- approximate quasi-stationarity checks;
-- comparison with theoretical spectral behavior.
-
-Real data should include synchronized input and output channels, a known
+Real data should contain synchronized input and output channels, a known
 sampling interval, and metadata describing the experiment.
 
 ## Simulation folders
-
-The executable experiments are organized as follows:
 
 ```text
 simulations/
@@ -300,49 +235,33 @@ simulations/
 The completed experiments are:
 
 - [Impulse response and sampling](simulations/01-impulse-response-sampling/),
-  implementing equations (2.1)--(2.6);
-- [Sinusoidal response](simulations/02-sinusoidal-response/), implementing
-  equations (2.32)--(2.36).
-- [DFT and Parseval](simulations/03-dft-and-parseval/), implementing
-  equations (2.37)--(2.44);
-- [Periodogram](simulations/04-periodogram/), implementing equation (2.43)
-  and the deterministic spectral-line examples;
-- [Filtered white noise](simulations/05-filtered-white-noise/), implementing
-  equation (2.70).
+  equations (2.1)–(2.6);
+- [Sinusoidal response](simulations/02-sinusoidal-response/), equations
+  (2.32)–(2.36);
+- [DFT and Parseval](simulations/03-dft-and-parseval/), equations
+  (2.37)–(2.44);
+- [Periodogram](simulations/04-periodogram/), equation (2.43);
+- [Filtered white noise](simulations/05-filtered-white-noise/), equation
+  (2.70);
 - [Finite-record filtering](simulations/06-finite-record-filtering/),
-  implementing Theorem 2.1;
-- [Ergodicity](simulations/07-ergodicity/), implementing Theorem 2.3;
-- [MIMO spectra](simulations/08-mimo-spectra/), implementing the matrix
-  spectral relations in equations (2.90)--(2.96);
+  Theorem 2.1 and equations (2.50)–(2.56);
+- [Ergodicity](simulations/07-ergodicity/), Theorem 2.3 and equation (2.89);
+- [MIMO spectra](simulations/08-mimo-spectra/), equations (2.90)–(2.96);
 - [Spectral factorization and ARMA](simulations/09-spectral-factorization-arma/),
-  implementing equations (2.84)--(2.87);
+  equations (2.84)–(2.87);
 - [Mixed deterministic and stochastic signal](simulations/10-mixed-deterministic-stochastic/),
-  implementing equations (2.71)--(2.73).
+  equations (2.71)–(2.73).
 
-The first four are deterministic synthetic experiments. The filtered-white-
-noise experiment uses a seeded stochastic dataset. Source records are stored
-separately under the repository-level `datasets/ch02/synthetic/` directory and
-are loaded by their analysis scripts.
-
-Each simulation contains, or will contain:
-
-```text
-README.md
-run_experiment.py
-figures/
-results.json
-```
-
-The experiment script verifies the theory with known parameters. Reusable
-datasets are stored under the repository-level `datasets/` directory, while
-figures and numerical results remain next to the experiment code.
+Each experiment contains a README, an analysis script, saved figures,
+machine-readable results, and verification tests. Reusable source records are
+stored under `datasets/ch02/synthetic/`.
 
 ## Recommended study order
 
 1. Read the glossary and the basic system block.
 2. Study equations (2.6), (2.16), (2.18), and (2.20).
-3. Run the impulse-response and sinusoidal-response simulations.
-4. Study the DFT, periodogram, and Parseval simulations.
+3. Run the impulse-response and sinusoidal-response experiments.
+4. Study the DFT, periodogram, and Parseval experiments.
 5. Study covariance and spectra.
 6. Run the filtered-white-noise experiment.
 7. Study Theorem 2.2 and spectral factorization.
@@ -350,5 +269,5 @@ figures and numerical results remain next to the experiment code.
 
 ## Reference
 
-Ljung, L. (1999). *System Identification: Theory for the User*.
-Second edition. Prentice Hall.
+Ljung, L. (1999). *System Identification: Theory for the User*. 2nd ed.
+Prentice Hall.

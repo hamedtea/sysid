@@ -1,22 +1,19 @@
 # Chapter 2 Equation Map
 
-This file organizes the principal equations of Chapter 2 in the 1999 edition
-of Ljung's *System Identification: Theory for the User*. The equations are
-grouped by concept so that each result can be connected to the next one.
+This file organizes the principal equations in Chapter 2 of Lennart Ljung's
+*System Identification: Theory for the User*, 2nd edition, 1999. The
+equations are grouped by concept so that each result can be connected to the
+next one.
 
 The main dependency chain is
 
-$$
+```math
 g(k)
-\longrightarrow
-G(q),H(q)
-\longrightarrow
-G(e^{\mathrm{i}\omega}),H(e^{\mathrm{i}\omega})
-\longrightarrow
-R_s(\tau),\Phi_s(\omega)
-\longrightarrow
-\text{periodograms, spectral models, and identification}.
-$$
+\longrightarrow G(q),H(q)
+\longrightarrow G(e^{\mathrm{i}\omega}),H(e^{\mathrm{i}\omega})
+\longrightarrow R_s(\tau),\Phi_s(\omega)
+\longrightarrow \text{periodograms, spectral models, and identification}.
+```
 
 ## 1. Impulse responses, sampling, and disturbances
 
@@ -24,49 +21,37 @@ $$
 
 For a causal linear time-invariant system,
 
-$$
-y(t)
-=
-\int_{0}^{\infty}
-g(\tau)u(t-\tau)\thinspace d\tau.
-$$
+```math
+y(t) = \int_{0}^{\infty} g(\tau)u(t-\tau)\,d\tau.
+```
 
 The impulse response $g(\tau)$ completely characterizes the system.
 
-### Sampling — equations (2.2)--(2.5)
+### Sampling — equations (2.2)–(2.5)
 
 At sampling instants $t=kT$,
 
-$$
-y(kT)
-=
-\int_{0}^{\infty}
-g(\tau)u(kT-\tau)\thinspace d\tau.
-$$
+```math
+y(kT) = \int_{0}^{\infty} g(\tau)u(kT-\tau)\,d\tau.
+```
 
 For a zero-order-hold input,
 
-$$
-u(t)=u_k,
-\qquad
-kT\le t < (k+1)T,
-$$
+```math
+u(t)=u_k, \qquad kT\leq t < (k+1)T.
+```
 
-define the sampled impulse response
+Define the sampled impulse response by
 
-$$
-g_T(\ell)
-=
-\int_{(\ell-1)T}^{\ell T}g(\tau)\thinspace d\tau.
-$$
+```math
+g_T(\ell) = \int_{(\ell-1)T}^{\ell T}g(\tau)\,d\tau.
+```
 
 Then
 
-$$
-y(kT)
-=
-\sum_{\ell=1}^{\infty}g_T(\ell)u_{k-\ell}.
-$$
+```math
+y(kT) = \sum_{\ell=1}^{\infty}g_T(\ell)u_{k-\ell}.
+```
 
 For a piecewise-constant input, this conversion is exact.
 
@@ -74,11 +59,9 @@ For a piecewise-constant input, this conversion is exact.
 
 Taking the sampling interval as one time unit gives
 
-$$
-y(t)
-=
-\sum_{k=1}^{\infty}g(k)u(t-k).
-$$
+```math
+y(t) = \sum_{k=1}^{\infty}g(k)u(t-k).
+```
 
 This is the basic discrete-time LTI input-output relation.
 
@@ -86,40 +69,33 @@ This is the basic discrete-time LTI input-output relation.
 
 Unknown effects are added to the output:
 
-$$
-y(t)
-=
-\sum_{k=1}^{\infty}g(k)u(t-k)+v(t).
-$$
+```math
+y(t)=\sum_{k=1}^{\infty}g(k)u(t-k)+v(t).
+```
 
 The disturbance may represent measurement noise, uncontrolled inputs, or
 errors in measured variables.
 
 ### Filtered white noise — equations (2.9), (2.13), and (2.14)
 
-The disturbance is represented as
+The disturbance can be represented as
 
-$$
-v(t)
-=
-\sum_{k=0}^{\infty}h(k)e(t-k),
-$$
+```math
+v(t)=\sum_{k=0}^{\infty}h(k)e(t-k),
+```
 
-where $e(t)$ is white noise. If its variance is $\lambda$, then
+where $e(t)$ is white noise. If its variance is $\lambda$, and $h(j)=0$ for
+$j<0$, then
 
-$$
-R_v(\tau)
-=
-\lambda
-\sum_{k=\max(0,\tau)}^{\infty}
-h(k)h(k-\tau).
-$$
+```math
+R_v(\tau)=\lambda\sum_{k=0}^{\infty}h(k)h(k-\tau).
+```
 
 The covariance function is
 
-$$
+```math
 R_v(\tau)=\mathbb{E}\{v(t)v(t-\tau)\}.
-$$
+```
 
 ## 2. Shift operators and transfer functions
 
@@ -127,220 +103,188 @@ $$
 
 The forward and backward shift operators are
 
-$$
-qu(t)=u(t+1),
-\qquad
-q^{-1}u(t)=u(t-1).
-$$
+```math
+qu(t)=u(t+1), \qquad q^{-1}u(t)=u(t-1).
+```
 
-### Input transfer function — equations (2.15)--(2.17)
+### Input transfer function — equations (2.15)–(2.17)
 
 The transfer operator is
 
-$$
-G(q)
-=
-\sum_{k=1}^{\infty}g(k)q^{-k},
-$$
+```math
+G(q)=\sum_{k=1}^{\infty}g(k)q^{-k},
+```
 
 so that
 
-$$
+```math
 y(t)=G(q)u(t).
-$$
+```
 
 The corresponding complex transfer function is
 
-$$
-G(z)
-=
-\sum_{k=1}^{\infty}g(k)z^{-k}.
-$$
+```math
+G(z)=\sum_{k=1}^{\infty}g(k)z^{-k}.
+```
 
 Here $q$ is the shift operator and $z$ is the complex variable.
 
-### Noise transfer function — equations (2.18)--(2.20)
+### Noise transfer function — equations (2.18)–(2.20)
 
 The noise filter is
 
-$$
-H(q)
-=
-\sum_{k=0}^{\infty}h(k)q^{-k},
-$$
+```math
+H(q)=\sum_{k=0}^{\infty}h(k)q^{-k},
+```
 
 and
 
-$$
+```math
 v(t)=H(q)e(t).
-$$
+```
 
 The basic disturbed-system representation is
 
-$$
-\boxed{y(t)=G(q)u(t)+H(q)e(t)}.
-$$
+```math
+y(t)=G(q)u(t)+H(q)e(t).
+```
 
-### Stability — equations (2.27)--(2.31)
+### Stability and normalization — equations (2.27)–(2.31)
 
-A filter is stable if
+A filter is stable when its impulse response is absolutely summable:
 
-$$
+```math
 \sum_{k=1}^{\infty}|g(k)|<\infty.
-$$
+```
 
 Strict stability requires the stronger condition
 
-$$
+```math
 \sum_{k=1}^{\infty}k|g(k)|<\infty.
-$$
+```
 
 A noise filter is monic when
 
-$$
+```math
 h(0)=1.
-$$
+```
 
 For a matrix filter, the zero-lag coefficient is the identity matrix.
 
 ## 3. Frequency response and finite Fourier analysis
 
-### Sinusoidal input — equations (2.32)--(2.36)
+### Sinusoidal input — equations (2.32)–(2.36)
 
 For
 
-$$
+```math
 u(t)=\cos(\omega t),
-$$
+```
 
 the steady-state output is
 
-$$
-y(t)
-=
-\left|G(e^{\mathrm{i}\omega})\right|
-\cos\left(
-\omega t+
-\arg G(e^{\mathrm{i}\omega})
-\right).
-$$
+```math
+y(t)=\left|G(e^{\mathrm{i}\omega})\right|
+\cos\!\left(\omega t+\arg G(e^{\mathrm{i}\omega})\right).
+```
 
-Therefore:
+Therefore, $|G(e^{\mathrm{i}\omega})|$ is the amplitude gain and
+$\arg G(e^{\mathrm{i}\omega})$ is the phase shift.
 
-- $\left|G(e^{\mathrm{i}\omega})\right|$ is the amplitude gain;
-- $\arg G(e^{\mathrm{i}\omega})$ is the phase shift.
+### Finite Fourier transform — equations (2.37)–(2.42)
 
-### Finite Fourier transform — equations (2.37)--(2.42)
+For a record $u(1),\ldots,u(N)$, define
 
-For a record $u(1),\ldots,u(N)$,
+```math
+U_N(\omega)=\frac{1}{\sqrt{N}}
+\sum_{t=1}^{N}u(t)e^{-\mathrm{i}\omega t}.
+```
 
-$$
-U_N(\omega)
-=
-\frac{1}{\sqrt{N}}
-\sum_{t=1}^{N}
-u(t)e^{-\mathrm{i}\omega t}.
-$$
+At the DFT frequencies $\omega_k=2\pi k/N$, the inverse transform is
 
-The inverse DFT reconstructs the finite record from its Fourier
-coefficients. The roots-of-unity identity
+```math
+u(t)=\frac{1}{\sqrt{N}}
+\sum_{k=1}^{N}U_N(\omega_k)e^{\mathrm{i}\omega_k t}.
+```
 
-$$
-\frac{1}{N}
-\sum_{k=1}^{N}
-e^{2\pi\mathrm{i}rk/N}
-=0,
-\qquad
-r=1,\ldots,N-1,
-$$
+The roots-of-unity identity
 
-provides the orthogonality used in the reconstruction.
+```math
+\frac{1}{N}\sum_{k=1}^{N}e^{2\pi\mathrm{i}rk/N}=0,
+\qquad r=1,\ldots,N-1,
+```
 
-The DFT is periodic:
+provides the orthogonality used in the reconstruction. The finite Fourier
+transform is periodic:
 
-$$
+```math
 U_N(\omega+2\pi)=U_N(\omega).
-$$
+```
 
 ### Periodogram — equation (2.43)
 
-The periodogram is
+With the normalized transform above, the periodogram is
 
-$$
-I_N(\omega)
-=
-\left|U_N(\omega)\right|^2.
-$$
+```math
+I_N(\omega)=\left|U_N(\omega)\right|^2.
+```
 
-It measures how the finite-record signal power is distributed over
-frequency.
+There is no additional factor $1/N$ in this equation because the transform
+already contains $1/\sqrt{N}$.
 
 ### Parseval's relation — equation (2.44)
 
 The time-domain energy equals the DFT energy:
 
-$$
+```math
 \sum_{t=1}^{N}|u(t)|^2
 =
-\sum_{k=1}^{N}
-\left|
-U_N\left(\frac{2\pi k}{N}\right)
-\right|^2.
-$$
+\sum_{k=1}^{N}\left|U_N\!\left(\frac{2\pi k}{N}\right)\right|^2.
+```
 
-This equation is an important numerical test for the Fourier-transform code.
+This is an important numerical test for Fourier-transform code.
 
-### Filtering a finite record — Theorem 2.1, equations (2.50)--(2.56)
+### Filtering a finite record — Theorem 2.1, equations (2.50)–(2.56)
 
 If
 
-$$
+```math
 s(t)=G(q)w(t),
-$$
+```
 
 then, for a finite record,
 
-$$
-S_N(\omega)
-=
-G(e^{\mathrm{i}\omega})W_N(\omega)+R_N(\omega).
-$$
+```math
+S_N(\omega)=G(e^{\mathrm{i}\omega})W_N(\omega)+R_N(\omega).
+```
 
 The remainder is caused by unknown or missing boundary samples. Under the
 theorem's assumptions,
 
-$$
-|R_N(\omega)|
-\le
-\frac{2C_wC_G}{\sqrt{N}},
-$$
+```math
+|R_N(\omega)|\leq\frac{2C_wC_G}{\sqrt{N}},
+```
 
 where
 
-$$
-C_G
-=
-\sum_{k=1}^{\infty}k|g(k)|.
-$$
+```math
+C_G=\sum_{k=1}^{\infty}k|g(k)|.
+```
 
 Thus, the finite-record relation approaches the frequency-response relation
 as $N$ increases.
 
 ## 4. Quasi-stationarity, covariance, and spectra
 
-### Quasi-stationarity — equations (2.58)--(2.61)
+### Quasi-stationarity — equations (2.58)–(2.61)
 
 A signal is quasi-stationary when its mean and second-order quantities are
 bounded and its time-averaged covariance converges:
 
-$$
-R_s(\tau)
-=
-\lim_{N\to\infty}
-\frac{1}{N}
-\sum_{t=1}^{N}
-R_s(t,t-\tau).
-$$
+```math
+R_s(\tau)=\lim_{N\to\infty}
+\frac{1}{N}\sum_{t=1}^{N}R_s(t,t-\tau).
+```
 
 This definition includes stationary stochastic processes and suitable
 deterministic signals.
@@ -349,11 +293,9 @@ deterministic signals.
 
 For two jointly quasi-stationary signals,
 
-$$
-R_{su}(\tau)
-=
-\mathbb{E}\{s(t)u(t-\tau)\}.
-$$
+```math
+R_{su}(\tau)=\mathbb{E}\{s(t)u(t-\tau)\}.
+```
 
 If this is zero for every lag, the signals are uncorrelated.
 
@@ -361,202 +303,184 @@ If this is zero for every lag, the signals are uncorrelated.
 
 The spectrum is the Fourier transform of the covariance function:
 
-$$
-\boxed{
-\Phi_s(\omega)
-=
-\sum_{\tau=-\infty}^{\infty}
-R_s(\tau)e^{-\mathrm{i}\omega\tau}
-}.
-$$
+```math
+\Phi_s(\omega)=\sum_{\tau=-\infty}^{\infty}
+R_s(\tau)e^{-\mathrm{i}\omega\tau}.
+```
 
 ### Cross-spectrum — equation (2.64)
 
 The cross-spectrum is
 
-$$
-\Phi_{su}(\omega)
-=
-\sum_{\tau=-\infty}^{\infty}
+```math
+\Phi_{su}(\omega)=\sum_{\tau=-\infty}^{\infty}
 R_{su}(\tau)e^{-\mathrm{i}\omega\tau}.
-$$
+```
 
 ### Inverse Fourier relation — equation (2.65)
 
 The covariance can be recovered from the spectrum:
 
-$$
-R_s(\tau)
-=
-\frac{1}{2\pi}
-\int_{-\pi}^{\pi}
-\Phi_s(\omega)e^{\mathrm{i}\omega\tau}\thinspace d\omega.
-$$
+```math
+R_s(\tau)=\frac{1}{2\pi}\int_{-\pi}^{\pi}
+\Phi_s(\omega)e^{\mathrm{i}\omega\tau}\,d\omega.
+```
 
 ## 5. Spectral examples and filtering theorems
 
 ### Periodic signals — equation (2.67)
 
-A periodic signal has a line spectrum: its spectrum consists of Dirac delta
+A periodic signal has a line spectrum: its spectrum consists of Dirac-delta
 peaks at harmonic frequencies.
 
-### Sinusoid — equations (2.68)--(2.69)
+### Sinusoid — equations (2.68)–(2.69)
 
 For $u(t)=A\cos(\omega_0t)$,
 
-$$
+```math
 R_u(\tau)=\frac{A^2}{2}\cos(\omega_0\tau).
-$$
+```
 
 Its spectrum has two spectral lines at $\omega=\pm\omega_0$:
 
-$$
-\Phi_u(\omega)
-=
-\frac{A^2}{4}2\pi
-\left[
-\delta(\omega-\omega_0)
-+
-\delta(\omega+\omega_0)
-\right].
-$$
+```math
+\Phi_u(\omega)=\frac{A^2}{4}2\pi
+\left[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)\right].
+```
 
 ### Filtered white noise — equation (2.70)
 
 If
 
-$$
+```math
 v(t)=H(q)e(t),
-$$
+```
 
 where $e(t)$ is white noise with variance $\lambda$, then
 
-$$
-\boxed{
-\Phi_v(\omega)
-=
-\lambda
-\left|H(e^{\mathrm{i}\omega})\right|^2
-}.
-$$
+```math
+\Phi_v(\omega)=\lambda\left|H(e^{\mathrm{i}\omega})\right|^2.
+```
 
-### Mixed deterministic and stochastic signals — equations (2.71)--(2.73)
+### Mixed deterministic and stochastic signals — equations (2.71)–(2.73)
 
 If
 
-$$
+```math
 s(t)=u(t)+v(t),
-$$
+```
 
-where $u(t)$ is deterministic and $v(t)$ is zero-mean stationary noise,
-then, when the cross terms vanish,
+where $u(t)$ is deterministic and $v(t)$ is zero-mean stationary noise, and
+the cross terms vanish, then
 
-$$
-\Phi_s(\omega)
-=
-\Phi_u(\omega)+\Phi_v(\omega).
-$$
+```math
+\Phi_s(\omega)=\Phi_u(\omega)+\Phi_v(\omega).
+```
 
-### Expected periodogram — equations (2.74)--(2.77)
+### Expected periodogram — equations (2.74)–(2.77)
 
-The expected periodogram converges weakly to the spectrum:
+With the normalized transform and periodogram defined above, the expected
+periodogram is the covariance spectrum multiplied by a finite-record window:
 
-$$
-\frac{1}{N}\mathbb{E}\left|S_N(\omega)\right|^2
-\Longrightarrow
-\Phi_s(\omega).
-$$
+```math
+\mathbb{E}\{I_N(\omega)\}
+=\sum_{\tau=-(N-1)}^{N-1}
+\left(1-\frac{|\tau|}{N}\right)
+R_s(\tau)e^{-\mathrm{i}\omega\tau}.
+```
 
-This explains why the periodogram is useful even though it can be irregular
-for a finite record.
+Equivalently, it is the convolution of the spectrum with the Fejér kernel:
 
-### Spectrum transformation theorem — Theorem 2.2, equations (2.78)--(2.80)
+```math
+\mathbb{E}\{I_N(\omega)\}
+=\frac{1}{2\pi}\int_{-\pi}^{\pi}
+\Phi_s(\lambda)F_N(\omega-\lambda)\,d\lambda,
+```
+
+where
+
+```math
+F_N(\theta)=\frac{1}{N}
+\left|\sum_{t=1}^{N}e^{-\mathrm{i}t\theta}\right|^2.
+```
+
+As $N$ increases, the Fejér kernel concentrates at zero. This explains why
+the periodogram is useful even though a single finite-record periodogram can
+be irregular.
+
+### Spectrum transformation theorem — Theorem 2.2, equations (2.78)–(2.80)
 
 If
 
-$$
+```math
 s(t)=G(q)w(t),
-$$
+```
 
 and $G(q)$ is stable, then
 
-$$
-\boxed{
-\Phi_s(\omega)
-=
-\left|G(e^{\mathrm{i}\omega})\right|^2
-\Phi_w(\omega)
-}.
-$$
+```math
+\Phi_s(\omega)=\left|G(e^{\mathrm{i}\omega})\right|^2\Phi_w(\omega).
+```
+
+This is Theorem 2.2. The filter changes the input spectrum by the squared
+magnitude of its frequency response.
 
 The cross-spectrum transforms according to
 
-$$
-\Phi_{sw}(\omega)
-=
-G(e^{\mathrm{i}\omega})\Phi_w(\omega).
-$$
+```math
+\Phi_{sw}(\omega)=G(e^{\mathrm{i}\omega})\Phi_w(\omega).
+```
 
-### Disturbed input-output system — equations (2.81)--(2.83)
+### Disturbed input-output system — equations (2.81)–(2.83)
 
 For
 
-$$
+```math
 y(t)=G(q)u(t)+H(q)e(t),
-$$
+```
 
-with $u(t)$ deterministic and $e(t)$ white noise,
+with $u(t)$ independent of the white noise $e(t)$,
 
-$$
-\Phi_y(\omega)
-=
-\left|G(e^{\mathrm{i}\omega})\right|^2\Phi_u(\omega)
-+
-\lambda\left|H(e^{\mathrm{i}\omega})\right|^2.
-$$
+```math
+\Phi_y(\omega)=\left|G(e^{\mathrm{i}\omega})\right|^2\Phi_u(\omega)
++\lambda\left|H(e^{\mathrm{i}\omega})\right|^2.
+```
 
 The input-output cross-spectrum is
 
-$$
-\Phi_{yu}(\omega)
-=
-G(e^{\mathrm{i}\omega})\Phi_u(\omega).
-$$
+```math
+\Phi_{yu}(\omega)=G(e^{\mathrm{i}\omega})\Phi_u(\omega).
+```
 
 ## 6. Spectral factorization and ARMA models
 
 ### Spectral factorization
 
-A positive rational spectrum can be represented in the form
+A positive rational spectrum can be represented as
 
-$$
-\Phi_v(\omega)
-=
-\lambda
-\left|R(e^{\mathrm{i}\omega})\right|^2,
-$$
+```math
+\Phi_v(\omega)=\lambda\left|R(e^{\mathrm{i}\omega})\right|^2,
+```
 
-where $R(z)$ is a suitable monic stable rational function.
+where $R(z)$ is a suitable monic, stable, and minimum-phase rational
+function. This converts a spectral description into a filtered-white-noise
+model.
 
-This converts a spectral description into a filtered-white-noise model.
-
-### ARMA — equations (2.84)--(2.87)
+### ARMA — equations (2.84)–(2.87)
 
 An ARMA process can be written as
 
-$$
-v(t)=R(q)e(t)
-=
-\frac{C(q)}{A(q)}e(t),
-$$
+```math
+v(t)=R(q)e(t)=\frac{C(q)}{A(q)}e(t),
+```
 
-or
+or equivalently as
 
-$$
+```math
 A(q)v(t)=C(q)e(t).
-$$
+```
 
-Special cases:
+Special cases are:
 
 - AR: $C(q)=1$;
 - MA: $A(q)=1$;
@@ -568,25 +492,20 @@ Special cases:
 
 The stochastic component can be represented as
 
-$$
-s(t)-m(t)
-=
-H_t(q)e(t)
-=
-\sum_{k=0}^{\infty}h_t(k)e(t-k).
-$$
+```math
+s(t)-m(t)=H_t(q)e(t)=\sum_{k=0}^{\infty}h_t(k)e(t-k).
+```
 
 ### Ergodicity result — equation (2.89)
 
 Under the stability and moment assumptions of Theorem 2.3, time averages from
 one realization converge almost surely to ensemble quantities. In particular,
 
-$$
-\frac{1}{N}
-\sum_{t=1}^{N}s(t)s(t-\tau)
+```math
+\frac{1}{N}\sum_{t=1}^{N}s(t)s(t-\tau)
 \longrightarrow
 \mathbb{E}\{s(t)s(t-\tau)\}.
-$$
+```
 
 This connects the theoretical spectrum to data from one experiment.
 
@@ -596,67 +515,70 @@ This connects the theoretical spectrum to data from one experiment.
 
 For vector input, output, and disturbance,
 
-$$
+```math
 y(t)=G(q)u(t)+H(q)e(t),
-$$
+```
 
 where $G(q)$ and $H(q)$ are transfer-function matrices.
 
-### Matrix covariance — equations (2.92)--(2.93)
+### Matrix covariance — equations (2.92)–(2.93)
 
 Covariance and cross-covariance become matrices:
 
-$$
-R_s(\tau)=\mathbb{E}\{s(t)s^T(t-\tau)\},
-$$
+```math
+R_s(\tau)=\mathbb{E}\{s(t)s^{\mathsf T}(t-\tau)\},
+```
 
-$$
-R_{su}(\tau)=\mathbb{E}\{s(t)u^T(t-\tau)\}.
-$$
+```math
+R_{su}(\tau)=\mathbb{E}\{s(t)u^{\mathsf T}(t-\tau)\}.
+```
 
 ### Matrix spectrum transformation — equation (2.94)
 
 If $s(t)=G(q)u(t)$, then
 
-$$
-\boxed{
-\Phi_s(\omega)
-=
-G(e^{\mathrm{i}\omega})
-\Phi_u(\omega)
-G^T(e^{-\mathrm{i}\omega})
-}.
-$$
+```math
+\Phi_s(\omega)=G(e^{\mathrm{i}\omega})
+\Phi_u(\omega)G^{\mathsf T}(e^{-\mathrm{i}\omega}).
+```
 
-The scalar magnitude squared is replaced by a matrix product.
+For real-coefficient transfer matrices,
+
+```math
+G^{\mathsf T}(e^{-\mathrm{i}\omega})
+=G^{\mathsf H}(e^{\mathrm{i}\omega}),
+```
+
+so the scalar magnitude squared is replaced by a matrix product with a
+conjugate transpose.
 
 ## 9. Chapter summary equations
 
 The final summary collects the basic model:
 
-$$
+```math
 y(t)=G(q)u(t)+H(q)e(t).
-$$
+```
 
 The transfer functions are
 
-$$
+```math
 G(q)=\sum_{k=1}^{\infty}g(k)q^{-k},
 \qquad
 H(q)=1+\sum_{k=1}^{\infty}h(k)q^{-k}.
-$$
+```
 
-The spectrum of the output is obtained by filtering the input spectrum and
-adding the filtered disturbance spectrum.
+The output spectrum is obtained by filtering the input spectrum and adding
+the filtered disturbance spectrum.
 
 ## Suggested study path
 
-1. Study equations (2.1)--(2.20) to understand the system representation.
-2. Study equations (2.32)--(2.44) for frequency-domain calculations.
-3. Study equations (2.58)--(2.70) for covariance and spectra.
-4. Study Theorem 2.2, equations (2.78)--(2.83), as the central filtering result.
-5. Study equations (2.84)--(2.89) for ARMA models and ergodicity.
-6. Study equations (2.90)--(2.96) for the multivariable extension.
+1. Study equations (2.1)–(2.20) to understand the system representation.
+2. Study equations (2.32)–(2.44) for frequency-domain calculations.
+3. Study equations (2.58)–(2.70) for covariance and spectra.
+4. Study Theorem 2.2 and equations (2.78)–(2.83) as the central filtering
+   result.
+5. Study equations (2.84)–(2.89) for ARMA models and ergodicity.
+6. Study equations (2.90)–(2.96) for the multivariable extension.
 
-The related concept diagram is available in
-[concept-map.md](concept-map.md).
+See [concept-map.md](concept-map.md) for the related visual dependency map.
