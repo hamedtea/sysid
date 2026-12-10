@@ -163,6 +163,16 @@ when the disturbance is uncorrelated with the input.
 ## 6. Conceptual block
 
 ```mermaid
+---
+config:
+  flowchart:
+    htmlLabels: true
+    wrappingWidth: 220
+    minNodeWidth: 220
+    padding: 18
+    nodeSpacing: 35
+    rankSpacing: 55
+---
 flowchart TD
     T["Time-domain record"] --> F["Finite Fourier transform"]
     F --> P["Periodogram"]

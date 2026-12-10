@@ -54,7 +54,7 @@ The equation details are collected in
 |---|---|---|---|
 | Stable filter | A filter with an absolutely summable impulse response. | $\sum_{k=1}^{\infty}\lvert g(k)\rvert<\infty$. | BIBO stability |
 | BIBO stability | Every bounded input produces a bounded output. | Guaranteed by absolute summability of $g(k)$. | Theorem 2.2 |
-| Strictly stable filter | A stronger stability condition used for finite-record bounds. | $\sum_{k=1}^{\infty}k\lvert|g(k)\rvert|<\infty$. | Theorem 2.1 |
+| Strictly stable filter | A stronger stability condition used for finite-record bounds. | $\sum_{k=1}^{\infty}k\lvert g(k)\rvert<\infty$. | Theorem 2.1 |
 | Uniformly stable family | A collection of filters satisfying a common stability bound. | The bound is independent of the family index. | Theorem 2.3 |
 | Monic filter | A filter whose zero-lag coefficient is one. | If $H(q)=\sum_{k=0}^{\infty}h(k)q^{-k}$, then $h(0)=1$. | Equation (2.31) |
 | Unit-circle stability view | For rational discrete-time transfer functions, stability places poles inside the unit circle in the $z$-plane. | No poles on or outside the unit circle. | Poles and spectra |
@@ -68,7 +68,7 @@ The equation details are collected in
 | Inverse DFT | Reconstructs the finite record from its Fourier coefficients. | Inverse relation (2.38). | DFT simulation |
 | Roots of unity | Complex numbers equally spaced on the unit circle. | $\frac1N\sum_{k=1}^{N}e^{2\pi\mathrm{i}rk/N}=0$ for $r=1,\ldots,N-1$. | Equation (2.39) |
 | Orthogonality | Different DFT basis sinusoids have zero inner product. | Consequence of the roots-of-unity identity. | DFT and Parseval |
-| Periodogram | The squared magnitude of the finite Fourier transform, normalized by record length. | $I_N(\omega)=\frac1N\lvert|U_N(\omega)\rvert|^2$. | Equation (2.43) |
+| Periodogram | The squared magnitude of the finite Fourier transform, normalized by record length. | $I_N(\omega)=\frac1N\lvert U_N(\omega)\rvert^2$. | Equation (2.43) |
 | Parseval's relation | Time-domain signal energy equals frequency-domain energy. | Equation (2.44). | Simulation 03 |
 | Boundary effect | The difference between filtering an infinite sequence and filtering a finite record. | $R_N(\omega)$ in Theorem 2.1. | Simulation 06 |
 
@@ -89,7 +89,7 @@ The equation details are collected in
 | Spectral line | A Dirac-delta peak in the spectrum of a periodic or sinusoidal signal. | Peaks at harmonic frequencies. | Equations (2.67)-(2.69) |
 | Cospectrum | The real part of a cross-spectrum. | $\mathrm{Re}\Phi_{su}(\omega)$. | Cross-spectral analysis |
 | Quadrature spectrum | The imaginary part of a cross-spectrum. | $\mathrm{Im}\Phi_{su}(\omega)$. | Cross-spectral analysis |
-| Amplitude spectrum | The magnitude of a cross-spectrum. | $\lvert|\Phi_{su}(\omega)\rvert|$. | Cross-spectral analysis |
+| Amplitude spectrum | The magnitude of a cross-spectrum. | $\lvert\Phi_{su}(\omega)\rvert$. | Cross-spectral analysis |
 | Phase spectrum | The phase of a cross-spectrum. | $\arg\Phi_{su}(\omega)$. | Cross-spectral analysis |
 | Second-order properties | Mean, covariance, and related spectral quantities. | Spectra do not determine the full probability distribution. | Section 2.3 |
 
@@ -97,10 +97,10 @@ The equation details are collected in
 
 | Term | Meaning | Notation or equation | Related analysis |
 |---|---|---|---|
-| Filtered-noise spectrum | The spectrum produced by filtering white noise. | $\Phi_v(\omega)=\lambda\lvert|H(e^{\mathrm{i}\omega})\rvert^2$. | Equation (2.70), Simulation 05 |
-| Spectrum transformation theorem | A stable filter multiplies the input spectrum by its squared frequency-response magnitude. | $\Phi_s(\omega)=\lvertG(e^{\mathrm{i}\omega})\rvert|^2\Phi_w(\omega)$. | Theorem 2.2 |
+| Filtered-noise spectrum | The spectrum produced by filtering white noise. | $\Phi_v(\omega)=\lambda\lvert H(e^{\mathrm{i}\omega})\rvert^2$. | Equation (2.70), Simulation 05 |
+| Spectrum transformation theorem | A stable filter multiplies the input spectrum by its squared frequency-response magnitude. | $\Phi_s(\omega)=\lvert G(e^{\mathrm{i}\omega})\rvert^2\Phi_w(\omega)$. | Theorem 2.2 |
 | Cross-spectrum transformation | The filter also transforms the cross-spectrum. | $\Phi_{sw}(\omega)=G(e^{\mathrm{i}\omega})\Phi_w(\omega)$. | Equation (2.80) |
-| Spectral factorization | Construction of a stable filter whose squared magnitude equals a given positive spectrum, up to noise variance. | $\Phi_v(\omega)=\lambda\lvert|R(e^{\mathrm{i}\omega})\rvert|^2$. | Section 2.3 |
+| Spectral factorization | Construction of a stable filter whose squared magnitude equals a given positive spectrum, up to noise variance. | $\Phi_v(\omega)=\lambda\lvert R(e^{\mathrm{i}\omega})\rvert^2$. | Section 2.3 |
 | AR model | A process explained by its own past plus white noise. | $A(q)v(t)=e(t)$. | Equation (2.86) |
 | MA model | A process formed by a finite moving average of white noise. | $v(t)=C(q)e(t)$. | Equation (2.87) |
 | ARMA model | A process combining autoregressive and moving-average parts. | $A(q)v(t)=C(q)e(t)$. | Equations (2.84)-(2.85) |
@@ -120,16 +120,6 @@ The equation details are collected in
 ## 8. Glossary connection map
 
 ```mermaid
----
-config:
-  flowchart:
-    htmlLabels: true
-    wrappingWidth: 220
-    minNodeWidth: 220
-    padding: 18
-    nodeSpacing: 35
-    rankSpacing: 55
----
 flowchart TD
     A["Impulse response<br/>g(k)"]
     B["Transfer operator<br/>G(q), H(q)"]

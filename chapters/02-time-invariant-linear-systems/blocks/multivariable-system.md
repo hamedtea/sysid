@@ -112,6 +112,16 @@ Consequently, $Φ_y(ω)$ is Hermitian and positive semidefinite.
 ## 5. Conceptual block
 
 ```mermaid
+---
+config:
+  flowchart:
+    htmlLabels: true
+    wrappingWidth: 220
+    minNodeWidth: 220
+    padding: 18
+    nodeSpacing: 35
+    rankSpacing: 55
+---
 flowchart LR
     U["Vector input u(t)"] --> G["Matrix G(q)"]
     E["Vector innovation e(t)"] --> H["Matrix H(q)"]
