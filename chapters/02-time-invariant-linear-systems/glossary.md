@@ -68,7 +68,7 @@ The equation details are collected in
 | Inverse DFT | Reconstructs the finite record from its Fourier coefficients. | Inverse relation (2.38). | DFT simulation |
 | Roots of unity | Complex numbers equally spaced on the unit circle. | $\frac1N\sum_{k=1}^{N}e^{2\pi\mathrm{i}rk/N}=0$ for $r=1,\ldots,N-1$. | Equation (2.39) |
 | Orthogonality | Different DFT basis sinusoids have zero inner product. | Consequence of the roots-of-unity identity. | DFT and Parseval |
-| Periodogram | The squared magnitude of the finite Fourier transform, normalized by record length. | $I_N(\omega)=\frac1N\lvert U_N(\omega)\rvert^2$. | Equation (2.43) |
+| Periodogram | The squared magnitude of the normalized finite Fourier transform. | $I_N(\omega)=\lvert U_N(\omega)\rvert^2$. | Equation (2.43) |
 | Parseval's relation | Time-domain signal energy equals frequency-domain energy. | Equation (2.44). | Simulation 03 |
 | Boundary effect | The difference between filtering an infinite sequence and filtering a finite record. | $R_N(\omega)$ in Theorem 2.1. | Simulation 06 |
 

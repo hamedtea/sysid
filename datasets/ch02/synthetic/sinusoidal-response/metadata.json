@@ -1,0 +1,27 @@
+{
+  "experiment": "Chapter 2 Simulation 02: sinusoidal response",
+  "equations": "(2.32)--(2.36)",
+  "deterministic": true,
+  "system": {
+    "transfer_function": "G(q) = 0.8 q^(-1) / (1 - 0.6 q^(-1))",
+    "difference_equation": "y(k) = 0.6 y(k-1) + 0.8 u(k-1)",
+    "gain": 0.8,
+    "pole": 0.6
+  },
+  "input": {
+    "signal": "u(k) = A cos(omega0 k + phi_u)",
+    "amplitude": 1.0,
+    "phase": 0.0,
+    "dft_bin": 64,
+    "omega0_rad_per_sample": 0.19634954084936207
+  },
+  "sampling": {
+    "sample_period": 1.0,
+    "n_samples": 2048,
+    "burn_in": 200
+  },
+  "files": {
+    "data": "data.npz",
+    "generator": "generate_data.py"
+  }
+}

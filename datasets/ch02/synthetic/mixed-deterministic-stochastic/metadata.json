@@ -1,0 +1,22 @@
+{
+  "experiment": "Chapter 2 Simulation 10: mixed deterministic and stochastic signal",
+  "equations": "(2.69)--(2.73), especially (2.71)--(2.73)",
+  "random_seed": 321,
+  "model": {
+    "signal": "s(k) = u(k) + v(k)",
+    "deterministic_component": "u(k) = A cos(omega0 k + phase)",
+    "stochastic_component": "v(k) = 1/(1 - 0.7 q^(-1)) e(k)"
+  },
+  "record": {
+    "n_samples": 8192,
+    "burn_in": 1000,
+    "n_segments": 16,
+    "sample_period": 1.0,
+    "deterministic_bin": 128,
+    "omega0_rad_per_sample": 0.09817477042468103
+  },
+  "files": {
+    "data": "data.npz",
+    "generator": "generate_data.py"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "parameters": {
+    "n_samples": 8192,
+    "noise_variance": 0.25,
+    "ar_coefficient": 0.6,
+    "ma_coefficient": 0.4,
+    "n_averaged_segments": 16
+  },
+  "factorization": {
+    "pole": 0.6,
+    "zero": -0.4,
+    "pole_inside_unit_circle": true,
+    "zero_inside_unit_circle": true,
+    "max_factorization_error": 3.1086244689504383e-15
+  },
+  "spectrum": {
+    "theoretical_min": 0.03515625,
+    "theoretical_max": 3.0625,
+    "averaged_periodogram_relative_rmse": 0.24428174371877173
+  },
+  "dataset": "datasets/ch02/synthetic/spectral-factorization-arma",
+  "artifacts": {
+    "figure": "figures/spectral-factorization-arma.png",
+    "results": "results.json"
+  }
+}

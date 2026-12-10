@@ -35,7 +35,8 @@ frequency-response interpretation of the transfer function.
 For a finite record $s(1),\ldots,s(N)$, define the finite Fourier transform
 
 $$
-S_N(ω)=\sum_{t=1}^{N}s(t)e^{-iωt}.
+S_N(ω)=\frac{1}{\sqrt{N}}
+\sum_{t=1}^{N}s(t)e^{-iωt}.
 \qquad\text{(2.37)}
 $$
 
@@ -49,7 +50,8 @@ the values $S_N(ω_k)$ form the discrete Fourier transform (DFT). The inverse
 DFT reconstructs the record:
 
 $$
-s(t)=\frac{1}{N}\sum_{k=0}^{N-1}S_N(ω_k)e^{iω_k t}.
+s(t)=\frac{1}{\sqrt{N}}
+\sum_{k=0}^{N-1}S_N(ω_k)e^{iω_k t}.
 \qquad\text{(2.40)}
 $$
 
@@ -71,7 +73,7 @@ is the orthogonality relation behind the inverse DFT.
 The periodogram of a finite record is
 
 $$
-Φ_N(ω)=\frac{1}{N}\left|S_N(ω)\right|^2.
+Φ_N(ω)=\left|S_N(ω)\right|^2.
 \qquad\text{(2.43)}
 $$
 
@@ -80,7 +82,7 @@ DFT-domain energy:
 
 $$
 \sum_{t=1}^{N}|s(t)|^2
-=\frac{1}{N}\sum_{k=0}^{N-1}|S_N(ω_k)|^2.
+=\sum_{k=0}^{N-1}|S_N(ω_k)|^2.
 \qquad\text{(2.44)}
 $$
 
@@ -163,16 +165,6 @@ when the disturbance is uncorrelated with the input.
 ## 6. Conceptual block
 
 ```mermaid
----
-config:
-  flowchart:
-    htmlLabels: true
-    wrappingWidth: 220
-    minNodeWidth: 220
-    padding: 18
-    nodeSpacing: 35
-    rankSpacing: 55
----
 flowchart TD
     T["Time-domain record"] --> F["Finite Fourier transform"]
     F --> P["Periodogram"]

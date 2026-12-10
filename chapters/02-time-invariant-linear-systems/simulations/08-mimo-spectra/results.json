@@ -1,0 +1,40 @@
+{
+  "parameters": {
+    "n_samples": 8192,
+    "sample_period": 1.0,
+    "n_averaged_segments": 16,
+    "segment_length": 512
+  },
+  "verification": {
+    "diagonal_relative_rmse": 0.32107454541995994,
+    "cross_spectrum_relative_rmse": 1.3183057028881173
+  },
+  "selected_frequency": {
+    "omega_rad_per_sample": 0.09817477042468103,
+    "theoretical_real_matrix": [
+      [
+        2.4621941095101896,
+        0.6586547734685461
+      ],
+      [
+        0.658654773468546,
+        1.6331580983783152
+      ]
+    ],
+    "estimated_real_matrix": [
+      [
+        3.445365552565619,
+        0.6355151979445854
+      ],
+      [
+        0.6355151979445854,
+        2.0745125022594526
+      ]
+    ]
+  },
+  "dataset": "datasets/ch02/synthetic/mimo-spectra",
+  "artifacts": {
+    "figure": "figures/mimo-spectra.png",
+    "results": "results.json"
+  }
+}

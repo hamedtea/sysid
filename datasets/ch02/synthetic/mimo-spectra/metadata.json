@@ -1,0 +1,62 @@
+{
+  "experiment": "Chapter 2 Simulation 08: MIMO spectra",
+  "equations": "(2.88)--(2.96)",
+  "dimensions": {
+    "inputs": 2,
+    "outputs": 2
+  },
+  "random_seed": 10,
+  "covariances": {
+    "Lambda_u": [
+      [
+        1.0,
+        0.2
+      ],
+      [
+        0.2,
+        0.7
+      ]
+    ],
+    "Lambda_e": [
+      [
+        0.25,
+        0.05
+      ],
+      [
+        0.05,
+        0.16
+      ]
+    ]
+  },
+  "transfer_matrices": {
+    "G": [
+      [
+        "0.7 q^(-1)/(1 - 0.5 q^(-1))",
+        "0.2 q^(-1)/(1 - 0.4 q^(-1))"
+      ],
+      [
+        "-0.1 q^(-1)/(1 - 0.3 q^(-1))",
+        "0.6 q^(-1)/(1 - 0.6 q^(-1))"
+      ]
+    ],
+    "H": [
+      [
+        "1/(1 - 0.4 q^(-1))",
+        "0.15 q^(-1)/(1 - 0.3 q^(-1))"
+      ],
+      [
+        "0.1 q^(-1)/(1 - 0.2 q^(-1))",
+        "1/(1 - 0.5 q^(-1))"
+      ]
+    ]
+  },
+  "record": {
+    "n_samples": 8192,
+    "burn_in": 1000,
+    "sample_period": 1.0
+  },
+  "files": {
+    "data": "data.npz",
+    "generator": "generate_data.py"
+  }
+}

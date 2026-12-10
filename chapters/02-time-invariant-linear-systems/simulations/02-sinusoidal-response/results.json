@@ -1,0 +1,37 @@
+{
+  "parameters": {
+    "n_samples": 2048,
+    "dft_bin": 64,
+    "sample_period": 1.0,
+    "omega0_rad_per_sample": 0.19634954084936207,
+    "system_gain": 0.8,
+    "system_pole": 0.6
+  },
+  "theoretical": {
+    "transfer_real": 1.6641107423276664,
+    "transfer_imag": -0.8525852161286652,
+    "gain": 1.8698037633643538,
+    "phase_rad": -0.47346829023493364,
+    "phase_deg": -27.127734763736825
+  },
+  "estimated": {
+    "transfer_real": 1.6641107423276664,
+    "transfer_imag": -0.8525852161286653,
+    "gain": 1.8698037633643538,
+    "phase_rad": -0.4734682902349337,
+    "phase_deg": -27.12773476373683
+  },
+  "verification": {
+    "complex_transfer_error": 1.1102230246251565e-16,
+    "gain_error": 0.0,
+    "phase_error_rad": -5.551115123125783e-17,
+    "time_domain_rmse": 2.86898676507319e-14,
+    "input_dft_leakage_ratio": 0.0,
+    "output_dft_leakage_ratio": 0.0
+  },
+  "dataset": "datasets/ch02/synthetic/sinusoidal-response",
+  "artifacts": {
+    "figure": "figures/sinusoidal-response.png",
+    "results": "results.json"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "parameters": {
+    "n_samples": 512,
+    "sample_period": 1.0,
+    "sinusoid_bin": 20,
+    "periodic_period": 16
+  },
+  "sinusoid": {
+    "peak_bins": [
+      492,
+      20,
+      19,
+      493
+    ],
+    "measured_peak_periodogram": 184.31999999999994,
+    "theoretical_peak_periodogram": 184.32,
+    "relative_peak_error": 3.0839528461809903e-16
+  },
+  "periodic_signal": {
+    "harmonic_bin_spacing": 32,
+    "largest_bins": [
+      96,
+      416,
+      160,
+      352,
+      480,
+      32,
+      288,
+      224
+    ],
+    "off_harmonic_energy_ratio": 0.0
+  },
+  "verification": {
+    "sinusoid_parseval_relative_error": 3.0839528461809903e-16,
+    "periodic_parseval_relative_error": 2.220446049250313e-16
+  },
+  "dataset": "datasets/ch02/synthetic/periodogram",
+  "artifacts": {
+    "figure": "figures/periodogram.png",
+    "results": "results.json"
+  }
+}

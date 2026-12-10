@@ -1,0 +1,29 @@
+{
+  "experiment": "Chapter 2 Simulation 07: ergodicity",
+  "theorem": "Theorem 2.3, equations (2.86)--(2.87)",
+  "random_seed": 7,
+  "model": {
+    "filter": "H(q) = 1 / (1 - 0.7 q^(-1))",
+    "noise_variance": 0.25,
+    "pole": 0.7,
+    "theoretical_variance": 0.49019607843137253
+  },
+  "record": {
+    "n_samples": 16384,
+    "burn_in": 1000,
+    "prefix_lengths": [
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192,
+      16384
+    ],
+    "max_lag": 20
+  },
+  "files": {
+    "data": "data.npz",
+    "generator": "generate_data.py"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parameters": {
+    "n_samples": 1024,
+    "system_gain": 0.8,
+    "system_pole": 0.6,
+    "input_bound": 1.0,
+    "C_G": 4.999999999999999
+  },
+  "theorem_bound": {
+    "remainder_bound": 0.31249999999999994,
+    "max_observed_remainder": 1.995932757225581e-14,
+    "bound_ratio": 6.38698482312186e-14
+  },
+  "verification": {
+    "max_time_domain_boundary_difference": 1.10001351378938,
+    "remainder_below_bound": true
+  },
+  "dataset": "datasets/ch02/synthetic/finite-record-filtering",
+  "artifacts": {
+    "figure": "figures/finite-record-filtering.png",
+    "results": "results.json"
+  }
+}

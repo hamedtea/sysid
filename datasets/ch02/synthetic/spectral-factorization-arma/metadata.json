@@ -1,0 +1,21 @@
+{
+  "experiment": "Chapter 2 Simulation 09: spectral factorization and ARMA",
+  "equations": "(2.84)--(2.87)",
+  "random_seed": 123,
+  "arma": {
+    "A(q)": "1 - 0.6 q^(-1)",
+    "C(q)": "1 + 0.4 q^(-1)",
+    "H(q)": "(1 + 0.4 q^(-1))/(1 - 0.6 q^(-1))",
+    "difference_equation": "v(k) - 0.6 v(k-1) = e(k) + 0.4 e(k-1)"
+  },
+  "noise_variance": 0.25,
+  "record": {
+    "n_samples": 8192,
+    "burn_in": 1000,
+    "sample_period": 1.0
+  },
+  "files": {
+    "data": "data.npz",
+    "generator": "generate_data.py"
+  }
+}

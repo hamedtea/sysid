@@ -1,0 +1,19 @@
+{
+  "experiment": "Chapter 2 Simulation 04: periodogram",
+  "equations": "(2.43), (2.46), and (2.49)",
+  "deterministic": true,
+  "record": {
+    "n_samples": 512,
+    "sample_period": 1.0,
+    "periodic_period": 16
+  },
+  "sinusoid": {
+    "bin": 20,
+    "amplitude": 1.2,
+    "phase": 0.15
+  },
+  "files": {
+    "data": "data.npz",
+    "generator": "generate_data.py"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "parameters": {
+    "n_samples": 256,
+    "sample_period": 1.0
+  },
+  "energy": {
+    "time_domain": 185.59999999999997,
+    "frequency_domain": 185.59999999999997
+  },
+  "verification": {
+    "relative_parseval_error": 0.0,
+    "max_inverse_dft_error": 6.661338147750939e-16
+  },
+  "dominant_positive_bins": [
+    {
+      "bin": 17,
+      "omega_rad_per_sample": 0.4172427743048944,
+      "magnitude": 7.999999999999998
+    },
+    {
+      "bin": 61,
+      "omega_rad_per_sample": 1.4971652489763858,
+      "magnitude": 4.8
+    },
+    {
+      "bin": 89,
+      "omega_rad_per_sample": 2.184388641949153,
+      "magnitude": 2.400000000000002
+    }
+  ],
+  "dataset": "datasets/ch02/synthetic/dft-and-parseval",
+  "artifacts": {
+    "figure": "figures/dft-and-parseval.png",
+    "results": "results.json"
+  }
+}

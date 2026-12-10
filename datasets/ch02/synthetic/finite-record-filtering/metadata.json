@@ -1,0 +1,27 @@
+{
+  "experiment": "Chapter 2 Simulation 06: finite-record filtering",
+  "theorem": "Theorem 2.1, equations (2.50)--(2.56)",
+  "system": {
+    "transfer_function": "G(q) = 0.8 q^(-1) / (1 - 0.6 q^(-1))",
+    "gain": 0.8,
+    "pole": 0.6,
+    "C_G_sum_k_abs_g_k": 4.999999999999999
+  },
+  "input": {
+    "bound_used_in_theorem": 1.0,
+    "cosine_amplitude": 0.6,
+    "sine_amplitude": 0.4,
+    "cosine_bin": 7,
+    "sine_bin": 13
+  },
+  "record": {
+    "n_samples": 1024,
+    "history": 2000,
+    "sample_period": 1.0,
+    "remainder_bound": 0.31249999999999994
+  },
+  "files": {
+    "data": "data.npz",
+    "generator": "generate_data.py"
+  }
+}

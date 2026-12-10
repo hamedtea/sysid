@@ -1,0 +1,34 @@
+{
+  "experiment": "Chapter 2 Simulation 03: DFT and Parseval",
+  "equations": "(2.37)--(2.44)",
+  "deterministic": true,
+  "record": {
+    "n_samples": 256,
+    "sample_period": 1.0,
+    "signal": "cosine + sine + phase-shifted cosine on DFT-grid bins"
+  },
+  "components": [
+    {
+      "kind": "cosine",
+      "bin": 17,
+      "amplitude": 1.0,
+      "phase": 0.0
+    },
+    {
+      "kind": "sine",
+      "bin": 61,
+      "amplitude": 0.6,
+      "phase": 0.0
+    },
+    {
+      "kind": "cosine",
+      "bin": 89,
+      "amplitude": 0.3,
+      "phase": 0.2
+    }
+  ],
+  "files": {
+    "data": "data.npz",
+    "generator": "generate_data.py"
+  }
+}

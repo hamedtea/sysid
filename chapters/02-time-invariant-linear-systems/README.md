@@ -20,9 +20,9 @@ The central goal is to move between four views of a system:
 
 The main system representation is
 
-```math
+$$
 y(t)=G(q)u(t)+H(q)e(t).
-```
+$$
 
 Here, $G(q)$ describes the input-output dynamics and $H(q)e(t)$ describes
 additive disturbances.
@@ -101,9 +101,9 @@ matrices, covariance matrices, and spectral-density matrices.
 
 The chapter concludes with the basic representation
 
-```math
+$$
 y(t)=G(q)u(t)+H(q)e(t).
-```
+$$
 
 ## Central concept map
 
@@ -112,7 +112,7 @@ The relationships between the main ideas are shown in
 
 The central chain is
 
-```math
+$$
 g(k)
 \longrightarrow
 G(q)
@@ -122,7 +122,7 @@ G(e^{\mathrm{i}\omega})
 \Phi_s(\omega)
 \longrightarrow
 \text{periodogram and identification}.
-```
+$$
 
 ## Key equations
 
@@ -130,23 +130,23 @@ G(e^{\mathrm{i}\omega})
 
 Equation (2.6) gives the discrete-time impulse-response model:
 
-```math
+$$
 y(t)=\sum_{k=1}^{\infty}g(k)u(t-k).
-```
+$$
 
 The transfer operators are
 
-```math
+$$
 G(q)=\sum_{k=1}^{\infty}g(k)q^{-k},
 \qquad
 H(q)=\sum_{k=0}^{\infty}h(k)q^{-k}.
-```
+$$
 
 The noise model is usually normalized as monic:
 
-```math
+$$
 h(0)=1.
-```
+$$
 
 These are equations (2.16), (2.18), and (2.31).
 
@@ -154,41 +154,41 @@ These are equations (2.16), (2.18), and (2.31).
 
 For $u(t)=\cos(\omega t)$,
 
-```math
+$$
 y(t)=
 \left|G(e^{\mathrm{i}\omega})\right|
 \cos\left(
 \omega t+\arg G(e^{\mathrm{i}\omega})
 \right).
-```
+$$
 
 This is equation (2.33).
 
 ### Finite Fourier transform and periodogram
 
-```math
+$$
 U_N(\omega)
 =
 \frac{1}{\sqrt{N}}
 \sum_{t=1}^{N}u(t)e^{-\mathrm{i}\omega t}.
-```
+$$
 
 The periodogram is
 
-```math
-I_N(\omega)=\frac{1}{N}\left|U_N(\omega)\right|^2.
-```
+$$
+I_N(\omega)=\left|U_N(\omega)\right|^2.
+$$
 
 These are equations (2.37) and (2.43).
 
 Parseval's relation provides an energy check:
 
-```math
+$$
 \sum_{t=1}^{N}\left|u(t)\right|^2
 =
 \sum_{k=1}^{N}
 \left|U_N\left(\frac{2\pi k}{N}\right)\right|^2.
-```
+$$
 
 This is equation (2.44).
 
@@ -196,49 +196,49 @@ This is equation (2.44).
 
 For a quasi-stationary signal,
 
-```math
+$$
 \Phi_s(\omega)
 =
 \sum_{\tau=-\infty}^{\infty}
 R_s(\tau)e^{-\mathrm{i}\omega\tau}.
-```
+$$
 
 This is equation (2.63).
 
 For filtered white noise,
 
-```math
+$$
 v(t)=H(q)e(t)
 \quad\Longrightarrow\quad
 \Phi_v(\omega)
 =
 \lambda\left|H(e^{\mathrm{i}\omega})\right|^2.
-```
+$$
 
 This is equation (2.70).
 
 The general filtering theorem is
 
-```math
+$$
 s(t)=G(q)w(t)
 \quad\Longrightarrow\quad
 \Phi_s(\omega)
 =
 \left|G(e^{\mathrm{i}\omega})\right|^2
 \Phi_w(\omega).
-```
+$$
 
 This is the result of equations (2.78)--(2.79).
 
 For the disturbed input-output model,
 
-```math
+$$
 \Phi_y(\omega)
 =
 \left|G(e^{\mathrm{i}\omega})\right|^2\Phi_u(\omega)
 +
 \lambda\left|H(e^{\mathrm{i}\omega})\right|^2.
-```
+$$
 
 This is equation (2.82).
 
@@ -297,17 +297,45 @@ simulations/
 └── 10-mixed-deterministic-stochastic/
 ```
 
-Each simulation will eventually contain:
+The completed experiments are:
+
+- [Impulse response and sampling](simulations/01-impulse-response-sampling/),
+  implementing equations (2.1)--(2.6);
+- [Sinusoidal response](simulations/02-sinusoidal-response/), implementing
+  equations (2.32)--(2.36).
+- [DFT and Parseval](simulations/03-dft-and-parseval/), implementing
+  equations (2.37)--(2.44);
+- [Periodogram](simulations/04-periodogram/), implementing equation (2.43)
+  and the deterministic spectral-line examples;
+- [Filtered white noise](simulations/05-filtered-white-noise/), implementing
+  equation (2.70).
+- [Finite-record filtering](simulations/06-finite-record-filtering/),
+  implementing Theorem 2.1;
+- [Ergodicity](simulations/07-ergodicity/), implementing Theorem 2.3;
+- [MIMO spectra](simulations/08-mimo-spectra/), implementing the matrix
+  spectral relations in equations (2.90)--(2.96);
+- [Spectral factorization and ARMA](simulations/09-spectral-factorization-arma/),
+  implementing equations (2.84)--(2.87);
+- [Mixed deterministic and stochastic signal](simulations/10-mixed-deterministic-stochastic/),
+  implementing equations (2.71)--(2.73).
+
+The first four are deterministic synthetic experiments. The filtered-white-
+noise experiment uses a seeded stochastic dataset. Source records are stored
+separately under the repository-level `datasets/ch02/synthetic/` directory and
+are loaded by their analysis scripts.
+
+Each simulation contains, or will contain:
 
 ```text
 README.md
-run_synthetic.py
-run_real.py
+run_experiment.py
 figures/
+results.json
 ```
 
-The synthetic script verifies the theory with known parameters. The real-data
-script applies the same analysis to a measured dataset.
+The experiment script verifies the theory with known parameters. Reusable
+datasets are stored under the repository-level `datasets/` directory, while
+figures and numerical results remain next to the experiment code.
 
 ## Recommended study order
 

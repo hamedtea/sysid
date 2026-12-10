@@ -1,0 +1,30 @@
+{
+  "parameters": {
+    "n_samples": 4096,
+    "sample_period": 1.0,
+    "noise_variance": 0.25,
+    "filter_pole": 0.7,
+    "n_averaged_segments": 8,
+    "segment_length": 512
+  },
+  "variance": {
+    "white_noise_sample": 0.25060060716752935,
+    "white_noise_theoretical": 0.25,
+    "filtered_noise_sample": 0.49630056336720013,
+    "filtered_noise_theoretical": 0.49019607843137253
+  },
+  "spectrum": {
+    "averaged_periodogram_relative_rmse": 0.3605921671030218,
+    "averaged_periodogram_median_ratio": 0.9706771497312545,
+    "theoretical_spectrum_min": 0.08650519031141869,
+    "theoretical_spectrum_max": 2.7777777777777772
+  },
+  "verification": {
+    "raw_periodogram_parseval_relative_error": 2.2318989374965187e-16
+  },
+  "dataset": "datasets/ch02/synthetic/filtered-white-noise",
+  "artifacts": {
+    "figure": "figures/filtered-white-noise.png",
+    "results": "results.json"
+  }
+}

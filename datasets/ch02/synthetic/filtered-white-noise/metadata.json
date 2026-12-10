@@ -1,0 +1,25 @@
+{
+  "experiment": "Chapter 2 Simulation 05: filtered white noise",
+  "equation": "(2.70)",
+  "deterministic_generation": false,
+  "random_seed": 42,
+  "white_noise": {
+    "distribution": "Gaussian",
+    "variance": 0.25
+  },
+  "filter": {
+    "transfer_function": "H(q) = 1 / (1 - 0.7 q^(-1))",
+    "difference_equation": "v(k) = 0.7 v(k-1) + e(k)",
+    "pole": 0.7
+  },
+  "sampling": {
+    "sample_period": 1.0,
+    "n_samples": 4096,
+    "burn_in": 1000
+  },
+  "theoretical_variance_of_v": 0.49019607843137253,
+  "files": {
+    "data": "data.npz",
+    "generator": "generate_data.py"
+  }
+}

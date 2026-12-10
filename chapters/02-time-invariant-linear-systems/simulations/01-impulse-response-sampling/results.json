@@ -1,0 +1,27 @@
+{
+  "parameters": {
+    "gain": 1.5,
+    "time_constant": 2.0,
+    "sample_period": 0.5,
+    "n_samples": 40
+  },
+  "continuous_impulse_response": "g(tau) = gain/time_constant * exp(-tau/time_constant)",
+  "sampled_impulse_response": "g_T(ell) = gain * [exp(-(ell-1)T/time_constant) - exp(-ell T/time_constant)]",
+  "discrete_pole": 0.7788007830714049,
+  "discrete_transfer_function": "G_T(q) = gain*(1-a) q^(-1)/(1-a q^(-1)), a=exp(-T/time_constant)",
+  "finite_response_sum": 1.4999319001053562,
+  "max_impulse_sampling_error": 2.389581588158052e-16,
+  "max_convolution_implementation_error": 3.3306690738754696e-16,
+  "unrepresented_impulse_response_tail": 6.809989464384714e-05,
+  "first_five_sampled_coefficients": [
+    0.3317988253928927,
+    0.2584051850381572,
+    0.2012461604574281,
+    0.15673066735435853,
+    0.12206196646687836
+  ],
+  "artifacts": {
+    "figure": "figures/impulse-response-sampling.png",
+    "data": "data.npz"
+  }
+}

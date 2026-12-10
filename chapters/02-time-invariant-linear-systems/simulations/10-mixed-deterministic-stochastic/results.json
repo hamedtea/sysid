@@ -1,0 +1,24 @@
+{
+  "parameters": {
+    "n_samples": 8192,
+    "n_segments": 16,
+    "segment_length": 512,
+    "deterministic_bin_full_record": 128,
+    "deterministic_bin_per_segment": 8
+  },
+  "spectral_lines": {
+    "deterministic_periodogram_peak": 127.99999999999994,
+    "mixed_periodogram_at_line": 130.41211074923385,
+    "noise_spectrum_at_line": 2.584209498859562
+  },
+  "verification": {
+    "max_additive_time_domain_error": 4.440892098500626e-16,
+    "background_absolute_rmse": 0.2174425496688616,
+    "mixed_minus_expected_mean_background": 0.00371272806822829
+  },
+  "dataset": "datasets/ch02/synthetic/mixed-deterministic-stochastic",
+  "artifacts": {
+    "figure": "figures/mixed-deterministic-stochastic.png",
+    "results": "results.json"
+  }
+}
