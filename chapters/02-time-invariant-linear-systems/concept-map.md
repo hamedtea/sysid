@@ -4,6 +4,17 @@ This diagram follows the main development of Chapter 2 in the 1999 edition
 of Ljung's *System Identification: Theory for the User*.
 
 ```mermaid
+%%{init: {
+  "fontSize": 18,
+  "flowchart": {
+    "minNodeWidth": 240,
+    "wrappingWidth": 220,
+    "padding": 18,
+    "nodeSpacing": 40,
+    "rankSpacing": 60,
+    "curve": "linear"
+  }
+}}%%
 flowchart TD
     A["Impulse response<br/>g(k)"]
     B["Shift operator and transfer functions<br/>G(q), H(q)"]
