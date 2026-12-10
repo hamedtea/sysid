@@ -120,6 +120,16 @@ The equation details are collected in
 ## 8. Glossary connection map
 
 ```mermaid
+---
+config:
+  flowchart:
+    htmlLabels: true
+    wrappingWidth: 220
+    minNodeWidth: 220
+    padding: 18
+    nodeSpacing: 35
+    rankSpacing: 55
+---
 flowchart TD
     A["Impulse response<br/>g(k)"]
     B["Transfer operator<br/>G(q), H(q)"]
