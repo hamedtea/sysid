@@ -1,0 +1,26 @@
+{
+  "parameters": {
+    "n_samples": 4096,
+    "sample_period": 1.0,
+    "burn_in": 1000,
+    "seed": 2026
+  },
+  "sample_statistics": {
+    "input_rms": 0.5951712655152999,
+    "innovation_variance": 0.24790400496376602,
+    "disturbance_variance": 0.4811741612625219,
+    "clean_output_variance": 1.2941036025830732,
+    "measured_output_variance": 1.6877166800231318
+  },
+  "theoretical": {
+    "innovation_variance": 0.25
+  },
+  "verification": {
+    "max_output_decomposition_error": 4.440892098500626e-16,
+    "innovation_variance_relative_error": 0.00838398014493591
+  },
+  "files": {
+    "figure": "chapters/03-simulation-prediction-control/simulations/01-model-simulation/figures/model-simulation.png",
+    "dataset": "datasets/ch03/synthetic/model-simulation"
+  }
+}

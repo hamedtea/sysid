@@ -17,7 +17,7 @@ The data-generation rules are documented in
 5. [Family of observers and predictors](05-observer-family/) — equations
    (3.35)–(3.45)
 
-Each completed experiment should contain:
+Each completed experiment contains:
 
 ```text
 README.md
@@ -27,9 +27,25 @@ figures/
 results.json
 ```
 
-Reusable data belong in `datasets/ch03/`, not inside the simulation folders.
-The prediction tests must explicitly verify that no future output samples are
-used.
+The shared numerical helpers are in `common.py`. Reusable data belong in
+`datasets/ch03/`, not inside the simulation folders. The prediction tests
+explicitly verify that no future output samples are used.
+
+## Run all datasets
+
+From the repository root, generate the five reusable datasets with:
+
+```bash
+python datasets/ch03/synthetic/model-simulation/generate_data.py
+python datasets/ch03/synthetic/inverse-filter-and-innovation/generate_data.py
+python datasets/ch03/synthetic/one-step-prediction/generate_data.py
+python datasets/ch03/synthetic/k-step-prediction/generate_data.py
+python datasets/ch03/synthetic/observer-family/generate_data.py
+```
+
+Then run the corresponding `run_experiment.py` files in the five experiment
+folders. Each runner writes a figure and `results.json` in its simulation
+folder.
 
 Section 3.4 control experiments are deferred until the prediction and observer
 blocks have been verified.

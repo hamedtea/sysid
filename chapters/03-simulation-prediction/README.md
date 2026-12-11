@@ -175,9 +175,9 @@ filtering theorem from Chapter 2.
 
 ## Focused simulation proposal
 
-The earlier 14-experiment plan is reduced to five experiments. Each experiment
-will use one reusable dataset and will contain a README, an executable script,
-figures, machine-readable results, and tests.
+The earlier 14-experiment plan is reduced to five implemented experiments.
+Each experiment uses one reusable dataset and contains a README, an executable
+script, figures, machine-readable results, and tests.
 
 ### 01 — Model simulation
 
@@ -197,16 +197,18 @@ when the innovation can be recovered causally and stably.
 
 Equations (3.12)–(3.25), especially equations (3.20), (3.21), and (3.25).
 
-Use MA(1), AR(1), and input-output examples. Compare predicted output with the
-true output and verify that the innovation is unpredictable from the past.
+Use the canonical input-output model with AR(1) noise. Compare predicted output
+with the true output and verify that the innovation is unpredictable from the
+past.
 
 ### 04 — $k$-step prediction
 
 Equations (3.26)–(3.34), with emphasis on equation (3.31).
 
 Compare prediction error variance as the horizon increases. Demonstrate that
-future innovations form the irreducible part of the error. A small matrix-valued
-example will verify the multivariable extension.
+future innovations form the irreducible part of the error. The current
+implementation focuses on the scalar equations; the multivariable extension
+can be added as a later dataset.
 
 ### 05 — Family of observers and predictors
 
@@ -235,7 +237,7 @@ trade-off between initial-condition decay and measurement-noise attenuation.
     └── 05-observer-family/
 ```
 
-Reusable data will be stored outside the experiment folders:
+Reusable data are stored outside the experiment folders:
 
 ```text
 datasets/ch03/

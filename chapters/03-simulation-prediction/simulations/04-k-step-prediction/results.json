@@ -1,0 +1,47 @@
+{
+  "parameters": {
+    "n_samples": 4096,
+    "horizons": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "noise_pole": 0.7,
+    "noise_variance": 0.25
+  },
+  "error_variance": [
+    {
+      "horizon": 1,
+      "empirical_error_variance": 0.2491983890981079,
+      "theoretical_error_variance": 0.25,
+      "relative_variance_error": 0.0032064436075683878
+    },
+    {
+      "horizon": 2,
+      "empirical_error_variance": 0.3735059515448674,
+      "theoretical_error_variance": 0.3725,
+      "relative_variance_error": 0.0027005410600466533
+    },
+    {
+      "horizon": 5,
+      "empirical_error_variance": 0.46991304888252056,
+      "theoretical_error_variance": 0.47634925249999993,
+      "relative_variance_error": 0.013511522446399506
+    },
+    {
+      "horizon": 10,
+      "empirical_error_variance": 0.4847939439777629,
+      "theoretical_error_variance": 0.4898049398710901,
+      "relative_variance_error": 0.010230594845870753
+    }
+  ],
+  "verification": {
+    "future_innovation_identity_max_abs_error": 6.661338147750939e-16,
+    "variance_increases_with_horizon": true
+  },
+  "files": {
+    "figure": "chapters/03-simulation-prediction-control/simulations/04-k-step-prediction/figures/k-step-prediction.png",
+    "dataset": "datasets/ch03/synthetic/k-step-prediction"
+  }
+}

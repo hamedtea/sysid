@@ -7,6 +7,19 @@ Evaluate prediction horizons $k=1,2,5,10$ for the same simulated system. Plot
 prediction error variance and compare the error with the future innovations
 that cannot be known at time $t$.
 
-A small two-channel example should verify the matrix extension in equation
-(3.34). Tests must check causality and the expected increase of uncertainty as
-the horizon increases.
+The current implementation uses the scalar model and verifies the future-
+innovation identity directly. Tests check the expected increase of uncertainty
+as the horizon increases.
+
+## Reproduce
+
+From the repository root:
+
+```bash
+python datasets/ch03/synthetic/k-step-prediction/generate_data.py
+python chapters/03-simulation-prediction-control/simulations/04-k-step-prediction/run_experiment.py
+python chapters/03-simulation-prediction-control/simulations/04-k-step-prediction/test_experiment.py
+```
+
+The reusable dataset is stored in
+`datasets/ch03/synthetic/k-step-prediction/`.

@@ -1,0 +1,19 @@
+{
+  "parameters": {
+    "n_samples": 4096,
+    "noise_pole": 0.7,
+    "causality_check_index": 300
+  },
+  "verification": {
+    "innovation_identity_max_abs_error": 7.771561172376096e-16,
+    "innovation_identity_rmse": 1.214061874119413e-16,
+    "prediction_error_variance": 0.2479542395511445,
+    "innovation_variance": 0.24795423955114448,
+    "error_past_output_correlation": -0.015386699479867651,
+    "future-output-causality_difference": 0.0
+  },
+  "files": {
+    "figure": "chapters/03-simulation-prediction-control/simulations/03-one-step-prediction/figures/one-step-prediction.png",
+    "dataset": "datasets/ch03/synthetic/one-step-prediction"
+  }
+}

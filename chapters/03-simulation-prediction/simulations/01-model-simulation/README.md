@@ -13,5 +13,19 @@ v^*(t)=H(q)e^*(t),
 y^*_{\mathrm{measured}}(t)=y^*(t)+v^*(t).
 ```
 
-The figure should show all three signals separately. Tests should verify
+The runner creates a four-panel figure showing these signals separately and
+writes a numerical decomposition check to `results.json`. The test verifies
 reproducibility, linear filtering, and the measured-output decomposition.
+
+## Reproduce
+
+From the repository root:
+
+```bash
+python datasets/ch03/synthetic/model-simulation/generate_data.py
+python chapters/03-simulation-prediction-control/simulations/01-model-simulation/run_experiment.py
+python chapters/03-simulation-prediction-control/simulations/01-model-simulation/test_experiment.py
+```
+
+The reusable dataset is stored in
+`datasets/ch03/synthetic/model-simulation/`.

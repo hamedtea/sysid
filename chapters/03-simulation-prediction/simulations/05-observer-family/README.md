@@ -24,3 +24,19 @@ should agree with
 \Phi_{\varepsilon}(\omega)
 =\left|W(e^{\mathrm{i}\omega})\right|^2\Phi_v(\omega).
 ```
+
+The runner compares the convolution and recursive observers, then evaluates
+the family $W(q)=1-\rho q^{-1}$ for several values of $\rho$.
+
+## Reproduce
+
+From the repository root:
+
+```bash
+python datasets/ch03/synthetic/observer-family/generate_data.py
+python chapters/03-simulation-prediction-control/simulations/05-observer-family/run_experiment.py
+python chapters/03-simulation-prediction-control/simulations/05-observer-family/test_experiment.py
+```
+
+The reusable dataset is stored in
+`datasets/ch03/synthetic/observer-family/`.

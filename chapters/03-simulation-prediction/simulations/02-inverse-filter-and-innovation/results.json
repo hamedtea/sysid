@@ -1,0 +1,21 @@
+{
+  "parameters": {
+    "n_samples": 512,
+    "h_pole": 0.7,
+    "zero_nonminimum": 1.2,
+    "finite_record_inverse_evaluation_starts_at": 1
+  },
+  "verification": {
+    "minimum_phase_filter_equation_max_abs_error": 0.0,
+    "nonminimum_phase_filter_equation_max_abs_error": 0.0,
+    "minimum_phase_recovery_max_abs_error": 2.220446049250313e-16,
+    "minimum_phase_recovery_rmse": 4.395026227251743e-17,
+    "stored_full_record_recovery_max_abs_error": 2.220446049250313e-16,
+    "nonminimum_phase_recovered_final_abs": 2.7289892525703787e+34,
+    "nonminimum_phase_growth_factor": 5.828349037633262e+34
+  },
+  "files": {
+    "figure": "chapters/03-simulation-prediction-control/simulations/02-inverse-filter-and-innovation/figures/inverse-filter-and-innovation.png",
+    "dataset": "datasets/ch03/synthetic/inverse-filter-and-innovation"
+  }
+}

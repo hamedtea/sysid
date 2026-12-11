@@ -1,0 +1,50 @@
+{
+  "parameters": {
+    "n_samples": 4096,
+    "rho_values": [
+      0.0,
+      0.4,
+      0.7,
+      0.9
+    ]
+  },
+  "observer_errors": {
+    "convolution_initial_rms": 0.12859929970463083,
+    "convolution_tail_rms": 1.5135062192981496e-16,
+    "recursive_rms_after_transient": 0.4176524299467494
+  },
+  "W_family": [
+    {
+      "rho": 0.0,
+      "error_variance_after_transient": 0.48418166129402224,
+      "error_rms_after_transient": 0.696144960140277,
+      "initial_condition_rms": 0.12859929970463083
+    },
+    {
+      "rho": 0.4,
+      "error_variance_after_transient": 0.2917950233761179,
+      "error_rms_after_transient": 0.5403249701064724,
+      "initial_condition_rms": 0.12859929970463083
+    },
+    {
+      "rho": 0.7,
+      "error_variance_after_transient": 0.2491655151563334,
+      "error_rms_after_transient": 0.4992032948990124,
+      "initial_condition_rms": 0.12859929970463083
+    },
+    {
+      "rho": 0.9,
+      "error_variance_after_transient": 0.26915559073297407,
+      "error_rms_after_transient": 0.5188059351635311,
+      "initial_condition_rms": 0.12859929970463083
+    }
+  ],
+  "verification": {
+    "family_error_filter_identity_max_abs_error": 1.1102230246251565e-15,
+    "convolution_tail_smaller_than_initial": true
+  },
+  "files": {
+    "figure": "chapters/03-simulation-prediction-control/simulations/05-observer-family/figures/observer-family.png",
+    "dataset": "datasets/ch03/synthetic/observer-family"
+  }
+}
