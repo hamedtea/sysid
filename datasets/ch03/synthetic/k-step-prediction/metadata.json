@@ -1,0 +1,27 @@
+{
+  "experiment": "Chapter 3 Simulation 04: k-step prediction",
+  "equations": "(3.26)--(3.34)",
+  "horizons": [
+    1,
+    2,
+    5,
+    10
+  ],
+  "predictor": "y_hat(t|t-k) = W_k(q)G(q)u(t) + [1-W_k(q)]y(t)",
+  "noise_model": "H(q) = 1 / (1 - 0.7 q^(-1))",
+  "theoretical_error_variance": "lambda * sum_{j=0}^{k-1} h_pole^(2j)",
+  "parameters": {
+    "n_samples": 4096,
+    "sample_period": 1.0,
+    "burn_in": 1000,
+    "seed": 2026,
+    "noise_variance": 0.25,
+    "g_gain": 0.8,
+    "g_pole": 0.6,
+    "h_pole": 0.7
+  },
+  "files": {
+    "data": "data.npz",
+    "generator": "generate_data.py"
+  }
+}

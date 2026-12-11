@@ -1,0 +1,29 @@
+{
+  "experiment": "Chapter 3 Simulation 05: observer family",
+  "equations": "(3.35)--(3.45)",
+  "deterministic_model": "y^D(t) = G(q)u(t)",
+  "convolution_observer": "y_hat(t|t-1) = sum_{j>=1} g(j)u(t-j)",
+  "recursive_observer": "y_hat(t|t-1) = 0.6 y(t-1) + 0.8 u(t-1)",
+  "W_family": "W(q) = 1 - rho q^(-1)",
+  "rho_values": [
+    0.0,
+    0.4,
+    0.7,
+    0.9
+  ],
+  "spectrum_relation": "Phi_epsilon(omega) = |W(exp(i omega))|^2 Phi_v(omega)",
+  "parameters": {
+    "n_samples": 4096,
+    "sample_period": 1.0,
+    "burn_in": 1000,
+    "seed": 2026,
+    "noise_variance": 0.25,
+    "g_gain": 0.8,
+    "g_pole": 0.6,
+    "h_pole": 0.7
+  },
+  "files": {
+    "data": "data.npz",
+    "generator": "generate_data.py"
+  }
+}

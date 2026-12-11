@@ -1,0 +1,30 @@
+{
+  "experiment": "Chapter 3 Simulation 01: model simulation",
+  "equations": "(3.1)--(3.3)",
+  "model": {
+    "G(q)": "0.8 q^(-1) / (1 - 0.6 q^(-1))",
+    "H(q)": "1 / (1 - 0.7 q^(-1))",
+    "description": "y(t) = G(q)u(t) + H(q)e(t)"
+  },
+  "signals": {
+    "u": "known broadband input",
+    "e": "Gaussian innovation",
+    "y_clean": "G(q)u(t)",
+    "v": "H(q)e(t)",
+    "y": "y_clean(t) + v(t)"
+  },
+  "parameters": {
+    "n_samples": 4096,
+    "sample_period": 1.0,
+    "burn_in": 1000,
+    "seed": 2026,
+    "noise_variance": 0.25,
+    "g_gain": 0.8,
+    "g_pole": 0.6,
+    "h_pole": 0.7
+  },
+  "files": {
+    "data": "data.npz",
+    "generator": "generate_data.py"
+  }
+}

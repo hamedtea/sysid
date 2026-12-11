@@ -1,0 +1,24 @@
+{
+  "experiment": "Chapter 3 Simulation 03: one-step prediction",
+  "equations": "(3.12)--(3.25)",
+  "predictor": "y_hat(t|t-1) = H^(-1)(q)G(q)u(t) + [1-H^(-1)(q)]y(t)",
+  "innovation_identity": "y(t) - y_hat(t|t-1) = e(t)",
+  "model": {
+    "G(q)": "0.8 q^(-1) / (1 - 0.6 q^(-1))",
+    "H(q)": "1 / (1 - 0.7 q^(-1))"
+  },
+  "parameters": {
+    "n_samples": 4096,
+    "sample_period": 1.0,
+    "burn_in": 1000,
+    "seed": 2026,
+    "noise_variance": 0.25,
+    "g_gain": 0.8,
+    "g_pole": 0.6,
+    "h_pole": 0.7
+  },
+  "files": {
+    "data": "data.npz",
+    "generator": "generate_data.py"
+  }
+}

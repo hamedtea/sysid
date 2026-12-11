@@ -1,0 +1,30 @@
+{
+  "experiment": "Chapter 3 Simulation 02: inverse filter and innovation recovery",
+  "equations": "(3.4)--(3.11)",
+  "innovation": {
+    "distribution": "Gaussian",
+    "variance": 0.25
+  },
+  "minimum_phase_filter": {
+    "H(q)": "1 / (1 - 0.7 q^(-1))",
+    "pole": 0.7,
+    "zero": 0.0,
+    "inverse": "1 - 0.7 q^(-1)"
+  },
+  "nonminimum_phase_filter": {
+    "H(q)": "(1 - 1.2 q^(-1)) / (1 - 0.7 q^(-1))",
+    "pole": 0.7,
+    "zero": 1.2,
+    "inverse": "(1 - 0.7 q^(-1)) / (1 - 1.2 q^(-1))"
+  },
+  "parameters": {
+    "n_samples": 512,
+    "sample_period": 1.0,
+    "burn_in": 128,
+    "seed": 2027
+  },
+  "files": {
+    "data": "data.npz",
+    "generator": "generate_data.py"
+  }
+}
