@@ -4,6 +4,17 @@ The chapter develops a path from model simulation to prediction and then to
 observer design.
 
 ```mermaid
+%%{init: {
+  "fontSize": 18,
+  "flowchart": {
+    "minNodeWidth": 240,
+    "wrappingWidth": 220,
+    "padding": 18,
+    "nodeSpacing": 40,
+    "rankSpacing": 60,
+    "curve": "linear"
+  }
+}}%%
 flowchart TD
     A["Input-output model"]
     B["Simulation<br/>3.1"]

@@ -108,6 +108,17 @@ influences $H^{-1}(q)$ indirectly.
 ## 5. Glossary connection map
 
 ```mermaid
+%%{init: {
+  "fontSize": 18,
+  "flowchart": {
+    "minNodeWidth": 240,
+    "wrappingWidth": 220,
+    "padding": 18,
+    "nodeSpacing": 40,
+    "rankSpacing": 60,
+    "curve": "linear"
+  }
+}}%%
 flowchart TD
     A["Model and simulation<br/>G(q), H(q)"]
     B["Inverse filter<br/>H^{-1}(q)"]
