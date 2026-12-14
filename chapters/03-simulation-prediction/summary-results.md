@@ -1,4 +1,4 @@
-# Chapter 3 — Simulation, Prediction, and Control: Experiment Results Summary
+# Chapter 3 — Simulation results
 
 ## Overview
 
