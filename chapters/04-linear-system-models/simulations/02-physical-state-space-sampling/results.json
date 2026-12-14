@@ -1,0 +1,49 @@
+{
+  "parameters": {
+    "n_samples": 300,
+    "sample_periods": [
+      "0.1",
+      "0.5"
+    ]
+  },
+  "verification": {
+    "comparison": {
+      "0.1": {
+        "rmse": 0.04779336898413376,
+        "max_abs_error": 0.08475192707402335,
+        "relative_rmse": 0.050797444881368455
+      },
+      "0.5": {
+        "rmse": 1.0296558575466996,
+        "max_abs_error": 1.8693708782677527,
+        "relative_rmse": 0.24482436125028548
+      }
+    },
+    "discrete_eigenvalues": {
+      "0.1": {
+        "exact": [
+          1.0,
+          0.9139311852712282
+        ],
+        "Euler": [
+          1.0,
+          0.91
+        ]
+      },
+      "0.5": {
+        "exact": [
+          1.0,
+          0.6376281516217733
+        ],
+        "Euler": [
+          1.0,
+          0.55
+        ]
+      }
+    }
+  },
+  "files": {
+    "figure": "chapters/04-models-of-linear-time-invariant-systems/simulations/02-physical-state-space-sampling/figures/physical-state-space-sampling.png",
+    "dataset": "datasets/ch04/synthetic/physical-state-space-sampling"
+  }
+}

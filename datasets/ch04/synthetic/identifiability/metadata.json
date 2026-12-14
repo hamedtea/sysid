@@ -1,0 +1,37 @@
+{
+  "experiment": "Chapter 4 Simulation 04: local identifiability",
+  "equations": "(4.106)--(4.142), Problem 4G.4",
+  "identifiable_structure": {
+    "type": "OE",
+    "parameterization": "B(q)/F(q) with theta=[b1,b2,f1]",
+    "theta": [
+      0.8,
+      0.12,
+      -0.6
+    ]
+  },
+  "common_factor_structure": {
+    "type": "OE",
+    "parameterization": "B(q)/F(q) with theta=[b1,b2,f1,f2]",
+    "theta": [
+      0.8,
+      0.2,
+      -0.35,
+      -0.15
+    ],
+    "factor": "1+0.25 q^(-1)",
+    "base_theta": [
+      0.8,
+      0.0,
+      -0.6
+    ]
+  },
+  "parameters": {
+    "n_frequency_points": 4096,
+    "finite_difference_step": 1e-06
+  },
+  "files": {
+    "data": "data.npz",
+    "generator": "generate_data.py"
+  }
+}

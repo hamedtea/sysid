@@ -1,0 +1,42 @@
+{
+  "parameters": {
+    "n_samples": 1600,
+    "evaluation_start": 100,
+    "models": [
+      "ARX",
+      "ARMAX",
+      "OE",
+      "Box-Jenkins"
+    ]
+  },
+  "verification": {
+    "box_jenkins_innovation_max_abs_error": 8.881784197001252e-16,
+    "box_jenkins_innovation_rmse": 1.5675137650594842e-16,
+    "prediction_error_variance": {
+      "ARX": {
+        "prediction_error_rmse": 0.4051288999089211,
+        "prediction_error_variance": 0.16399747567281703,
+        "error_innovation_correlation": 0.9843694923014447
+      },
+      "ARMAX": {
+        "prediction_error_rmse": 0.40244441061039815,
+        "prediction_error_variance": 0.16187584638708255,
+        "error_innovation_correlation": 0.9931404681541344
+      },
+      "OE": {
+        "prediction_error_rmse": 0.5435602732866905,
+        "prediction_error_variance": 0.29445692709594734,
+        "error_innovation_correlation": 0.7203953618602813
+      },
+      "Box-Jenkins": {
+        "prediction_error_rmse": 0.39878840301164287,
+        "prediction_error_variance": 0.15889431823529218,
+        "error_innovation_correlation": 1.0
+      }
+    }
+  },
+  "files": {
+    "figure": "chapters/04-models-of-linear-time-invariant-systems/simulations/01-model-structures-and-predictors/figures/model-structures-and-predictors.png",
+    "dataset": "datasets/ch04/synthetic/model-structures-and-predictors"
+  }
+}

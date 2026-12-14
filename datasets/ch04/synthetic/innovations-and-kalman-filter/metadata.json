@@ -1,0 +1,65 @@
+{
+  "experiment": "Chapter 4 Simulation 03: innovations and Kalman filter",
+  "equations": "(4.81)--(4.96)",
+  "model": {
+    "state_equation": "x(t+1)=A x(t)+B u(t)+w(t)",
+    "measurement_equation": "y(t)=C x(t)+v(t)",
+    "A": [
+      [
+        0.8,
+        0.1
+      ],
+      [
+        0.0,
+        0.65
+      ]
+    ],
+    "B": [
+      [
+        0.45
+      ],
+      [
+        0.2
+      ]
+    ],
+    "C": [
+      [
+        1.0,
+        0.3
+      ]
+    ]
+  },
+  "noise_covariances": {
+    "Q": [
+      [
+        0.08,
+        0.0
+      ],
+      [
+        0.0,
+        0.03
+      ]
+    ],
+    "R": [
+      [
+        0.2
+      ]
+    ],
+    "R12": [
+      [
+        0.0
+      ],
+      [
+        0.0
+      ]
+    ]
+  },
+  "parameters": {
+    "n_samples": 1800,
+    "seed": 4303
+  },
+  "files": {
+    "data": "data.npz",
+    "generator": "generate_data.py"
+  }
+}

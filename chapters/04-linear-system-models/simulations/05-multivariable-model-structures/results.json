@@ -1,0 +1,58 @@
+{
+  "parameters": {
+    "n_samples": 2200,
+    "evaluation_start": 100,
+    "n_outputs": 2,
+    "n_inputs": 1
+  },
+  "verification": {
+    "true_parameter_matrix": [
+      [
+        -0.55,
+        0.12,
+        0.8
+      ],
+      [
+        0.08,
+        -0.4,
+        0.35
+      ]
+    ],
+    "estimated_parameter_matrix": [
+      [
+        -0.5561561669952058,
+        0.11497355055684266,
+        0.781135961263456
+      ],
+      [
+        0.05903224950224853,
+        -0.3755346572574395,
+        0.33860263883980185
+      ]
+    ],
+    "parameter_rmse": 0.016264044911984125,
+    "one_step_prediction_rmse": 0.26426223018361883,
+    "residual_covariance": [
+      [
+        0.0802045155440312,
+        0.024316900109612575
+      ],
+      [
+        0.024316900109612575,
+        0.059418594352669815
+      ]
+    ],
+    "controllability_rank": 2,
+    "observability_rank": 2,
+    "block_hankel_rank": 2,
+    "block_hankel_singular_values": [
+      1.0848791994006748,
+      0.1247802037245936,
+      6.429251454892422e-18
+    ]
+  },
+  "files": {
+    "figure": "chapters/04-models-of-linear-time-invariant-systems/simulations/05-multivariable-model-structures/figures/multivariable-model-structures.png",
+    "dataset": "datasets/ch04/synthetic/multivariable-model-structures"
+  }
+}

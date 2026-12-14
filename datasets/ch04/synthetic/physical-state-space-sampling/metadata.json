@@ -1,0 +1,64 @@
+{
+  "experiment": "Chapter 4 Simulation 02: physical state-space sampling",
+  "equations": "(4.59)--(4.79)",
+  "physical_model": {
+    "interpretation": "normalized DC-motor-style angle and angular velocity",
+    "F": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -0.9
+      ]
+    ],
+    "G": [
+      [
+        0.0
+      ],
+      [
+        0.5
+      ]
+    ],
+    "C": [
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    "parameters": {
+      "R_a": 2.0,
+      "k_e": 1.0,
+      "k_a": 1.0,
+      "J": 1.0,
+      "friction": 0.4
+    }
+  },
+  "parameters": {
+    "n_samples": 300,
+    "seed": 4202,
+    "sample_periods": [
+      0.1,
+      0.5
+    ]
+  },
+  "periods": {
+    "0.1": {
+      "tag": "0p1",
+      "exact_matrix_exponential": "A_d=expm(F*T)",
+      "exact_input_matrix": "B_d=integral_0^T exp(F*tau)G dtau",
+      "Euler": "A_d=I+F*T, B_d=G*T"
+    },
+    "0.5": {
+      "tag": "0p5",
+      "exact_matrix_exponential": "A_d=expm(F*T)",
+      "exact_input_matrix": "B_d=integral_0^T exp(F*tau)G dtau",
+      "Euler": "A_d=I+F*T, B_d=G*T"
+    }
+  },
+  "files": {
+    "data": "data.npz",
+    "generator": "generate_data.py"
+  }
+}

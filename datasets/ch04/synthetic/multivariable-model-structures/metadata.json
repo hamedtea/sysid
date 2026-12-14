@@ -1,0 +1,66 @@
+{
+  "experiment": "Chapter 4 Simulation 05: multivariable model structures",
+  "equations": "(4.49)--(4.58), Appendix 4A",
+  "model": {
+    "equation": "y(t)=-A1*y(t-1)+B1*u(t-1)+e(t)",
+    "A1": [
+      [
+        -0.55,
+        0.12
+      ],
+      [
+        0.08,
+        -0.4
+      ]
+    ],
+    "B1": [
+      [
+        0.8
+      ],
+      [
+        0.35
+      ]
+    ],
+    "state_transition": [
+      [
+        0.55,
+        -0.12
+      ],
+      [
+        -0.08,
+        0.4
+      ]
+    ],
+    "output_matrix": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "noise_covariance": [
+    [
+      0.08,
+      0.025
+    ],
+    [
+      0.025,
+      0.06
+    ]
+  ],
+  "parameters": {
+    "n_samples": 2200,
+    "burn_in": 300,
+    "seed": 4505,
+    "n_outputs": 2,
+    "n_inputs": 1
+  },
+  "files": {
+    "data": "data.npz",
+    "generator": "generate_data.py"
+  }
+}

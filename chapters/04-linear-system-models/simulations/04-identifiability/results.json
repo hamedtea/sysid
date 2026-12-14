@@ -1,0 +1,29 @@
+{
+  "parameters": {
+    "n_frequency_points": 4096,
+    "finite_difference_step": 1e-06
+  },
+  "verification": {
+    "identifiable_gram_eigenvalues": [
+      0.3363822519717696,
+      1.0632917438640828,
+      5.999251785785894
+    ],
+    "common_factor_gram_eigenvalues": [
+      5.294773195798162e-15,
+      0.7925457726216965,
+      1.1814744801904264,
+      4.969111442175611
+    ],
+    "identifiable_condition_number": 17.834626382991733,
+    "common_factor_condition_number": 938493729272296.2,
+    "identifiable_numerical_rank": 3,
+    "common_factor_numerical_rank": 3,
+    "common_factor_response_max_abs_difference": 8.884223316973178e-16,
+    "common_factor_directional_gradient_max_abs": 3.877107307092087e-10
+  },
+  "files": {
+    "figure": "chapters/04-models-of-linear-time-invariant-systems/simulations/04-identifiability/figures/identifiability.png",
+    "dataset": "datasets/ch04/synthetic/identifiability"
+  }
+}
