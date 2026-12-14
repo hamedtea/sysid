@@ -19,7 +19,7 @@ Theory for the User*, 2nd edition, 1999.
 | Term | Meaning | Notation or equation | Chapter reference |
 |---|---|---|---|
 | Frequency response | Complex gain and phase of the transfer function at one frequency. | $G_0(e^{\mathrm{i}\omega})$. | (6.12)-(6.14) |
-| Gain | Magnitude of the frequency response. | $\lvert|G_0(e^{\mathrm{i}\omega})|\rvert$. | (6.13) |
+| Gain | Magnitude of the frequency response. | $\lvert G_0(e^{\mathrm{i}\omega})\rvert$. | (6.13) |
 | Phase | Phase shift introduced by the system. | $\arg G_0(e^{\mathrm{i}\omega})$. | (6.14) |
 | Finite Fourier transform | Fourier transform computed from a finite data record. | $Y_N(\omega)$ and $U_N(\omega)$. | (6.19), (2.37) |
 | ETFE | Empirical transfer-function estimate formed from a Fourier-transform ratio. | $\widehat G_N=Y_N/U_N$. | (6.24), (6.81) |
@@ -33,8 +33,8 @@ Theory for the User*, 2nd edition, 1999.
 |---|---|---|---|
 | Frequency window | Weighting function that averages neighboring frequency estimates. | $W_\gamma(\epsilon-\omega)$. | (6.40)-(6.46) |
 | Lag window | Fourier-dual weighting function applied to sample correlations. | $w_\gamma(\tau)$. | (6.52)-(6.55) |
-| Bartlett window | Triangular lag window with compact support. | $w_\gamma(\tau)=1-\lvert|\tau|\rvert/\gamma$. | Table 6.1 |
-| Parzen window | Smooth compactly supported window used in Example 6.1. | Piecewise cubic function of $|\tau|/\gamma$. | Table 6.1 |
+| Bartlett window | Triangular lag window with compact support. | $w_\gamma(\tau)=1-\lvert\tau\rvert/\gamma$. | Table 6.1 |
+| Parzen window | Smooth compactly supported window used in Example 6.1. | Piecewise cubic function of $\lvert\tau\rvert/\gamma$. | Table 6.1 |
 | Hamming window | Cosine-shaped lag window with nonzero edge weight. | $w_\gamma(\tau)=0.54+0.46\cos(\pi\tau/\gamma)$. | Table 6.1 |
 | Window parameter | Scalar controlling the width of the frequency window. | $\gamma$. | (6.56)-(6.57) |
 | Smoothed ETFE | Transfer estimate formed from smoothed cross-spectrum divided by smoothed input spectrum. | $\widehat G_\gamma=\widehat\Phi_{yu}/\widehat\Phi_u$. | (6.46), (6.51), (6.82) |
@@ -47,9 +47,9 @@ Theory for the User*, 2nd edition, 1999.
 | Disturbance spectrum | Frequency-domain power distribution of the additive disturbance. | $\Phi_v(\omega)$. | Section 6.5 |
 | Residual | Estimated disturbance after subtracting the input-output response. | $\widehat v(t)=y(t)-\widehat G(q)u(t)$. | (6.76) |
 | Cross-spectrum | Frequency-domain relation between output and input. | $\Phi_{yu}(\omega)$. | (6.50), (6.51) |
-| Coherency spectrum | Frequency-dependent squared correlation between input and output. | $|R_{yu}(\omega)|^2$. | (6.79)-(6.80) |
+| Coherency spectrum | Frequency-dependent squared correlation between input and output. | $\lvert R_{yu}(\omega)\rvert^2$. | (6.79)-(6.80) |
 | Asymptotic unbiasedness | The estimate's expected value approaches the true transfer function as record length grows. | $E\widehat G_N\to G_0$. | Lemma 6.1 |
-| Noise-to-signal ratio | Disturbance level relative to input excitation at a frequency. | $\Phi_v(\omega)/\lvert|U_N(\omega)|\rvert^2$. | (6.34) |
+| Noise-to-signal ratio | Disturbance level relative to input excitation at a frequency. | $\Phi_v(\omega)/\lvert U_N(\omega)\rvert^2$. | (6.34) |
 
 ## Repository links
 
