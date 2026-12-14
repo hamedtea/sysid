@@ -116,7 +116,8 @@ noise, movement, clock uncertainty, and nonlinear receiver effects.
 
 ## Central concept map
 
-The relationship between the chapter theory and the UWB case study is shown in
+The Chapter 5 theory map—from time-varying models through nonlinear
+predictors and simulation models—is shown in
 [concept-map.md](concept-map.md).
 
 The scenario and its equations are collected in
