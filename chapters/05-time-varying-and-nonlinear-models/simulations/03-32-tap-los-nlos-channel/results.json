@@ -1,0 +1,19 @@
+{
+  "channel_type": "fixed 32-delay-bin tapped-delay line",
+  "num_delay_bins": 32,
+  "tap_spacing_chips": 1,
+  "tap_spacing_ns": 2.003205128205128,
+  "los_first_active_tap": 0,
+  "nlos_first_active_tap": 4,
+  "nlos_zero_delay_bins": 4,
+  "max_delay_ns": 62.09935897435897,
+  "sample_rate_hz": 15974400000.0,
+  "input_samples": 2048,
+  "received_samples": 3040,
+  "los_received_peak": 5.390553490997174,
+  "nlos_received_peak": 4.138782586316329,
+  "figure": "figures/32-tap-los-nlos-channel.png",
+  "focused_figure": "figures/first-arrival-focus.png",
+  "focus_window_ns": 20.0,
+  "noise_added": false
+}

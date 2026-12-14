@@ -1,0 +1,16 @@
+{
+  "waveform_type": "known-preamble unit-peak derivative-of-Gaussian complex-baseband approximation",
+  "standards_note": "The code is a reproducible simulation pilot, not a normative IEEE preamble sequence.",
+  "chip_rate_hz": 499200000.0,
+  "chip_period_s": 2.0032051282051283e-09,
+  "samples_per_chip": 32,
+  "sample_rate_hz": 15974400000.0,
+  "sample_period_s": 6.260016025641026e-11,
+  "num_chips": 64,
+  "num_samples": 2048,
+  "pulse_sigma_s": 2e-10,
+  "rms_amplitude": 0.49229147498504405,
+  "peak_amplitude": 1.0,
+  "energy": 3.107062773627568e-08,
+  "figure": "figures/uwb-input-signal.png"
+}
