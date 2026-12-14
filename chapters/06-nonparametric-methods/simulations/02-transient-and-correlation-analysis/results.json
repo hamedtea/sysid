@@ -1,0 +1,17 @@
+{
+  "parameters": {
+    "maximum_lag": 40,
+    "noise_variance": 1.0
+  },
+  "diagnostics": {
+    "pulse_rmse": 2.681282497866251,
+    "step_difference_rmse": 1.2852919932694946,
+    "correlation_rmse": 0.17179120219859176,
+    "white_input_variance": 0.9653820101501899,
+    "true_static_gain": 10.006922125949192
+  },
+  "files": {
+    "figure": "chapters/06-nonparametric-time-and-frequency-domain-methods/simulations/02-transient-and-correlation-analysis/figures/transient-and-correlation-analysis.png",
+    "dataset": "datasets/ch06/synthetic/transient-and-correlation-analysis"
+  }
+}

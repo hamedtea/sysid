@@ -1,0 +1,43 @@
+{
+  "parameters": {
+    "n_samples": 1000,
+    "noise_variance": 1.0,
+    "parzen_gamma_values": [
+      10,
+      50,
+      200
+    ],
+    "positive_frequency_bins": 499
+  },
+  "diagnostics": {
+    "input_mean": 0.014,
+    "input_rms": 1.0,
+    "output_mean": 0.406036264136356,
+    "output_rms": 6.032029201571208,
+    "etfe_valid_fraction": 1.0,
+    "etfe_complex_rmse": 15.378228534280813,
+    "etfe_magnitude_rmse": 13.158748560903176,
+    "smoothed": {
+      "10": {
+        "complex_rmse": 2.8739355236325217,
+        "magnitude_rmse": 2.4299569962499166,
+        "finite_fraction": 1.0
+      },
+      "50": {
+        "complex_rmse": 0.8225418388484541,
+        "magnitude_rmse": 0.520694556982931,
+        "finite_fraction": 1.0
+      },
+      "200": {
+        "complex_rmse": 1.2512945319981155,
+        "magnitude_rmse": 0.90248585073644,
+        "finite_fraction": 1.0
+      }
+    }
+  },
+  "files": {
+    "input_output_figure": "chapters/06-nonparametric-time-and-frequency-domain-methods/simulations/01-example-6-1-input-output-signals/figures/example-6-1-input-output.png",
+    "frequency_figure": "chapters/06-nonparametric-time-and-frequency-domain-methods/simulations/01-example-6-1-input-output-signals/figures/example-6-1-etfe-and-smoothed-estimates.png",
+    "dataset": "datasets/ch06/synthetic/example-6-1-input-output-signals"
+  }
+}

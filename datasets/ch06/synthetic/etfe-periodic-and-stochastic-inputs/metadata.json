@@ -1,0 +1,15 @@
+{
+  "experiment": "Chapter 6 Section 6.3: periodic and stochastic ETFE",
+  "system_equation": "y(t)-1.55 y(t-1)+0.7 y(t-2)=u(t-1)+0.5 u(t-2)+e(t)",
+  "periodic_input": "seven-bit PRBS repeated for eight periods",
+  "stochastic_input": "independent binary levels -1 and +1",
+  "period": 127,
+  "n_samples": 1016,
+  "burn_in": 254,
+  "noise_variance": 1.0,
+  "seed": 6404,
+  "files": {
+    "dataset": "datasets/ch06/synthetic/etfe-periodic-and-stochastic-inputs/data.npz",
+    "generator": "datasets/ch06/synthetic/etfe-periodic-and-stochastic-inputs/generate_data.py"
+  }
+}

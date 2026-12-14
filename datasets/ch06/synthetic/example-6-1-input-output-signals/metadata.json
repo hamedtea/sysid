@@ -1,0 +1,16 @@
+{
+  "experiment": "Ljung (1999), Example 6.1",
+  "chapter": 6,
+  "equation": "y(t)-1.55 y(t-1)+0.7 y(t-2)=u(t-1)+0.5 u(t-2)+e(t)",
+  "noise": "white noise with variance 1",
+  "input": "seven-bit maximal-length PRBS with levels -1 and +1",
+  "prbs_initial_state": "0x7F",
+  "n_samples": 1000,
+  "burn_in": 200,
+  "noise_seed": 6101,
+  "note": "The book specifies a PRBS experiment but does not publish the exact PRBS phase or noise realization; this deterministic realization reproduces the example's method and qualitative behavior.",
+  "files": {
+    "dataset": "datasets/ch06/synthetic/example-6-1-input-output-signals/data.npz",
+    "generator": "datasets/ch06/synthetic/example-6-1-input-output-signals/generate_data.py"
+  }
+}

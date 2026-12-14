@@ -1,0 +1,14 @@
+{
+  "experiment": "Chapter 6 Section 6.5: disturbance spectrum and coherency",
+  "system_equation": "y(t)-1.55 y(t-1)+0.7 y(t-2)=u(t-1)+0.5 u(t-2)+v(t)",
+  "equation_noise": "white noise e(t) with variance 1",
+  "output_disturbance": "v(t)=A(q)^(-1)e(t)",
+  "n_samples": 1000,
+  "burn_in": 200,
+  "noise_variance": 1.0,
+  "seed": 6606,
+  "files": {
+    "dataset": "datasets/ch06/synthetic/disturbance-spectrum-and-coherency/data.npz",
+    "generator": "datasets/ch06/synthetic/disturbance-spectrum-and-coherency/generate_data.py"
+  }
+}

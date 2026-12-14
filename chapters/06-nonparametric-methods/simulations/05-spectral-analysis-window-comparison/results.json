@@ -1,0 +1,35 @@
+{
+  "parameters": {
+    "gamma": 50,
+    "windows": [
+      "Bartlett",
+      "Parzen",
+      "Hamming"
+    ],
+    "n_samples": 1000
+  },
+  "diagnostics": {
+    "raw_etfe_complex_rmse": 16.420537513248274,
+    "window_metrics": {
+      "Bartlett": {
+        "complex_rmse": 0.6330315347040489,
+        "magnitude_rmse": 0.43033780741851246,
+        "finite_fraction": 1.0
+      },
+      "Parzen": {
+        "complex_rmse": 0.5990563949982524,
+        "magnitude_rmse": 0.3909725206950764,
+        "finite_fraction": 1.0
+      },
+      "Hamming": {
+        "complex_rmse": 0.6110479445209611,
+        "magnitude_rmse": 0.4553377485060275,
+        "finite_fraction": 1.0
+      }
+    }
+  },
+  "files": {
+    "figure": "chapters/06-nonparametric-time-and-frequency-domain-methods/simulations/05-spectral-analysis-window-comparison/figures/spectral-analysis-window-comparison.png",
+    "dataset": "datasets/ch06/synthetic/spectral-analysis-window-comparison"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "parameters": {
+    "n_frequencies": 5,
+    "n_samples_per_frequency": 1200,
+    "noise_variance": 1.0
+  },
+  "diagnostics": {
+    "magnitude_rmse": 0.467199026136511,
+    "phase_rmse_rad": 0.037313074242759314,
+    "per_frequency": [
+      {
+        "omega": 0.1,
+        "estimate_magnitude": 10.425387168147223,
+        "true_magnitude": 10.358924752180497,
+        "magnitude_error": 0.06646241596672553,
+        "phase_error_rad": -0.0040532870341970775
+      },
+      {
+        "omega": 0.3,
+        "estimate_magnitude": 11.825498979606168,
+        "true_magnitude": 12.854426586319041,
+        "magnitude_error": -1.0289276067128732,
+        "phase_error_rad": 0.06870151071476832
+      },
+      {
+        "omega": 0.6,
+        "estimate_magnitude": 6.582907639344249,
+        "true_magnitude": 6.42446817559205,
+        "magnitude_error": 0.15843946375219975,
+        "phase_error_rad": -0.034047908996229254
+      },
+      {
+        "omega": 1.0,
+        "estimate_magnitude": 1.9130761584958114,
+        "true_magnitude": 1.967463650855319,
+        "magnitude_error": -0.05438749235950735,
+        "phase_error_rad": 0.025917971635419486
+      },
+      {
+        "omega": 1.4,
+        "estimate_magnitude": 0.934291960795866,
+        "true_magnitude": 0.9199980976628191,
+        "magnitude_error": 0.014293863133046925,
+        "phase_error_rad": 0.019849420048087284
+      }
+    ],
+    "estimate_is_finite": true
+  },
+  "files": {
+    "figure": "chapters/06-nonparametric-time-and-frequency-domain-methods/simulations/03-sine-wave-frequency-response/figures/sine-wave-frequency-response.png",
+    "dataset": "datasets/ch06/synthetic/sine-wave-frequency-response"
+  }
+}

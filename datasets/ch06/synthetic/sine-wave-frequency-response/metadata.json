@@ -1,0 +1,19 @@
+{
+  "experiment": "Chapter 6 Section 6.2: sine-wave frequency-response analysis",
+  "system_equation": "y(t)-1.55 y(t-1)+0.7 y(t-2)=u(t-1)+0.5 u(t-2)+e(t)",
+  "frequencies_rad_per_sample": [
+    0.1,
+    0.3,
+    0.6,
+    1.0,
+    1.4
+  ],
+  "n_samples_per_frequency": 1200,
+  "burn_in": 200,
+  "noise_variance": 1.0,
+  "seed": 6303,
+  "files": {
+    "dataset": "datasets/ch06/synthetic/sine-wave-frequency-response/data.npz",
+    "generator": "datasets/ch06/synthetic/sine-wave-frequency-response/generate_data.py"
+  }
+}

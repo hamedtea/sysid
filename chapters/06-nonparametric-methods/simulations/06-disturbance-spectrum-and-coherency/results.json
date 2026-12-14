@@ -1,0 +1,20 @@
+{
+  "parameters": {
+    "gamma": 50,
+    "positive_frequency_bins": 499
+  },
+  "diagnostics": {
+    "residual_rmse_against_known_disturbance": 0.9210838102115165,
+    "residual_disturbance_correlation": 0.9659546803890754,
+    "mean_residual_spectrum": 12.549507088506527,
+    "true_disturbance_spectrum_mean": 11.60259770033163,
+    "residual_spectrum_rmse_from_true_spectrum": 5.008670463257063,
+    "coherency_min": 0.04486041693830108,
+    "coherency_max": 0.7414277559919489,
+    "coherency_mean": 0.4300693268867583
+  },
+  "files": {
+    "figure": "chapters/06-nonparametric-time-and-frequency-domain-methods/simulations/06-disturbance-spectrum-and-coherency/figures/disturbance-spectrum-and-coherency.png",
+    "dataset": "datasets/ch06/synthetic/disturbance-spectrum-and-coherency"
+  }
+}

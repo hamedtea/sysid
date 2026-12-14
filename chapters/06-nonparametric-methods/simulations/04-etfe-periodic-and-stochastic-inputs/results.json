@@ -1,0 +1,21 @@
+{
+  "parameters": {
+    "n_samples": 1016,
+    "period": 127,
+    "input_threshold": 1e-07
+  },
+  "diagnostics": {
+    "periodic_valid_bins": 63,
+    "periodic_valid_fraction": 0.1242603550295858,
+    "stochastic_valid_bins": 507,
+    "stochastic_valid_fraction": 1.0,
+    "periodic_complex_rmse": 1.6122662571492787,
+    "stochastic_complex_rmse": 7.825385829828056,
+    "periodic_input_spectral_floor": 8.986074864996184e-16,
+    "stochastic_input_min_excitation": 0.06710457605126599
+  },
+  "files": {
+    "figure": "chapters/06-nonparametric-time-and-frequency-domain-methods/simulations/04-etfe-periodic-and-stochastic-inputs/figures/etfe-periodic-and-stochastic-inputs.png",
+    "dataset": "datasets/ch06/synthetic/etfe-periodic-and-stochastic-inputs"
+  }
+}

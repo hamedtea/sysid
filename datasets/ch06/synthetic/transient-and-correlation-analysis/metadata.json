@@ -1,0 +1,13 @@
+{
+  "experiment": "Chapter 6 Section 6.1: transient and correlation analysis",
+  "system_equation": "y(t)-1.55 y(t-1)+0.7 y(t-2)=u(t-1)+0.5 u(t-2)+e(t)",
+  "pulse": "unit pulse at t=0",
+  "step": "unit step",
+  "white_input": "independent standard Gaussian input",
+  "noise_variance": 1.0,
+  "seed": 6202,
+  "files": {
+    "dataset": "datasets/ch06/synthetic/transient-and-correlation-analysis/data.npz",
+    "generator": "datasets/ch06/synthetic/transient-and-correlation-analysis/generate_data.py"
+  }
+}
