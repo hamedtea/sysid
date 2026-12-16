@@ -32,7 +32,7 @@ Use the official sources below when obtaining and citing the data:
 1. [HYMN project page](https://paulschwarzbach.github.io/hymn/)
 2. [Official HYMN dataset repository](https://github.com/TUD-ITVS/HYMN-dataset)
 3. [Processed-data README and data dictionary](https://github.com/TUD-ITVS/HYMN-dataset/blob/main/data/processed/README.md)
-4. [Reference-data documentation](https://github.com/TUD-ITVS/HYMN-dataset/tree/main/data/reference)
+4. [Reference-data documentation](https://github.com/TUD-ITVS/HYMN-dataset/blob/main/data/reference/README.md)
 5. [HYMN dataset on Zenodo](https://doi.org/10.5281/zenodo.17979434)
 6. [HYMN data descriptor](https://doi.org/10.1109/IEEEDATA.2026.3691044)
 7. [HYMN descriptor preprint](https://arxiv.org/abs/2604.20349)
@@ -110,7 +110,7 @@ $$
 
 If the selected HYMN reference data support only a horizontal evaluation for
 the chosen subset, define a two-dimensional output
-$p_{\mathrm{GT},k}=[X_{\mathrm{GT},k},Y_{\mathrm{GT},k}]^\mathsf{T}$ and state
+$p_{\mathrm{GT},k}=[X_{\mathrm{GT},k},Y_{\mathrm{GT},k}]^\top$ and state
 that choice in the experiment configuration.
 
 Ground truth is used as the target and evaluation reference. It must not be
@@ -209,7 +209,7 @@ u_k^{\mathrm{aug}}
 \qquad
 \widehat{p}_k
 =
-\Theta^\mathsf{T}\phi_k.
+\Theta^\top\phi_k.
 $$
 
 With one row per window,
@@ -224,8 +224,8 @@ and $E$ contains position residuals. The least-squares baseline is
 $$
 \widehat{\Theta}_{\mathrm{LS}}
 =
-\left(\Phi^\mathsf{T}\Phi\right)^{-1}
-\Phi^\mathsf{T}Y,
+\left(\Phi^\top\Phi\right)^{-1}
+\Phi^\topY,
 $$
 
 when the design is full rank. Implement the computation with QR or SVD rather
@@ -265,7 +265,7 @@ V_{i,N}(\theta_i)
 \frac{1}{N}
 \sum_{k=1}^{N}
 \frac{1}{2}
-\varepsilon_{i,k}^\mathsf{T}
+\varepsilon_{i,k}^\top
 \Lambda^{-1}
 \varepsilon_{i,k},
 \qquad
@@ -346,7 +346,7 @@ models using the Chapter 7 prediction-error viewpoint.
 - [HYMN project page](https://paulschwarzbach.github.io/hymn/)
 - [HYMN official repository](https://github.com/TUD-ITVS/HYMN-dataset)
 - [HYMN processed-data documentation](https://github.com/TUD-ITVS/HYMN-dataset/blob/main/data/processed/README.md)
-- [HYMN reference-data documentation](https://github.com/TUD-ITVS/HYMN-dataset/tree/main/data/reference)
+- [HYMN reference-data documentation](https://github.com/TUD-ITVS/HYMN-dataset/blob/main/data/reference/README.md)
 - [HYMN dataset DOI](https://doi.org/10.5281/zenodo.17979434)
 - [HYMN descriptor DOI](https://doi.org/10.1109/IEEEDATA.2026.3691044)
 - Ljung, L. (1999). *System Identification: Theory for the User*. 2nd edition.

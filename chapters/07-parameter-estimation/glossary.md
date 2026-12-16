@@ -21,13 +21,13 @@ Theory for the User*, 2nd edition, Prentice Hall, 1999.
 
 | Term | Meaning | Notation or equation | Chapter reference |
 |---|---|---|---|
-| Prediction-error method | Family of estimators that minimizes a criterion built from prediction errors. | $\widehat{\theta}_N=\operatorname*{arg\,min}_{\theta}V_N(\theta,Z^N)$. | (7.10)–(7.12) |
+| Prediction-error method | Family of estimators that minimizes a criterion built from prediction errors. | $\widehat{\theta}_N=\operatorname{arg\,min}_{\theta}V_N(\theta,Z^N)$. | (7.10)–(7.12) |
 | Prefilter | Stable filter applied to the prediction-error sequence before loss evaluation. | $\varepsilon_F(t,\theta)=L(q)\varepsilon(t,\theta)$. | (7.10) |
 | Loss function | Scalar function measuring the size or cost of one filtered error. | $\ell(\varepsilon_F)$. | (7.11) |
 | PEM criterion | Average loss over the data record. | $V_N=N^{-1}\sum_t\ell(\varepsilon_F(t,\theta))$. | (7.11) |
-| Quadratic loss | Loss proportional to squared prediction error. | $\ell(\varepsilon)=\tfrac12\varepsilon^2$. | (7.15) |
-| MIMO quadratic loss | Weighted loss for a vector-valued prediction error. | $\ell(\varepsilon)=\tfrac12\varepsilon^\mathsf{T}\Lambda^{-1}\varepsilon$. | (7.27) |
-| Error covariance matrix | Sample second-moment matrix of vector prediction errors. | $Q_N=N^{-1}\sum_t\varepsilon(t,\theta)\varepsilon^\mathsf{T}(t,\theta)$. | (7.28) |
+| Quadratic loss | Loss proportional to squared prediction error. | $\ell(\varepsilon)=\frac{1}{2}\varepsilon^2$. | (7.15) |
+| MIMO quadratic loss | Weighted loss for a vector-valued prediction error. | $\ell(\varepsilon)=\frac{1}{2}\varepsilon^\top\Lambda^{-1}\varepsilon$. | (7.27) |
+| Error covariance matrix | Sample second-moment matrix of vector prediction errors. | $Q_N=N^{-1}\sum_t\varepsilon(t,\theta)\varepsilon^\top(t,\theta)$. | (7.28) |
 | Frequency weighting | Preferential weighting of error components at selected frequencies. | A stable $L(q)$ changes the frequency weighting. | (7.10), (7.14) |
 | Time-varying norm | Criterion in which the loss or its weight changes with the observation time. | $V_N=N^{-1}\sum_t\ell(\varepsilon(t,\theta),t)$. | (7.18)–(7.19) |
 
@@ -35,11 +35,11 @@ Theory for the User*, 2nd edition, Prentice Hall, 1999.
 
 | Term | Meaning | Notation or equation | Chapter reference |
 |---|---|---|---|
-| Linear regression | Predictor that is linear in the unknown parameter vector. | $\widehat{y}(t\mid\theta)=\varphi^\mathsf{T}(t)\theta+\mu(t)$. | (7.31) |
+| Linear regression | Predictor that is linear in the unknown parameter vector. | $\widehat{y}(t\mid\theta)=\varphi^\top(t)\theta+\mu(t)$. | (7.31) |
 | Regression vector | Known vector formed from measured or previously computed signals. | $\varphi(t)$. | (7.31)–(7.32) |
-| Least-squares criterion | Sum of squared regression errors. | $V_N=N^{-1}\sum_t[y(t)-\varphi^\mathsf{T}(t)\theta]^2$. | (7.33) |
+| Least-squares criterion | Sum of squared regression errors. | $V_N=N^{-1}\sum_t[y(t)-\varphi^\top(t)\theta]^2$. | (7.33) |
 | Least-squares estimate | Parameter value minimizing the least-squares criterion. | $\widehat{\theta}_{\mathrm{LS}}=R_N^{-1}f_N$. | (7.34) |
-| Normal-equation matrix | Sample regressor covariance matrix. | $R_N=N^{-1}\sum_t\varphi(t)\varphi^\mathsf{T}(t)$. | (7.35) |
+| Normal-equation matrix | Sample regressor covariance matrix. | $R_N=N^{-1}\sum_t\varphi(t)\varphi^\top(t)$. | (7.35) |
 | Cross-moment vector | Sample cross moment between regressors and output. | $f_N=N^{-1}\sum_t\varphi(t)y(t)$. | (7.36) |
 | Persistent excitation | Input property that makes the relevant regressor information matrix nonsingular. | $R_N$ or its limit must have full rank. | (7.35), Chapters 8 and 13 |
 | Regressor--noise correlation | Dependence between a regression vector and equation error. | $\mathbb{E}[\varphi(t)v_0(t)]\ne0$. | (7.37)–(7.38) |
@@ -51,12 +51,12 @@ Theory for the User*, 2nd edition, Prentice Hall, 1999.
 |---|---|---|---|
 | Complete probabilistic model | Predictor together with a probability density for its prediction errors. | $\mathcal{M}(\theta):\widehat{y}(t\mid\theta), f_e(\cdot,t;\theta)$. | (7.81) |
 | Likelihood | Probability density of the observed data viewed as a function of the parameter. | $f_y(\theta;y^N)$. | (7.67)–(7.70) |
-| Maximum likelihood | Estimate that maximizes the likelihood of the observed data. | $\widehat{\theta}_{\mathrm{ML}}=\operatorname*{arg\,max}_{\theta}f_y(\theta;y^N)$. | (7.70) |
+| Maximum likelihood | Estimate that maximizes the likelihood of the observed data. | $\widehat{\theta}_{\mathrm{ML}}=\operatorname{arg\,max}_{\theta}f_y(\theta;y^N)$. | (7.70) |
 | Conditional maximum likelihood | Likelihood conditioned on fixed or estimated initial values. | Conditional version of the likelihood for a recursive predictor. | Section 7.4 |
-| Gaussian criterion | Negative Gaussian log likelihood containing a quadratic error and covariance terms. | $\tfrac12\log\det\Lambda+\tfrac12\varepsilon^\mathsf{T}\Lambda^{-1}\varepsilon$. | (7.87) |
+| Gaussian criterion | Negative Gaussian log likelihood containing a quadratic error and covariance terms. | $\frac{1}{2}\log\det\Lambda+\frac{1}{2}\varepsilon^\top\Lambda^{-1}\varepsilon$. | (7.87) |
 | Fisher information | Curvature or expected score information about the unknown parameter. | $\mathcal{I}(\theta)$. | (7.78)–(7.80) |
 | Cramér--Rao inequality | Lower bound on covariance for regular unbiased estimators. | $\operatorname{Cov}(\widehat{\theta})\succeq\mathcal{I}^{-1}(\theta)$. | (7.79)–(7.80) |
-| MAP estimate | Estimate maximizing likelihood multiplied by a prior density. | $\widehat{\theta}_{\mathrm{MAP}}=\operatorname*{arg\,max}_{\theta}f_y(\theta;y^N)g(\theta)$. | (7.76)–(7.77) |
+| MAP estimate | Estimate maximizing likelihood multiplied by a prior density. | $\widehat{\theta}_{\mathrm{MAP}}=\operatorname{arg\,max}_{\theta}f_y(\theta;y^N)g(\theta)$. | (7.76)–(7.77) |
 | AIC | Information criterion that adds a parameter-count penalty to a fitted likelihood. | Fit term plus $\operatorname{dim}\theta/N$. | (7.105)–(7.106) |
 | Regularization | Penalty that discourages large or poorly determined parameter values. | $V_N(\theta)+\delta\lVert\theta-\theta^{*}\rVert^2$. | (7.107) |
 
@@ -66,13 +66,13 @@ Theory for the User*, 2nd edition, Prentice Hall, 1999.
 |---|---|---|---|
 | Correlation approach | Estimate parameters by requiring selected prediction-error correlations to vanish. | $N^{-1}\sum_t\zeta(t,\theta)a(\varepsilon_F(t,\theta))=0$. | (7.109)–(7.111) |
 | Past-data vector | Vector constructed from data available before the prediction instant. | $\zeta(t,\theta)=\zeta(t,Z^{t-1},\theta)$. | (7.110) |
-| Pseudolinear regression | Regression whose regressor depends on the current parameter through reconstructed signals. | $\widehat{y}(t\mid\theta)=\varphi^\mathsf{T}(t,\theta)\theta$. | (7.112)–(7.113) |
+| Pseudolinear regression | Regression whose regressor depends on the current parameter through reconstructed signals. | $\widehat{y}(t\mid\theta)=\varphi^\top(t,\theta)\theta$. | (7.112)–(7.113) |
 | Instrumental variable | Data vector used in place of the regressor in an orthogonality equation. | $\zeta(t)$. | (7.117) |
-| Instrument relevance | Instruments must contain information about the regressors. | $\mathbb{E}[\zeta(t)\varphi^\mathsf{T}(t)]$ is nonsingular. | (7.119) |
+| Instrument relevance | Instruments must contain information about the regressors. | $\mathbb{E}[\zeta(t)\varphi^\top(t)]$ is nonsingular. | (7.119) |
 | Instrument exogeneity | Instruments must be uncorrelated with the true equation error. | $\mathbb{E}[\zeta(t)v_0(t)]=0$. | (7.120) |
-| Instrumental-variable estimate | Estimate obtained from instrument--error orthogonality. | $\widehat{\theta}_{\mathrm{IV}}=[\sum_t\zeta(t)\varphi^\mathsf{T}(t)]^{-1}\sum_t\zeta(t)y(t)$. | (7.117)–(7.118) |
+| Instrumental-variable estimate | Estimate obtained from instrument--error orthogonality. | $\widehat{\theta}_{\mathrm{IV}}=[\sum_t\zeta(t)\varphi^\top(t)]^{-1}\sum_t\zeta(t)y(t)$. | (7.117)–(7.118) |
 | Model-dependent instrument | Instrument generated with a filter that depends on a candidate model. | $N(q)x(t,\theta)=M(q)u(t)$. | (7.123), (7.127) |
-| Extended IV | IV method using more instruments than parameters and a quadratic norm for the remaining correlation. | $\operatorname*{arg\,min}_{\theta}\lVert f_N(\theta)\rVert_Q^2$. | (7.130)–(7.131) |
+| Extended IV | IV method using more instruments than parameters and a quadratic norm for the remaining correlation. | $\operatorname{arg\,min}_{\theta}\lVert f_N(\theta)\rVert_Q^2$. | (7.130)–(7.131) |
 
 ## 6. Frequency-domain estimation
 
@@ -83,10 +83,15 @@ Theory for the User*, 2nd edition, Prentice Hall, 1999.
 | Continuous-time fitting | Estimation of a model written with the differentiation operator from Fourier-domain data. | $y(t)=G(p,\theta)u(t)+H(p,\theta)e(t)$. | (7.134) |
 | Frequency-domain criterion | Criterion that fits measured Fourier transforms with model-dependent weighting. | Weighted residual sum over $\omega_k$. | (7.138)–(7.149) |
 | Noise-model term | Likelihood contribution caused by a parameter-dependent noise transfer function. | $\sum_k\log\lvert H(\mathrm{e}^{\mathrm{i}\omega_k},\theta)\rvert$. | (7.142)–(7.147) |
-| ETFE | Empirical transfer-function estimate used to interpret frequency-domain fitting. | $\widehat{G}_N(\omega_k)=Y(\omega_k)/U(\omega_k)$. | Chapter 6 and (7.149) |
+| ETFE | Empirical transfer-function estimate used to interpret frequency-domain fitting. | $\widehat{G}_N(\omega_k)=Y(\omega_k)/U(\omega_k)$. | [Chapter 6](../06-nonparametric-time-and-frequency-domain-methods/) and (7.149) |
 
 ## Repository links
 
+- [Chapter 2 — Time-invariant linear systems](../02-time-invariant-linear-systems/)
+- [Chapter 3 — Simulation, prediction, and control](../03-simulation-prediction-control/)
+- [Chapter 4 — Models of linear time-invariant systems](../04-models-of-linear-time-invariant-systems/)
+- [Chapter 5 — Models for time-varying and nonlinear systems](../05-models-for-time-varying-and-nonlinear-systems/)
+- [Chapter 6 — Nonparametric time- and frequency-domain methods](../06-nonparametric-time-and-frequency-domain-methods/)
 - [Chapter 7 README](README.md)
 - [Chapter 7 concept map](concept-map.md)
 - [HYMN sensor-fusion scenario](sensor-fusion-scenario.md)

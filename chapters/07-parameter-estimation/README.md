@@ -146,7 +146,7 @@ $$
 \ell(\varepsilon)
 =
 \frac{1}{2}
-\varepsilon^\mathsf{T}
+\varepsilon^\top
 \Lambda^{-1}
 \varepsilon,
 \qquad
@@ -164,7 +164,7 @@ Q_N(\theta)
 =
 \frac{1}{N}
 \sum_{t=1}^{N}
-\varepsilon(t,\theta)\varepsilon^\mathsf{T}(t,\theta)
+\varepsilon(t,\theta)\varepsilon^\top(t,\theta)
 $$
 
 and then use a scalar function of $Q_N$. The weighted quadratic criterion is
@@ -190,7 +190,7 @@ A linear regression predictor is linear in the unknown parameter vector:
 $$
 \widehat{y}(t\mid\theta)
 =
-\varphi^\mathsf{T}(t)\theta+\mu(t).
+\varphi^\top(t)\theta+\mu(t).
 $$
 
 Here $\varphi(t)$ is the known regression vector and $\mu(t)$ is a known
@@ -199,7 +199,7 @@ offset, which is often zero. With $\mu(t)=0$, the prediction error is
 $$
 \varepsilon(t,\theta)
 =
-y(t)-\varphi^\mathsf{T}(t)\theta.
+y(t)-\varphi^\top(t)\theta.
 $$
 
 The least-squares criterion is
@@ -210,7 +210,7 @@ V_N(\theta)
 \frac{1}{N}
 \sum_{t=1}^{N}
 \left[
-y(t)-\varphi^\mathsf{T}(t)\theta
+y(t)-\varphi^\top(t)\theta
 \right]^2.
 $$
 
@@ -221,7 +221,7 @@ R_N
 =
 \frac{1}{N}
 \sum_{t=1}^{N}
-\varphi(t)\varphi^\mathsf{T}(t),
+\varphi(t)\varphi^\top(t),
 \qquad
 f_N
 =
@@ -251,8 +251,8 @@ Then
 $$
 \widehat{\Theta}_{\mathrm{LS}}
 =
-\left(\Phi^\mathsf{T}\Phi\right)^{-1}
-\Phi^\mathsf{T}Y,
+\left(\Phi^\top\Phi\right)^{-1}
+\Phi^\topY,
 $$
 
 provided the inverse exists. In numerical work, QR or SVD should be preferred
@@ -300,7 +300,7 @@ contains the quadratic term
 
 $$
 \frac{1}{2}
-\varepsilon^\mathsf{T}
+\varepsilon^\top
 \Lambda^{-1}
 \varepsilon
 $$
@@ -351,7 +351,7 @@ $$
 =
 \left[
 \sum_{t=1}^{N}
-\zeta(t)\varphi^\mathsf{T}(t)
+\zeta(t)\varphi^\top(t)
 \right]^{-1}
 \left[
 \sum_{t=1}^{N}
@@ -360,11 +360,11 @@ $$
 $$
 
 when the indicated inverse exists. Useful instruments satisfy two structural
-requirements:
+requirements. Instrument relevance requires the following cross-moment matrix
+to be nonsingular:
 
 $$
-\mathbb{E}\left[\zeta(t)\varphi^\mathsf{T}(t)\right]
-\text{ is nonsingular}
+\mathbb{E}\left[\zeta(t)\varphi^\top(t)\right]
 $$
 
 and
@@ -438,17 +438,8 @@ fitted directly.
 The estimation methods in this chapter are different ways of using the same
 basic objects:
 
-$$
-\text{data}
-\longrightarrow
-\text{predictor}
-\longrightarrow
-\text{prediction error}
-\longrightarrow
-\text{criterion or correlation equations}
-\longrightarrow
-\text{parameter estimate}.
-$$
+**data** → **predictor** → **prediction error** →
+**criterion or correlation equations** → **parameter estimate**.
 
 PEM supplies the broad criterion-based framework. Least squares, maximum
 likelihood, correlation methods, instrumental variables, and
@@ -473,9 +464,11 @@ output scalings, or different data partitions without stating that difference.
 
 ## Related chapters
 
-- [Chapter 4 — Models of linear time-invariant systems](../04-models-of-linear-time-invariant-systems/README.md)
-- [Chapter 5 — Models for time-varying and nonlinear systems](../05-models-for-time-varying-and-nonlinear-systems/README.md)
-- [Chapter 6 — Nonparametric time- and frequency-domain methods](../06-nonparametric-time-and-frequency-domain-methods/README.md)
+- [Chapter 2 — Time-invariant linear systems](../02-time-invariant-linear-systems/)
+- [Chapter 3 — Simulation, prediction, and control](../03-simulation-prediction-control/)
+- [Chapter 4 — Models of linear time-invariant systems](../04-models-of-linear-time-invariant-systems/)
+- [Chapter 5 — Models for time-varying and nonlinear systems](../05-models-for-time-varying-and-nonlinear-systems/)
+- [Chapter 6 — Nonparametric time- and frequency-domain methods](../06-nonparametric-time-and-frequency-domain-methods/)
 - [Chapter 7 concept map](concept-map.md)
 - [Chapter 7 glossary](glossary.md)
 - [HYMN sensor-fusion scenario](sensor-fusion-scenario.md)
