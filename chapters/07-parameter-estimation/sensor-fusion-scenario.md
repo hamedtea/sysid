@@ -1,108 +1,122 @@
-# HYMN Sensor-Fusion Scenario for Chapter 7
+# HYMN Sensor-Fusion Scenario
 
-## Scenario statement
+This document defines one application experiment using the HYMN dataset. It
+does not replace the general Chapter 7 explanation in
+[README.md](README.md), [concept-map.md](concept-map.md), or
+[glossary.md](glossary.md).
 
-We use the HYMN multi-technology positioning dataset to estimate a tag's local
-position from heterogeneous wireless and satellite measurements. The target is
-not a wireless channel impulse response in this first experiment. The target is
-the surveyed position associated with each HYMN observation or stationary
-measurement window.
+## 1. Dataset and experiment question
 
-The sensor-fusion question is:
+HYMN is a multi-technology positioning dataset containing measurements from
+GNSS, Bluetooth Low Energy, WiFi, UWB, and 5G NR together with processed data,
+reference data, timestamps, and ground-truth information. The official
+repository and its data dictionary are the authority for release-specific file
+names, columns, coordinate conventions, and preprocessing details.
 
-> Given the measurements available from GNSS/GPS, Bluetooth Low Energy, WiFi,
-> and UWB, which parameterized prediction model gives the smallest error on
-> reference locations that were not used for fitting?
+The experiment question is:
 
-The experiment follows Ljung's Chapter 7 approach: choose a model structure,
-estimate its parameters from a data record, calculate prediction errors, and
-compare candidate structures using a stated criterion.
+> Given the HYMN measurements available for one device and one observation
+> window, which parameterized sensor-fusion mapping gives the smallest
+> position error on spatially held-out HYMN samples?
 
-## Dataset references
+The first experiment is deliberately **static**. A sample represents one
+measurement window associated with a stationary or reference-position
+condition. The sample index is not interpreted as a physical time trajectory.
+Dynamic and asynchronous state-space models will be added only after the
+static baseline has been checked.
 
-HYMN is a multi-technology positioning dataset containing GNSS, BLE, WiFi, UWB,
-5G NR, processed measurements, reference data, timestamps, and ground-truth
-information. The first experiment uses four core sensor groups; 5G NR can be
-added as a later input block.
+## 2. HYMN sources
 
-Use the following sources when downloading or citing the data:
+Use the official sources below when obtaining and citing the data:
 
 1. [HYMN project page](https://paulschwarzbach.github.io/hymn/)
 2. [Official HYMN dataset repository](https://github.com/TUD-ITVS/HYMN-dataset)
 3. [Processed-data README and data dictionary](https://github.com/TUD-ITVS/HYMN-dataset/blob/main/data/processed/README.md)
 4. [Reference-data documentation](https://github.com/TUD-ITVS/HYMN-dataset/tree/main/data/reference)
-5. [Archived HYMN dataset, Zenodo DOI 10.5281/zenodo.17979434](https://doi.org/10.5281/zenodo.17979434)
-6. [HYMN descriptor paper, DOI 10.1109/IEEEDATA.2026.3691044](https://doi.org/10.1109/IEEEDATA.2026.3691044)
+5. [HYMN dataset on Zenodo](https://doi.org/10.5281/zenodo.17979434)
+6. [HYMN data descriptor](https://doi.org/10.1109/IEEEDATA.2026.3691044)
 7. [HYMN descriptor preprint](https://arxiv.org/abs/2604.20349)
 
-The dataset repository should be treated as the source of truth for file names,
-column definitions, coordinate conventions, licenses, and release versions.
+Before processing, record the dataset release, download date, file checksums,
+license information, and the exact documentation version used by the
+experiment.
 
-## Model boundary
+## 3. Experiment boundary
 
-The identified mapping is from sensor features to surveyed position.
+The model maps selected HYMN sensor features to a surveyed position.
 
 ### Inputs
 
-Let $m$ be the total number of selected sensor features. Define
+For the complete technology configuration, partition the input feature vector
+into five technology blocks:
 
 $$
-u_k=
+u_k
+=
 \begin{bmatrix}
 \phi_{\mathrm{GNSS},k}\\
 \phi_{\mathrm{BLE},k}\\
 \phi_{\mathrm{WiFi},k}\\
-\phi_{\mathrm{UWB},k}
+\phi_{\mathrm{UWB},k}\\
+\phi_{\mathrm{5G},k}
 \end{bmatrix}
 \in\mathbb{R}^{m}.
 $$
 
-The feature blocks may contain measurements such as:
+The components of each $\phi_{j,k}$ must be selected from the released HYMN
+data dictionary. The experiment must not invent column names or silently
+substitute a different measurement for a missing field.
 
-- GNSS/GPS pseudorange, Doppler, carrier-to-noise indicators, or processed
-  position features;
-- BLE range, RSSI, SNR, anchor identity, and quality indicators;
-- WiFi range, RSSI, SNR, access-point identity, and quality indicators;
-- UWB range, anchor identity, and quality indicators.
-
-The exact fields must be selected from the released HYMN data dictionary. The
-model should also preserve whether a feature is unavailable:
+For every technology block, keep metadata that distinguishes a missing
+measurement from a measured zero. A useful augmented representation is
 
 $$
 u_k^{\mathrm{aug}}
 =
 \begin{bmatrix}
 u_k\\
-m_k\\
-\Delta_k
+m_{1,k}\\
+\vdots\\
+m_{5,k}\\
+\Delta_{1,k}\\
+\vdots\\
+\Delta_{5,k}\\
+n_{1,k}\\
+\vdots\\
+n_{5,k}
 \end{bmatrix},
 $$
 
-where $m_k$ is an availability mask and $\Delta_k$ records the age of the most
-recent measurement from each sensor group.
+where $m_{j,k}$ is an availability indicator, $\Delta_{j,k}$ is the age of the
+latest measurement from technology group $j$, and $n_{j,k}$ is the number of
+valid observations contributing to the window summary. These are experiment
+features, not assumptions that every HYMN file contains identical columns.
 
 ### Output
 
-The output is the local surveyed position:
+Use the HYMN ground-truth position as the identification output:
 
 $$
-y_k=p_{\mathrm{GT},k}
+y_k
+=
+p_{\mathrm{GT},k}
 =
 \begin{bmatrix}
 X_{\mathrm{GT},k}\\
 Y_{\mathrm{GT},k}\\
 Z_{\mathrm{GT},k}
-\end{bmatrix}
-\in\mathbb{R}^{3}.
+\end{bmatrix}.
 $$
 
-If the experiment is intentionally two-dimensional, use only the local $X$ and
-$Y$ components and set the output dimension to $p=2$.
+If the selected HYMN reference data support only a horizontal evaluation for
+the chosen subset, define a two-dimensional output
+$p_{\mathrm{GT},k}=[X_{\mathrm{GT},k},Y_{\mathrm{GT},k}]^\mathsf{T}$ and state
+that choice in the experiment configuration.
 
-Ground truth is used only as the identification output and validation target.
-It must not be included in $u_k$.
+Ground truth is used as the target and evaluation reference. It must not be
+copied into the input vector.
 
-## Scenario block diagram
+## 4. HYMN data-flow diagram
 
 ~~~mermaid
 %%{init: {
@@ -117,232 +131,223 @@ It must not be included in $u_k$.
   }
 }}%%
 flowchart TD
-    A["GNSS/GPS"]
-    B["Bluetooth"]
-    C["WiFi"]
-    D["UWB"]
-    E["Time and coordinate alignment"]
-    F["Feature vector u_k"]
-    G["Parameterized model M(theta)"]
-    H["Estimated position p-hat_k"]
-    I["Surveyed ground truth p_GT,k"]
-    J["Prediction error"]
-    K["PEM and validation"]
+    A["HYMN raw and processed data"]
+    B["Metadata and timestamps"]
+    C["Windowed feature vector"]
+    D["Static fusion model"]
+    E["Estimated position"]
+    F["Ground-truth position"]
+    G["Spatial split and error analysis"]
 
-    A --> E
-    B --> E
-    C --> E
+    A --> B
+    A --> C
+    B --> C
+    C --> D
     D --> E
-    E --> F
+    E --> G
     F --> G
-    G --> H
-    H --> J
-    I --> J
-    J --> K
+    C --> G
 ~~~
 
-## General Ljung model
+## 5. Static-window construction
 
-For candidate structure $\mathcal{M}_i$, let
+Choose a window reference time $\tau_k$ and a half-width $h$. The observations
+assigned to sample $k$ are
+
+$$
+\mathcal{W}_k
+=
+\left\{
+n:
+\left\lvert t_n-\tau_k\right\rvert\le h
+\right\}.
+$$
+
+For each technology group, compute only summaries supported by the selected
+HYMN fields, such as a mean, median, spread, valid-count, or quality summary.
+Save the time interval, contributing record identifiers, availability mask,
+and measurement ages with the resulting feature row.
+
+The static construction must follow these rules:
+
+- use the official timestamp fields and document the time zone or time
+  convention;
+- choose windows from stationary or reference-position intervals, not merely
+  from consecutive row numbers;
+- preserve asynchronous availability with masks and ages;
+- do not forward-fill an unavailable wireless measurement without recording
+  that imputation explicitly;
+- do not mix coordinate frames;
+- do not use a ground-truth field as a predictor feature;
+- keep the raw-to-feature manifest so every feature row is traceable.
+
+If the selected HYMN subset does not contain enough stationary or reference
+intervals, stop the static experiment and report that limitation instead of
+relabeling a moving trajectory as static.
+
+## 6. Chapter 7 model structure
+
+For each candidate model family $\mathcal{M}_i$, define
 
 $$
 \mathcal{M}_i:
-D_{\mathcal M_i}\ni\theta_i
+D_{\mathcal{M}_i}
+\ni\theta_i
 \longmapsto
-\mathcal{M}_i(\theta_i).
+\widehat{p}_k(\theta_i).
 $$
 
-For a multivariable linear predictor,
+The first candidate is a static affine MIMO regression. Define
 
 $$
-\widehat y_k(\theta_i)
+\phi_k
 =
-W_{u,i}(q,\theta_i)u_k
-+W_{y,i}(q,\theta_i)y_k,
-$$
-
-with
-
-$$
-W_{u,i}(q,\theta_i)\in\mathbb{R}^{3\times m},
-\qquad
-W_{y,i}(q,\theta_i)\in\mathbb{R}^{3\times3}.
-$$
-
-For one-step prediction, $W_y$ is strictly causal and therefore uses only
-previously available output samples. The compact expression does not mean that
-the current ground-truth position is supplied to the deployed estimator.
-
-When the predictor is derived from the underlying system description,
-
-$$
-y_k=G(q,\theta_i)u_k+H(q,\theta_i)e_k,
-$$
-
-where $G$ is a $3\times m$ transfer-function matrix and $H$ is a $3\times3$
-noise-model matrix. Then
-
-$$
-W_u=H^{-1}G,
-\qquad
-W_y=I_3-H^{-1}.
-$$
-
-This notation provides a common framework for comparing static regression,
-FIR, OE, ARX/ARMAX, Box–Jenkins, and state-space innovations models.
-
-## Static baseline
-
-Because the initial HYMN experiment is based on stationary measurement points,
-the first model should not invent dynamics by treating the order of point_id as
-a physical trajectory. Aggregate each dwell or measurement window into one
-sample $k$ and fit
-
-$$
-\phi_k=
 \begin{bmatrix}
 1\\
-u_k
+u_k^{\mathrm{aug}}
 \end{bmatrix},
 \qquad
-\widehat p_k=\Theta^\mathsf{T}\phi_k.
-$$
-
-With $Y$ containing position rows and $\Phi$ containing regressor rows,
-
-$$
-Y=\Phi\Theta+E.
-$$
-
-The least-squares estimate is
-
-$$
-\widehat\Theta_{\mathrm{LS}}
+\widehat{p}_k
 =
-(\Phi^\mathsf{T}\Phi)^{-1}\Phi^\mathsf{T}Y,
+\Theta^\mathsf{T}\phi_k.
 $$
 
-or a numerically stable QR/SVD equivalent when the design matrix is poorly
-conditioned.
-
-## Prediction-error criterion
-
-For every candidate model,
+With one row per window,
 
 $$
-\varepsilon_k(\theta_i)
+Y=\Phi\Theta+E,
+$$
+
+where $Y$ contains ground-truth position rows, $\Phi$ contains feature rows,
+and $E$ contains position residuals. The least-squares baseline is
+
+$$
+\widehat{\Theta}_{\mathrm{LS}}
 =
-p_{\mathrm{GT},k}-\widehat p_k(\theta_i).
+\left(\Phi^\mathsf{T}\Phi\right)^{-1}
+\Phi^\mathsf{T}Y,
 $$
 
-The Chapter 7 criterion is
+when the design is full rank. Implement the computation with QR or SVD rather
+than explicitly forming the inverse.
+
+The first ablation table should compare:
+
+1. GNSS only;
+2. GNSS plus BLE;
+3. GNSS plus BLE plus WiFi;
+4. GNSS plus BLE plus WiFi plus UWB;
+5. all five HYMN technology groups, including 5G NR when available;
+6. the complete feature set with and without availability, age, and count
+   features.
+
+These are nested input configurations, not claims that one technology is
+always better. The valid sample count and missingness pattern must be reported
+for every row.
+
+## 7. Prediction-error criterion
+
+For candidate model $\mathcal{M}_i$, define the position prediction error
 
 $$
-V_N(\theta_i)
+\varepsilon_{i,k}
+=
+p_{\mathrm{GT},k}
+-
+\widehat{p}_{i,k}(\theta_i).
+$$
+
+For a three-dimensional output, use a weighted quadratic criterion:
+
+$$
+V_{i,N}(\theta_i)
 =
 \frac{1}{N}
 \sum_{k=1}^{N}
-\ell\!\left(L(q)\varepsilon_k(\theta_i)\right).
-$$
-
-For a position vector,
-
-$$
-\ell(\varepsilon)
-=
-\frac12\varepsilon^\mathsf{T}\Lambda^{-1}\varepsilon,
+\frac{1}{2}
+\varepsilon_{i,k}^\mathsf{T}
+\Lambda^{-1}
+\varepsilon_{i,k},
 \qquad
 \Lambda\succ0.
 $$
 
-The parameter estimate is
+The estimated parameters are
 
 $$
-\widehat\theta_{i,N}
+\widehat{\theta}_{i,N}
 =
-\underset{\theta_i\in D_{\mathcal M_i}}{\operatorname{arg\,min}}
-V_N(\theta_i).
+\underset{\theta_i\in D_{\mathcal{M}_i}}{\operatorname{arg\,min}}
+\;
+V_{i,N}(\theta_i).
 $$
 
-The same loss weighting must be used for all candidate structures.
+Use the same coordinate convention, output weighting, feature scaling policy,
+and error definition for every candidate. If the components have already been
+scaled to comparable units, state that explicitly; otherwise choose $\Lambda$
+from the training data only and freeze it before test evaluation.
 
-## Time and synchronization treatment
+## 8. Spatial validation design
 
-HYMN records retain technology-specific timestamps and availability. The first
-static experiment will use an explicit aggregation window rather than assuming
-that the raw streams are sampled at one common rate.
+The main evaluation split is spatial or reference-point grouped:
 
-For each window, store:
+1. group rows by HYMN reference point, stationary site, or another documented
+   physical-location identifier;
+2. assign complete groups to training and test partitions;
+3. fit preprocessing parameters and model coefficients on training groups
+   only;
+4. evaluate the prediction errors on held-out groups;
+5. repeat with grouped folds if the available sample count permits.
 
-- the window reference time;
-- aggregated sensor features;
-- a sensor availability mask;
-- the time since the most recent observation for each technology;
-- the associated measurement_id and point_id;
-- the surveyed ground-truth position;
-- the coordinate-frame and preprocessing metadata.
+Do not use a random row split as the only result. Rows from one stationary
+location can otherwise occur in both partitions and make the model appear to
+generalize when it has memorized a location.
 
-This makes the fusion operation reproducible and prevents missing observations
-from being confused with zero-valued measurements.
+## 9. Metrics and required outputs
 
-## Validation design
-
-The main split is spatial:
-
-1. assign complete reference points or spatial regions to training and test
-   sets;
-2. fit parameters using training points only;
-3. evaluate prediction errors on held-out points;
-4. repeat with several spatial folds if the sample count permits.
-
-Random row splits are not the primary result because repeated observations from
-one stationary point can leak its location into both partitions.
-
-Report at least:
+Report, at minimum:
 
 - horizontal position RMSE;
-- three-dimensional position RMSE when $Z$ is modeled;
-- median and 95th-percentile Euclidean error;
+- three-dimensional position RMSE when the vertical coordinate is modeled;
+- median Euclidean position error;
+- 95th-percentile Euclidean position error;
 - component-wise residual bias and covariance;
-- error by indoor, transition, and outdoor condition;
-- error by sensor availability pattern.
+- error by indoor, outdoor, and transition condition when those labels are
+  available;
+- error by technology-availability pattern;
+- number of windows and valid observations used by each technology block.
 
-## Candidate-model roadmap
+Save:
 
-The comparison can proceed in this order:
+- a dataset-release and preprocessing manifest;
+- the window-level feature table;
+- the train/test group identifiers;
+- fitted model parameters and feature-scaling parameters;
+- predictions and residuals;
+- metrics in machine-readable form;
+- figures showing coverage, residuals, and error distributions.
 
-1. static MIMO least-squares regression;
-2. static regression with availability and measurement-age features;
-3. MIMO FIR after a justified fusion grid is defined;
-4. OE and noise-model extensions;
-5. ARX/ARMAX as diagnostic predictor structures;
-6. state-space innovations models for sequential fusion and missing data.
+## 10. Scope of the first experiment
 
-An ARX model using lagged ground-truth positions is not automatically a valid
-deployment model. Ground truth is available during training but not during
-operation. Such a model should therefore be labeled a diagnostic benchmark
-unless its feedback terms are replaced by past fused estimates or an internal
-state.
+This experiment does not yet claim to solve:
 
-## Research questions
+- dynamic trajectory estimation;
+- a causal recursive filter for deployment;
+- perfect synchronization of all raw technology streams;
+- a Kalman or asynchronous state-space estimator;
+- wireless channel impulse-response estimation.
 
-The initial experiment will answer:
-
-1. Does combining technologies reduce spatial prediction error compared with
-   each technology alone?
-2. Which sensor features are useful when the platform is indoors, outdoors, or
-   near the transition boundary?
-3. Does explicit availability and measurement age improve generalization?
-4. Which parameterized structure gives the best spatially held-out prediction?
-5. Are the residuals consistent with the assumptions used by the selected
-   criterion?
+Those are later experiments. The present goal is narrower: establish a
+traceable static HYMN feature-to-position baseline and compare parameterized
+models using the Chapter 7 prediction-error viewpoint.
 
 ## References
 
-- Ljung, L. (1999). *System Identification: Theory for the User*. Second
-  edition. Prentice Hall. Chapter 7, Sections 7.1–7.3.
-- [HYMN official dataset repository](https://github.com/TUD-ITVS/HYMN-dataset)
 - [HYMN project page](https://paulschwarzbach.github.io/hymn/)
-- [HYMN dataset archive](https://doi.org/10.5281/zenodo.17979434)
-- [HYMN data descriptor](https://doi.org/10.1109/IEEEDATA.2026.3691044)
-- [HYMN descriptor preprint](https://arxiv.org/abs/2604.20349)
+- [HYMN official repository](https://github.com/TUD-ITVS/HYMN-dataset)
+- [HYMN processed-data documentation](https://github.com/TUD-ITVS/HYMN-dataset/blob/main/data/processed/README.md)
+- [HYMN reference-data documentation](https://github.com/TUD-ITVS/HYMN-dataset/tree/main/data/reference)
+- [HYMN dataset DOI](https://doi.org/10.5281/zenodo.17979434)
+- [HYMN descriptor DOI](https://doi.org/10.1109/IEEEDATA.2026.3691044)
+- Ljung, L. (1999). *System Identification: Theory for the User*. 2nd edition.
+  Prentice Hall. Chapter 7.

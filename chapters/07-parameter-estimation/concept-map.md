@@ -1,8 +1,8 @@
 # Chapter 7 Concept Map — Parameter Estimation Methods
 
-This map follows Sections 7.1–7.3 of Lennart Ljung's *System Identification:
-Theory for the User*, 2nd edition, 1999. It connects a selected parameterized
-model structure to prediction errors, the PEM criterion, and least squares.
+This is the general concept map for Chapter 7 of Lennart Ljung's *System
+Identification: Theory for the User*, 2nd edition, 1999. It does not contain
+application-specific sensor or dataset names.
 
 ~~~mermaid
 %%{init: {
@@ -17,18 +17,20 @@ model structure to prediction errors, the PEM criterion, and least squares.
   }
 }}%%
 flowchart TD
-    A["HYMN data Z^N"]
-    B["Model structure M(theta)"]
-    C["Predictor y-hat(t|theta)"]
-    D["Prediction error epsilon(t,theta)"]
-    E["PEM criterion V_N(theta)"]
-    F["Estimated parameters theta-hat"]
+    A["Data record"]
+    B["Model structure"]
+    C["Predictor"]
+    D["Prediction error"]
+    E["Estimation criterion"]
+    F["Parameter estimate"]
     G["Linear regression"]
-    H["Least-squares estimate"]
-    I["MIMO weighted loss"]
-    J["Spatial validation"]
+    H["Least squares"]
+    I["Statistical likelihood"]
+    J["Correlation equations"]
+    K["Instrumental variables"]
+    L["Frequency-domain fit"]
 
-    A --> B
+    A --> C
     B --> C
     C --> D
     A --> D
@@ -36,109 +38,207 @@ flowchart TD
     E --> F
     B --> G
     G --> H
+    H --> F
     D --> I
-    I --> E
-    F --> J
-    J -. "compare structures" .-> B
+    I --> F
+    D --> J
+    J --> K
+    K --> F
+    D --> L
+    L --> F
+    F -. "compare candidate structures" .-> B
 ~~~
 
-## Mathematical chain
+## How to read the map
 
-The central estimation chain is
+The upper path is the common estimation logic:
 
 $$
 Z^N
 \longrightarrow
 \mathcal{M}(\theta)
 \longrightarrow
-\widehat y(t\mid\theta)
+\widehat{y}(t\mid\theta)
 \longrightarrow
 \varepsilon(t,\theta)
 \longrightarrow
 V_N(\theta)
 \longrightarrow
-\widehat\theta_N.
+\widehat{\theta}_N.
 $$
 
-For HYMN, the data record contains sensor features and ground-truth positions:
+The lower branches are alternative ways to turn the prediction error into an
+estimate:
+
+- **least squares** uses a linear regression and a quadratic error criterion;
+- **maximum likelihood** uses a probabilistic model for the observations or
+  prediction errors;
+- **correlation methods** require selected error--data correlations to vanish;
+- **instrumental variables** use instruments that are informative about the
+  regressors but uncorrelated with the disturbance;
+- **frequency-domain fitting** uses Fourier-domain input--output data and an
+  appropriate weighting or likelihood.
+
+## Principal equations
+
+### Model structure and predictor
 
 $$
-Z^N=\{u_1,y_1,u_2,y_2,\ldots,u_N,y_N\},
-\qquad
-y_k=p_{\mathrm{GT},k}.
-$$
-
-For a multivariable predictor,
-
-$$
-\widehat y_k(\theta)
-=W_u(q,\theta)u_k+W_y(q,\theta)y_k.
-$$
-
-The error and criterion are
-
-$$
-\varepsilon_k(\theta)=y_k-\widehat y_k(\theta),
+\mathcal{M}^{*}
+=
+\left\{
+\mathcal{M}(\theta):
+\theta\in D_{\mathcal{M}}
+\right\}.
 $$
 
 $$
-V_N(\theta)
+\widehat{y}(t\mid\theta)
+=
+g\left(\theta,Z^{t-1}\right).
+$$
+
+For a linear predictor:
+
+$$
+\widehat{y}(t\mid\theta)
+=
+W_y(q,\theta)y(t)
++
+W_u(q,\theta)u(t).
+$$
+
+### Prediction error and PEM
+
+$$
+\varepsilon(t,\theta)
+=
+y(t)-\widehat{y}(t\mid\theta).
+$$
+
+$$
+\varepsilon_F(t,\theta)
+=
+L(q)\varepsilon(t,\theta).
+$$
+
+$$
+V_N(\theta,Z^N)
 =
 \frac{1}{N}
-\sum_{k=1}^{N}
-\ell\!\left(L(q)\varepsilon_k(\theta)\right).
+\sum_{t=1}^{N}
+\ell\left(\varepsilon_F(t,\theta)\right).
 $$
 
-For the three-dimensional position output,
-
 $$
-\ell(\varepsilon)
+\widehat{\theta}_N
 =
-\frac12\varepsilon^\mathsf{T}\Lambda^{-1}\varepsilon.
+\underset{\theta\in D_{\mathcal{M}}}{\operatorname{arg\,min}}
+\;
+V_N(\theta,Z^N).
 $$
 
-## Least-squares branch
-
-If
+### Linear regression and least squares
 
 $$
-\widehat y_k=\Theta^\mathsf{T}\phi_k,
-$$
-
-then
-
-$$
-Y=\Phi\Theta+E
-$$
-
-and
-
-$$
-\widehat\Theta_{\mathrm{LS}}
+\widehat{y}(t\mid\theta)
 =
-(\Phi^\mathsf{T}\Phi)^{-1}\Phi^\mathsf{T}Y.
+\varphi^\mathsf{T}(t)\theta.
 $$
 
-This branch is the first implementation for the HYMN static experiment. More
-general PEM structures can then be compared using the same validation split and
-loss function.
+$$
+R_N
+=
+\frac{1}{N}
+\sum_{t=1}^{N}
+\varphi(t)\varphi^\mathsf{T}(t),
+\qquad
+f_N
+=
+\frac{1}{N}
+\sum_{t=1}^{N}
+\varphi(t)y(t).
+$$
 
-## Interpretation for HYMN
+$$
+\widehat{\theta}_{\mathrm{LS}}
+=
+R_N^{-1}f_N.
+$$
 
-- **Data:** GNSS/GPS, BLE, WiFi, and UWB features plus surveyed position.
-- **Model structure:** a parameterized mapping from features to predicted
-  position.
-- **Prediction error:** the difference between surveyed and estimated position.
-- **PEM:** parameter fitting by minimizing a defined error criterion.
-- **Validation:** comparison on reference points not used for fitting.
+For multi-output regression:
 
-The map deliberately puts validation after parameter estimation. A low training
-criterion alone does not establish that a model generalizes to a new location.
+$$
+Y=\Phi\Theta+E,
+\qquad
+\widehat{\Theta}_{\mathrm{LS}}
+=
+\left(\Phi^\mathsf{T}\Phi\right)^{-1}
+\Phi^\mathsf{T}Y.
+$$
 
-## References
+### Statistical and correlation branches
 
-- Ljung, L. (1999). *System Identification: Theory for the User*, 2nd edition,
-  Chapter 7.
-- [HYMN official repository](https://github.com/TUD-ITVS/HYMN-dataset)
-- [HYMN project page](https://paulschwarzbach.github.io/hymn/)
-- [HYMN data descriptor](https://doi.org/10.1109/IEEEDATA.2026.3691044)
+Maximum likelihood:
+
+$$
+\widehat{\theta}_{\mathrm{ML}}
+=
+\underset{\theta}{\operatorname{arg\,max}}
+\;
+f_y\left(\theta;y^N\right).
+$$
+
+Correlation approach:
+
+$$
+\frac{1}{N}
+\sum_{t=1}^{N}
+\zeta(t,\theta)
+a\left(\varepsilon_F(t,\theta)\right)
+=
+0.
+$$
+
+Instrumental variables for a scalar linear regression:
+
+$$
+\widehat{\theta}_{\mathrm{IV}}
+=
+\left[
+\sum_{t=1}^{N}
+\zeta(t)\varphi^\mathsf{T}(t)
+\right]^{-1}
+\left[
+\sum_{t=1}^{N}
+\zeta(t)y(t)
+\right].
+$$
+
+### Frequency-domain branch
+
+$$
+Y(\omega_k)
+=
+G\left(\mathrm{e}^{\mathrm{i}\omega_k},\theta\right)
+U(\omega_k)
++
+H\left(\mathrm{e}^{\mathrm{i}\omega_k},\theta\right)
+E(\omega_k).
+$$
+
+The branch is connected to Chapter 6 through the finite Fourier transform,
+the empirical transfer-function estimate, spectral weighting, and Parseval's
+relation.
+
+## Important distinction
+
+The diagram shows several estimation methods, not several unrelated
+definitions of a model. They all start from a model structure and a predictor.
+What changes is the rule used to judge the prediction error and obtain the
+parameter estimate.
+
+## Reference
+
+Ljung, L. (1999). *System Identification: Theory for the User*. 2nd edition.
+Prentice Hall. Chapter 7.
