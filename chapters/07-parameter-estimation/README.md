@@ -262,9 +262,8 @@ f_y\left(y^N;\theta\right),
 and the maximum-likelihood estimate is defined by Eq. (7.70):
 
 ~~~math
-$$
 \widehat{\theta}_{\mathrm{ML}} = \arg\max_{\theta \in D_{\mathcal{M}}} \; f_y\left(y^N; \theta\right).
-$$~~~
+~~~
 
 The observed record $y^N$ is held fixed while the likelihood is maximized
 over $\theta$. The prior density $g(\theta)$ does not appear in Eq. (7.70);
