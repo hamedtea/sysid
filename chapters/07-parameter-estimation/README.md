@@ -1,71 +1,53 @@
 # Chapter 7 — Parameter Estimation Methods
 
-This chapter follows Chapter 7 of Lennart Ljung, *System Identification:
+This chapter is based on Chapter 7 of Lennart Ljung, *System Identification:
 Theory for the User*, 2nd edition, Prentice Hall, 1999.
 
-The chapter assumes that a model structure has already been selected. The
-problem is then to use a data record to estimate the parameter vector and to
-define what it means for one candidate model to be better than another.
+Chapter 7 starts after a model structure has been chosen. The task is to use a
+finite data record to select the parameter vector that makes the model agree
+with the observations under a declared prediction and loss definition. The
+chapter therefore connects four objects:
 
-The central idea is predictive:
+1. a model structure and its parameter domain;
+2. a predictor constructed from the data available at each prediction time;
+3. a prediction error and a criterion for measuring it;
+4. an estimation rule that returns a parameter value.
 
-1. define a parameterized model structure;
-2. compute the prediction produced by each parameter value;
-3. form prediction errors;
-4. measure those errors with a stated criterion;
-5. estimate the parameter value that gives the best criterion value.
-
-This file is the general Chapter 7 guide. The HYMN application is kept
-separately in [sensor-fusion-scenario.md](sensor-fusion-scenario.md).
-
-## Purpose
-
-Chapter 7 separates two decisions that are often confused:
-
-- the **model structure** specifies which models are allowed;
-- the **parameter-estimation method** selects parameters inside that structure.
-
-For example, choosing an ARX, output-error, state-space, or nonlinear model
-family is a model-structure decision. Estimating the coefficients of the
-chosen family by prediction-error minimization, least squares, maximum
-likelihood, correlation equations, or instrumental variables is an estimation
-decision.
+The chapter is about parameter estimation, not about silently choosing the
+model order, delay, coordinate frame, or data split. Those choices are part of
+the experiment design and must be recorded separately.
 
 ## Learning objectives
 
 After studying this chapter, you should be able to:
 
-- define a model structure and its parameter domain;
-- describe a predictor as a function of past data and parameters;
-- define a prediction error from measured and predicted outputs;
-- formulate a prediction-error criterion;
-- explain the role of a stable prefilter and a loss function;
-- extend a scalar quadratic criterion to multi-output data;
-- recognize least squares as a special case of prediction-error methods;
-- explain the statistical interpretation of maximum likelihood;
-- formulate correlation equations for prediction errors;
-- explain why instrumental variables can remove bias caused by
-  regressor--noise correlation;
-- distinguish time-domain data fitting from fitting Fourier-domain data;
-- separate a good training fit from evidence that the selected model is useful
-  for another data record.
+- distinguish a model structure from an estimation method;
+- define a predictor from a parameterized model and a data record;
+- formulate prediction errors and prediction-error criteria;
+- explain how a prefilter, loss function, and output weighting affect an
+  estimate;
+- derive least squares from a linear regression and a quadratic criterion;
+- relate maximum likelihood to a probabilistic model for the prediction error;
+- write correlation equations and explain the role of instruments;
+- identify the assumptions required for a useful instrumental-variable
+  estimate;
+- distinguish a frequency-domain data fit from a time-domain fit interpreted
+  with Parseval's relation;
+- separate training performance, validation performance, and uncertainty in
+  the estimated parameters.
 
-## Chapter organization
+## Repository resources
 
-### Section 7.1 — Guiding principles behind parameter estimation methods
+- [Chapter 7 concept map](concept-map.md) — dependencies among the estimation
+  methods and their principal equations;
+- [Chapter 7 glossary](../../../glossary.md) — definitions and notation;
+- [HYMN experiment README](sensor-fusion-experiment/README.md) — data
+  preparation and generated-artifact details.
 
-This section introduces the model set, the parameter vector, the data record,
-the predictor, the prediction error, and the estimation method. A model is
-judged by how well it predicts the observed outputs under a declared
-definition of prediction.
+## The common estimation problem
 
-For a model structure, denote the model structure by
-
-$$
-\mathcal{M}.
-$$
-
-The model set is
+Let the model structure be a mapping from an admissible parameter domain to a
+set of candidate models:
 
 $$
 \mathcal{M}^{*}
@@ -76,26 +58,32 @@ $$
 \right\}.
 $$
 
-A general predictor can be written as
+The data record is denoted by
+
+$$
+Z^N=\{u(1),y(1),\ldots,u(N),y(N)\}.
+$$
+
+For a one-step predictor, only data available before time $`t`$ may be used:
 
 $$
 \widehat{y}(t\mid\theta)
 =
-g\left(\theta,Z^{t-1}\right),
+g\left(\theta,Z^{t-1}\right).
 $$
 
-where $Z^{t-1}$ contains the data available before time $t$. For a linear
-predictor, Ljung writes the mapping in filter form:
+For a linear model, the predictor can be expressed with parameter-dependent
+filters:
 
 $$
 \widehat{y}(t\mid\theta)
 =
 W_y(q,\theta)y(t)
-+
-W_u(q,\theta)u(t).
++W_u(q,\theta)u(t),
 $$
 
-The associated prediction error is
+where the filters are understood in their causal prediction form. The
+prediction error is
 
 $$
 \varepsilon(t,\theta)
@@ -103,18 +91,43 @@ $$
 y(t)-\widehat{y}(t\mid\theta).
 $$
 
-### Section 7.2 — Minimizing prediction errors
+The data record, predictor, and prediction horizon must be kept fixed when
+candidate parameter values are compared. Otherwise the reported criterion
+values do not refer to the same estimation problem.
 
-The prediction-error method filters the error with a stable prefilter
-$L(q)$ and evaluates a loss function:
+## Chapter organization
+
+### Section 7.1 — Guiding principles
+
+An identification method is a rule that maps a data record to an estimate:
+
+$$
+\widehat{\theta}_N
+=
+\mathcal{E}_N(Z^N).
+$$
+
+The model structure describes what can be represented; the estimation method
+describes how one member of that structure is selected. For example, ARX,
+output-error, state-space, and nonlinear regressions are model structures.
+Prediction-error minimization, least squares, maximum likelihood, correlation
+methods, and instrumental variables are estimation methods or estimation
+constructions.
+
+This distinction matters in practice. A poor model structure cannot generally
+be repaired by a better optimizer, and a good structure can still produce a
+misleading result when the data do not excite its parameters.
+
+### Section 7.2 — Prediction-error methods
+
+A stable prefilter $`L(q)`$ and a loss function $`\ell`$ define the filtered error
+and finite-sample criterion:
 
 $$
 \varepsilon_F(t,\theta)
 =
-L(q)\varepsilon(t,\theta).
+L(q)\varepsilon(t,\theta),
 $$
-
-The general criterion is
 
 $$
 V_N(\theta,Z^N)
@@ -130,97 +143,69 @@ $$
 \widehat{\theta}_N
 =
 \underset{\theta\in D_{\mathcal{M}}}{\operatorname{arg\,min}}
-\;
-V_N(\theta,Z^N).
+\;V_N(\theta,Z^N).
 $$
 
-This family of methods is called prediction-error identification methods, or
-PEM. The particular method depends on the model structure, the loss
-function, the prefilter, and how the minimization is carried out.
-
-For a scalar output, the common quadratic loss is
+For scalar output and quadratic loss,
 
 $$
-\ell(\varepsilon)
-=
-\frac{1}{2}\varepsilon^2.
+\ell(\varepsilon)=\frac{1}{2}\varepsilon^2.
 $$
 
-For a $p$-dimensional output, a weighted quadratic loss is
+For a $`p`$-dimensional output, a weighted quadratic loss is
 
 $$
-\ell(\varepsilon)
+\ell_t(\varepsilon)
 =
 \frac{1}{2}
-\varepsilon^\top
-\Lambda^{-1}
-\varepsilon,
+\varepsilon^\top\Lambda_t^{-1}\varepsilon,
 \qquad
-\Lambda\succ0.
+\Lambda_t\succ0.
 $$
 
-The matrix $\Lambda$ determines how output components are weighted. A
-time-varying loss can assign different weights to observations with different
-reliability.
+The weighting matrix gives the output components a common criterion. It must
+be chosen from information available to the estimator and kept fixed when
+validation performance is reported. A time-varying weight can represent
+known reliability differences, but it must not hide missingness or silently
+change the definition of the target.
 
-For a multi-output error sequence, one may first form
+For a vector error sequence, the unweighted sample second-moment matrix is
 
 $$
 Q_N(\theta)
 =
 \frac{1}{N}
 \sum_{t=1}^{N}
-\varepsilon(t,\theta)\varepsilon^\top(t,\theta)
+\varepsilon(t,\theta)\varepsilon^\top(t,\theta).
 $$
 
-and then use a scalar function of $Q_N$. The weighted quadratic criterion is
-obtained from
+The quadratic scalar criterion can equivalently be written using
+$`\frac{1}{2}\operatorname{tr}(Q_N\Lambda^{-1})`$. A prefilter changes the
+frequency weighting of the error; it is therefore part of the estimator, not
+just a plotting operation.
 
-$$
-h(Q)
-=
-\frac{1}{2}
-\operatorname{tr}\left(Q\Lambda^{-1}\right).
-$$
+### Section 7.3 — Linear regression and least squares
 
-For linear time-invariant models, Parseval's relation gives a frequency-domain
-interpretation of a quadratic prediction-error criterion. This does not turn
-every time-domain experiment into a frequency-domain experiment; it explains
-which frequency components receive weight when the error is filtered and
-summed in time.
-
-### Section 7.3 — Linear regressions and the least-squares method
-
-A linear regression predictor is linear in the unknown parameter vector:
+A linear regression is linear in the unknown parameter vector:
 
 $$
 \widehat{y}(t\mid\theta)
 =
-\varphi^\top(t)\theta+\mu(t).
+\varphi^\top(t)\theta+\mu(t),
 $$
 
-Here $\varphi(t)$ is the known regression vector and $\mu(t)$ is a known
-offset, which is often zero. With $\mu(t)=0$, the prediction error is
-
-$$
-\varepsilon(t,\theta)
-=
-y(t)-\varphi^\top(t)\theta.
-$$
-
-The least-squares criterion is
+where $`\varphi(t)`$ is known and $`\mu(t)`$ is a known offset. With
+$`\mu(t)=0`$, the quadratic criterion becomes
 
 $$
 V_N(\theta)
 =
 \frac{1}{N}
 \sum_{t=1}^{N}
-\left[
-y(t)-\varphi^\top(t)\theta
-\right]^2.
+\left[y(t)-\varphi^\top(t)\theta\right]^2.
 $$
 
-Define
+Define the normal-equation quantities
 
 $$
 R_N
@@ -236,248 +221,277 @@ f_N
 \varphi(t)y(t).
 $$
 
-When $R_N$ is nonsingular,
+If $`R_N`$ is nonsingular, the least-squares solution is
 
 $$
-\widehat{\theta}_{\mathrm{LS}}
-=
-R_N^{-1}f_N.
+\widehat{\theta}_{\mathrm{LS}}=R_N^{-1}f_N.
 $$
 
-For a multi-output regression, let $\Phi$ contain the regressors row by row,
-let $Y$ contain the output rows, and let $\Theta$ contain the parameter
-matrix:
+The formula describes the solution; numerical code should normally use QR or
+SVD rather than explicitly forming $`R_N^{-1}`$. If the regression matrix is
+rank deficient, the parameterization, excitation, or regularization must be
+reconsidered.
+
+For multiple outputs, write the data equation as
 
 $$
 Y=\Phi\Theta+E.
 $$
 
-Then
+When the design has full column rank,
 
 $$
 \widehat{\Theta}_{\mathrm{LS}}
 =
-\left(\Phi^\top\Phi\right)^{-1}
-\Phi^{\top}Y,
+\left(\Phi^\top\Phi\right)^{-1}\Phi^\top Y.
 $$
 
-provided the inverse exists. In numerical work, QR or SVD should be preferred
-to explicitly forming the inverse.
+Least squares is a PEM special case: use a linear predictor, a quadratic loss,
+and no additional prefilter. Its estimate can nevertheless be biased when the
+regressor is correlated with the equation error. Persistent excitation gives
+information about the parameters, but it does not by itself remove
+regressor--noise correlation.
 
-The least-squares estimate is a PEM special case: use a linear regression
-structure, no prefilter, and a quadratic loss. Its large-sample behavior
-depends on excitation and on the relation between the regressors and the
-equation-error sequence. In particular, colored or correlated equation-error
-noise can make ordinary least squares biased.
+### Section 7.4 — Statistical estimation and maximum likelihood
 
-### Section 7.4 — Statistical framework and maximum likelihood
+A statistical model specifies both the predictor and a probability law for
+the resulting errors. The likelihood of the observed record is written as
 
-The statistical framework treats the observations as realizations of random
-variables. A complete probabilistic model specifies both the predictor and a
-probability density for the prediction errors.
+$$
+f_y\left(y^N;\theta\right),
+$$
 
-The maximum-likelihood estimate is
+and the maximum-likelihood estimate is defined by Eq. (7.70):
 
 $$
 \widehat{\theta}_{\mathrm{ML}}
 =
+\underset{\theta\in D_{\mathcal{M}}}{\operatorname{arg\,max}}
+\;f_y\left(y^N;\theta\right).
+$$
+
+The observed record $`y^N`$ is held fixed while the likelihood is maximized
+over $`\theta`$. The prior density $`g(\theta)`$ does not appear in Eq. (7.70);
+including it changes the estimator from maximum likelihood (ML) to
+maximum a posteriori (MAP).
+
+The simple Gaussian example associated with Eq. (7.71) assumes independent
+observations with a common unknown mean $`\theta_0`$ and known variances
+$`\lambda_t`$:
+
+$$
+y(t)\sim\mathcal{N}\left(\theta_0,\lambda_t\right),
+\qquad t=1,\ldots,N.
+$$
+
+For comparison, the corresponding MAP form is
+
+$$
+\widehat{\theta}_{\mathrm{MAP}}
+=
 \underset{\theta}{\operatorname{arg\,max}}
-\;
-f_y\left(\theta;y^N\right),
+\;f_y\left(y^N;\theta\right)g(\theta).
 $$
 
-where $f_y$ is the likelihood of the observed data. Equivalently, it minimizes
-the negative log likelihood.
-
-If the prediction errors are conditionally independent with density
-$f_e(\varepsilon,t;\theta)$, the criterion can be written as
+Equivalently, one minimizes the negative log likelihood. Under a conditional
+independence description with error density $`f_e`$,
 
 $$
-V_N(\theta)
+V_N^{\mathrm{ML}}(\theta)
 =
 -\frac{1}{N}
 \sum_{t=1}^{N}
-\log
-f_e\left(\varepsilon(t,\theta),t;\theta\right).
+\log f_e\left(\varepsilon(t,\theta),t;\theta\right).
 $$
 
-For Gaussian errors with covariance $\Lambda$, the negative log likelihood
-contains the quadratic term
+For Gaussian errors with covariance $`\Lambda_t`$, the terms depending on the
+error have the form
 
 $$
 \frac{1}{2}
-\varepsilon^\top
-\Lambda^{-1}
-\varepsilon
+\log\det\Lambda_t
++
+\frac{1}{2}
+\varepsilon^\top(t,\theta)
+\Lambda_t^{-1}
+\varepsilon(t,\theta).
 $$
 
-and, when $\Lambda$ is estimated, a $\log\det\Lambda$ term. Thus a quadratic
-PEM criterion is also a maximum-likelihood criterion under the corresponding
-Gaussian assumptions.
+Least squares and maximum likelihood coincide only under the corresponding
+Gaussian and covariance assumptions, with the same predictor, initial-state
+treatment, and data record. Maximum likelihood also provides the setting for
+Fisher information, the Cramér--Rao bound, and asymptotic uncertainty
+approximations. A maximum-a-posteriori estimate adds a prior density, while
+regularization adds an explicit penalty or constraint.
 
-This section also introduces the Fisher information matrix, the
-Cramér--Rao inequality, the maximum-a-posteriori interpretation, information
-criteria such as AIC, and regularization. These ideas describe uncertainty,
-complexity penalties, and the statistical meaning of a fitted model; they do
-not remove the need for a meaningful model structure and informative data.
+### Section 7.5 — Correlation methods
 
-### Section 7.5 — Correlating prediction errors with past data
-
-An ideal prediction error should contain no predictable information left in the
-past data. A practical version tests this by requiring a correlation vector to
-be zero:
+At the correct parameter, a prediction error should contain no predictable
+component in the selected past data. A sample correlation vector is
 
 $$
+g_N(\theta)
+=
 \frac{1}{N}
 \sum_{t=1}^{N}
 \zeta(t,\theta)
-a\left(\varepsilon_F(t,\theta)\right)
-=
-0.
+a\left(\varepsilon_F(t,\theta)\right).
 $$
 
-The vector $\zeta(t,\theta)$ is constructed from past data, and $a(\cdot)$ is
-a chosen transformation, commonly the identity. If the equations are
-overdetermined, the residual of these correlation equations can itself be
-minimized.
+The population requirement is $`g_N(\theta)\to0`$ at the true parameter under
+the relevant assumptions. The vector $`\zeta`$ may contain delayed inputs,
+outputs, or reconstructed signals; $`a`$ is a chosen scalar or vector
+transformation. If there are more correlation equations than unknowns, an
+estimator can minimize a weighted norm such as
 
-Pseudolinear regression belongs to this family when the regression vector
-depends on the current parameter estimate.
+$$
+\widehat{\theta}
+=
+\underset{\theta\in D_{\mathcal{M}}}{\operatorname{arg\,min}}
+\;g_N^\top(\theta)Q g_N(\theta),
+\qquad
+Q\succeq0.
+$$
+
+Correlation equations are useful both as estimation conditions and as model
+diagnostics. A small residual can result from weak excitation or an
+overly-flexible weighting, so the equation set and its conditioning should be
+reported.
 
 ### Section 7.6 — Instrumental-variable methods
 
-For a linear regression with equation error correlated with the regressors,
-least squares may be biased. Instrumental-variable methods replace the
-regressor in the orthogonality condition by an instrument $\zeta(t)$.
-
-For a scalar output, the IV estimate is
+For a scalar linear regression with equation error $`v(t)`$, an instrument
+$`\zeta(t)`$ replaces the regressor in the orthogonality condition. One common
+finite-sample form is
 
 $$
 \widehat{\theta}_{\mathrm{IV}}
 =
 \left[
-\sum_{t=1}^{N}
-\zeta(t)\varphi^\top(t)
+\sum_{t=1}^{N}\zeta(t)\varphi^\top(t)
 \right]^{-1}
 \left[
-\sum_{t=1}^{N}
-\zeta(t)y(t)
-\right],
+\sum_{t=1}^{N}\zeta(t)y(t)
+\right].
 $$
 
-when the indicated inverse exists. Useful instruments satisfy two structural
-requirements. Instrument relevance requires the following cross-moment matrix
-to be nonsingular:
+An admissible instrument must satisfy two different requirements:
 
 $$
 \mathbb{E}\left[\zeta(t)\varphi^\top(t)\right]
+\text{ has full column rank},
 $$
 
-and
+$$
+\mathbb{E}\left[\zeta(t)v(t)\right]=0.
+$$
+
+The first is relevance: the instrument must contain information about the
+regressor. The second is exogeneity: the instrument must not contain the
+disturbance component that biases least squares. Past external inputs are
+common open-loop candidates. Closed-loop operation, feedback, and no-input
+records require a more careful instrument construction.
+
+### Section 7.7 — Frequency-domain estimation
+
+Chapter 6 uses Fourier-domain quantities for nonparametric analysis. Chapter 7
+also considers the case in which Fourier-domain input--output pairs are the
+data supplied to a parametric estimator. A linear frequency-domain model can
+be written as
 
 $$
-\mathbb{E}\left[\zeta(t)v_0(t)\right]
+Y_N(\omega_k)
 =
-0,
-$$
-
-where $v_0(t)$ is the true equation-error sequence. In open-loop operation,
-past input signals are common instrument candidates because they can be
-correlated with the regressors while remaining independent of the disturbance.
-Closed-loop and no-input situations require more careful instrument design.
-
-### Section 7.7 — Using frequency-domain data to fit linear models
-
-Sometimes the measured data are already represented by Fourier-domain pairs
-
-$$
-\left\{
-\left(Y(\omega_k),U(\omega_k)\right):
-k=1,\ldots,N
-\right\}.
-$$
-
-For a linear model,
-
-$$
-Y(\omega_k)
-=
-G\left(\mathrm{e}^{\mathrm{i}\omega_k},\theta\right)
-U(\omega_k)
+G\left(\mathrm{e}^{\mathrm{i}\omega_k},\theta\right)U_N(\omega_k)
 +
-H\left(\mathrm{e}^{\mathrm{i}\omega_k},\theta\right)
-E(\omega_k).
+H\left(\mathrm{e}^{\mathrm{i}\omega_k},\theta\right)E_N(\omega_k).
 $$
 
-When the noise model is fixed, a weighted frequency-domain fit has the form
+With a fixed noise weighting, a residual criterion has the form
 
 $$
-\widehat{\theta}
+V_N^{\mathrm{fd}}(\theta)
 =
-\underset{\theta}{\operatorname{arg\,min}}
-\sum_{k=1}^{N}
-\frac{
-\left\lvert
-Y(\omega_k)
--
-G\left(\mathrm{e}^{\mathrm{i}\omega_k},\theta\right)
-U(\omega_k)
-\right\rvert^2
-}{
-\left\lvert
-H\left(\mathrm{e}^{\mathrm{i}\omega_k},\theta\right)
-\right\rvert^2
-}.
+\frac{1}{N_\omega}
+\sum_{k=1}^{N_\omega}
+r_k^*(\theta)W_k r_k(\theta),
 $$
 
-If $H$ depends on $\theta$, the likelihood also contributes terms involving
-$\log\lvert H(\mathrm{e}^{\mathrm{i}\omega_k},\theta)\rvert$. The frequency
-domain is therefore not merely a plotting format: the assumed noise model and
-the weighting affect the estimate.
+where
 
-The frequency-domain approach is particularly useful when a frequency analyzer
-provides the primary data or when continuous-time transfer functions are to be
-fitted directly.
+$$
+r_k(\theta)
+=
+Y_N(\omega_k)
+-G\left(\mathrm{e}^{\mathrm{i}\omega_k},\theta\right)U_N(\omega_k).
+$$
+
+If the noise transfer function depends on $`\theta`$, the likelihood also
+contains model-dependent weighting and determinant or normalization terms. A
+frequency-domain fit is therefore defined by the frequency samples, the
+weights, the noise assumptions, and the treatment of unexcited frequencies;
+the plotted ETFE alone is not an estimator specification.
 
 ### Section 7.8 — Summary
 
-The estimation methods in this chapter are different ways of using the same
-basic objects:
+The methods in this chapter share the following pipeline:
 
-**data** → **predictor** → **prediction error** →
-**criterion or correlation equations** → **parameter estimate**.
+$$
+\text{data record}
+\longrightarrow
+\text{predictor}
+\longrightarrow
+\text{prediction error}
+\longrightarrow
+\text{criterion or orthogonality equations}
+\longrightarrow
+\text{parameter estimate}.
+$$
 
-PEM supplies the broad criterion-based framework. Least squares, maximum
-likelihood, correlation methods, instrumental variables, and
-frequency-domain fitting are specialized choices with different assumptions
-and data requirements.
+Their differences are assumptions and weighting choices, not unrelated model
+definitions:
 
-## Practical checklist
+| Method | Main construction | Main condition to check |
+|---|---|---|
+| PEM | Minimize a loss of filtered prediction errors | Predictor, loss, weighting, and initialization are fixed |
+| Least squares | Quadratic loss for a linear regression | Regressor rank and regressor--error correlation |
+| Maximum likelihood | Maximize a probability density for the record | Error distribution and covariance model are credible |
+| Correlation method | Make selected error--data correlations small | Instruments or past-data vectors are informative |
+| Instrumental variables | Use exogenous variables in orthogonality equations | Relevance and exogeneity hold simultaneously |
+| Frequency-domain fit | Fit Fourier-domain residuals with stated weights | Frequency grid, excitation, and noise weighting are documented |
 
-Before estimating parameters, record:
+## Practical estimation checklist
 
-- the exact model structure and parameter domain;
-- the definition of the predictor;
-- the data available at each prediction instant;
-- the loss function and any output weighting;
-- the prefilter, if one is used;
-- the treatment of initial conditions and missing samples;
-- the numerical solver and conditioning diagnostics;
-- the evaluation record that was not used for fitting.
+Before fitting parameters, record:
 
-Do not compare two estimates using different error definitions, different
-output scalings, or different data partitions without stating that difference.
+- the model structure, parameter domain, and prediction horizon;
+- the exact data record and the treatment of initial conditions;
+- the predictor and the samples used by each regressor;
+- the loss function, prefilter, output scaling, and weighting matrix;
+- the handling of missing observations and invalid measurements;
+- the numerical algorithm, stopping rule, and conditioning diagnostics;
+- the training, validation, and test partitions;
+- the uncertainty or sensitivity calculation used to qualify the estimate.
+
+Compare candidate models only after fixing the target, coordinate convention,
+criterion, scaling policy, and evaluation record. A lower training criterion
+does not by itself establish better prediction on a new record.
+
+## Application in this repository
+
+The [HYMN experiment folder](sensor-fusion-experiment/README.md) contains an
+application of the Chapter 7 estimation framework. It builds a finite-width
+input matrix from the upstream HYMN tables and keeps the raw dataset outside
+this repository. The experiment is an application of the chapter's estimation
+logic, not a replacement for the general theory.
 
 ## Related chapters
 
-- [Chapter 2 — Time-invariant linear systems](../02-time-invariant-linear-systems/)
-- [Chapter 3 — Simulation, prediction, and control](../03-simulation-prediction-control/)
-- [Chapter 4 — Models of linear time-invariant systems](../04-models-of-linear-time-invariant-systems/)
-- [Chapter 5 — Models for time-varying and nonlinear systems](../05-models-for-time-varying-and-nonlinear-systems/)
-- [Chapter 6 — Nonparametric time- and frequency-domain methods](../06-nonparametric-time-and-frequency-domain-methods/)
-- [Chapter 7 concept map](concept-map.md)
-- [Chapter 7 glossary](glossary.md)
-- [HYMN sensor-fusion scenario](sensor-fusion-scenario.md)
+- [Chapter 2 — Time-invariant linear systems](../02-time-invariant-linear-systems/README.md)
+- [Chapter 3 — Simulation, prediction, and control](../03-simulation-prediction-control/README.md)
+- [Chapter 4 — Models of linear time-invariant systems](../04-models-of-linear-time-invariant-systems/README.md)
+- [Chapter 5 — Models for time-varying and nonlinear systems](../05-models-for-time-varying-and-nonlinear-systems/README.md)
+- [Chapter 6 — Nonparametric time- and frequency-domain methods](../06-nonparametric-time-and-frequency-domain-methods/README.md)
 
 ## Reference
 
