@@ -21,7 +21,7 @@ Theory for the User*, 2nd edition, Prentice Hall, 1999.
 
 | Term | Meaning | Notation or equation | Chapter reference |
 |---|---|---|---|
-| Prediction-error method | Family of estimators that minimizes a criterion built from prediction errors. | $\widehat{\theta}_N=\operatorname{arg\,min}_{\theta}V_N(\theta,Z^N)$. | (7.10)–(7.12) |
+| Prediction-error method | Family of estimators that minimizes a criterion built from prediction errors. | $\widehat{\theta}_N=\arg\min_{\theta}V_N(\theta,Z^N)$. | (7.10)–(7.12) |
 | Prefilter | Stable filter applied to the prediction-error sequence before loss evaluation. | $\varepsilon_F(t,\theta)=L(q)\varepsilon(t,\theta)$. | (7.10) |
 | Loss function | Scalar function measuring the size or cost of one filtered error. | $\ell(\varepsilon_F)$. | (7.11) |
 | PEM criterion | Average loss over the data record. | $V_N=N^{-1}\sum_t\ell(\varepsilon_F(t,\theta))$. | (7.11) |
@@ -51,13 +51,13 @@ Theory for the User*, 2nd edition, Prentice Hall, 1999.
 |---|---|---|---|
 | Complete probabilistic model | Predictor together with a probability density for its prediction errors. | $\mathcal{M}(\theta):\widehat{y}(t\mid\theta), f_e(\cdot,t;\theta)$. | (7.81) |
 | Likelihood | Probability density of the observed data viewed as a function of the parameter. | $f_y(\theta;y^N)$. | (7.67)–(7.70) |
-| Maximum likelihood | Estimate that maximizes the likelihood of the observed data. | $\widehat{\theta}_{\mathrm{ML}}=\operatorname{arg\,max}_{\theta}f_y(\theta;y^N)$. | (7.70) |
+| Maximum likelihood | Estimate that maximizes the likelihood of the observed data. | $\widehat{\theta}_{\mathrm{ML}}=\arg\max_{\theta}f_y(\theta;y^N)$. | (7.70) |
 | Conditional maximum likelihood | Likelihood conditioned on fixed or estimated initial values. | Conditional version of the likelihood for a recursive predictor. | Section 7.4 |
 | Gaussian criterion | Negative Gaussian log likelihood containing a quadratic error and covariance terms. | $\frac{1}{2}\log\det\Lambda+\frac{1}{2}\varepsilon^\top\Lambda^{-1}\varepsilon$. | (7.87) |
 | Fisher information | Curvature or expected score information about the unknown parameter. | $\mathcal{I}(\theta)$. | (7.78)–(7.80) |
-| Cramér--Rao inequality | Lower bound on covariance for regular unbiased estimators. | $\operatorname{Cov}(\widehat{\theta})\succeq\mathcal{I}^{-1}(\theta)$. | (7.79)–(7.80) |
-| MAP estimate | Estimate maximizing likelihood multiplied by a prior density. | $\widehat{\theta}_{\mathrm{MAP}}=\operatorname{arg\,max}_{\theta}f_y(\theta;y^N)g(\theta)$. | (7.76)–(7.77) |
-| AIC | Information criterion that adds a parameter-count penalty to a fitted likelihood. | Fit term plus $\operatorname{dim}\theta/N$. | (7.105)–(7.106) |
+| Cramér--Rao inequality | Lower bound on covariance for regular unbiased estimators. | $\mathrm{Cov}(\widehat{\theta})\succeq\mathcal{I}^{-1}(\theta)$. | (7.79)–(7.80) |
+| MAP estimate | Estimate maximizing likelihood multiplied by a prior density. | $\widehat{\theta}_{\mathrm{MAP}}=\arg\max_{\theta}f_y(\theta;y^N)g(\theta)$. | (7.76)–(7.77) |
+| AIC | Information criterion that adds a parameter-count penalty to a fitted likelihood. | Fit term plus $\dim(\theta)/N$. | (7.105)–(7.106) |
 | Regularization | Penalty that discourages large or poorly determined parameter values. | $V_N(\theta)+\delta\lVert\theta-\theta^{*}\rVert^2$. | (7.107) |
 
 ## 5. Correlation and instrumental-variable methods
@@ -72,7 +72,7 @@ Theory for the User*, 2nd edition, Prentice Hall, 1999.
 | Instrument exogeneity | Instruments must be uncorrelated with the true equation error. | $\mathbb{E}[\zeta(t)v_0(t)]=0$. | (7.120) |
 | Instrumental-variable estimate | Estimate obtained from instrument--error orthogonality. | $\widehat{\theta}_{\mathrm{IV}}=[\sum_t\zeta(t)\varphi^\top(t)]^{-1}\sum_t\zeta(t)y(t)$. | (7.117)–(7.118) |
 | Model-dependent instrument | Instrument generated with a filter that depends on a candidate model. | $N(q)x(t,\theta)=M(q)u(t)$. | (7.123), (7.127) |
-| Extended IV | IV method using more instruments than parameters and a quadratic norm for the remaining correlation. | $\operatorname{arg\,min}_{\theta}\lVert f_N(\theta)\rVert_Q^2$. | (7.130)–(7.131) |
+| Extended IV | IV method using more instruments than parameters and a quadratic norm for the remaining correlation. | $\arg\min_{\theta}\lVert f_N(\theta)\rVert_Q^2$. | (7.130)–(7.131) |
 
 ## 6. Frequency-domain estimation
 
