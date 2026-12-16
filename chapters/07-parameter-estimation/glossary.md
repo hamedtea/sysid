@@ -51,7 +51,7 @@ Theory for the User*, 2nd edition, Prentice Hall, 1999.
 |---|---|---|---|
 | Complete probabilistic model | Predictor together with a probability density for its prediction errors. | $\mathcal{M}(\theta):\widehat{y}(t\mid\theta), f_e(\cdot,t;\theta)$. | (7.81) |
 | Likelihood | Probability density of the observed data viewed as a function of the parameter. | $f_y(\theta;y^N)$. | (7.67)–(7.70) |
-| Maximum likelihood | Estimate that maximizes the likelihood of the observed data. | $\widehat{\theta}_{\mathrm{ML}}=\arg\max_{\theta}f_y(\theta;y^N)$. | (7.70) |
+| Maximum likelihood | Estimate that maximizes the likelihood of the observed data. | `θ̂_MAP = arg max_θ f_y(θ; y^N) g(θ)`. | (7.70) |
 | Conditional maximum likelihood | Likelihood conditioned on fixed or estimated initial values. | Conditional version of the likelihood for a recursive predictor. | Section 7.4 |
 | Gaussian criterion | Negative Gaussian log likelihood containing a quadratic error and covariance terms. | $\frac{1}{2}\log\det\Lambda+\frac{1}{2}\varepsilon^\top\Lambda^{-1}\varepsilon$. | (7.87) |
 | Fisher information | Curvature or expected score information about the unknown parameter. | $\mathcal{I}(\theta)$. | (7.78)–(7.80) |
