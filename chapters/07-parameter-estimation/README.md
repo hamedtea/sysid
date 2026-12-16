@@ -124,7 +124,9 @@ A stable prefilter $L(q)$ and a loss function $\ell$ define the filtered error
 and finite-sample criterion:
 
 ~~~math
-\varepsilon_F(t,\theta) = L(q)\varepsilon(t,\theta),
+\varepsilon_F(t,\theta)
+=
+L(q)\varepsilon(t,\theta),
 ~~~
 
 ~~~math
@@ -140,7 +142,7 @@ The prediction-error estimate is
 ~~~math
 \widehat{\theta}_N
 =
-\underset{\theta\in D_{\mathcal{M}}}{\operatorname{arg\,min}}
+\underset{\theta\in D_{\mathcal{M}}}{\mathrm{arg\,min}}
 \;V_N(\theta,Z^N).
 ~~~
 
@@ -178,7 +180,7 @@ Q_N(\theta)
 ~~~
 
 The quadratic scalar criterion can equivalently be written using
-$\frac{1}{2}tr(Q_N\Lambda^{-1})$. A prefilter changes the
+$\frac{1}{2}\mathrm{tr}(Q_N\Lambda^{-1})$. A prefilter changes the
 frequency weighting of the error; it is therefore part of the estimator, not
 just a plotting operation.
 
@@ -262,7 +264,10 @@ f_y\left(y^N;\theta\right),
 and the maximum-likelihood estimate is defined by Eq. (7.70):
 
 ~~~math
-\widehat{\theta}_{\mathrm{ML}} = \arg\max_{\theta \in D_{\mathcal{M}}} \; f_y\left(y^N; \theta\right).
+\widehat{\theta}_{\mathrm{ML}}
+=
+\underset{\theta\in D_{\mathcal{M}}}{\mathrm{arg\,max}}
+\;f_y\left(y^N;\theta\right).
 ~~~
 
 The observed record $y^N$ is held fixed while the likelihood is maximized
@@ -282,7 +287,10 @@ y(t)\sim\mathcal{N}\left(\theta_0,\lambda_t\right),
 For comparison, the corresponding MAP form is
 
 ~~~math
-\widehat{\theta}_{\mathrm{MAP}}=\underset{\theta}{\operatorname{arg\,max}}\;f_y\left(y^N;\theta\right)g(\theta).
+\widehat{\theta}_{\mathrm{MAP}}
+=
+\underset{\theta}{\mathrm{arg\,max}}
+\;f_y\left(y^N;\theta\right)g(\theta).
 ~~~
 
 Equivalently, one minimizes the negative log likelihood. Under a conditional
@@ -339,7 +347,7 @@ estimator can minimize a weighted norm such as
 ~~~math
 \widehat{\theta}
 =
-\underset{\theta\in D_{\mathcal{M}}}{\operatorname{arg\,min}}
+\underset{\theta\in D_{\mathcal{M}}}{\mathrm{arg\,min}}
 \;g_N^\top(\theta)Q g_N(\theta),
 \qquad
 Q\succeq0.
@@ -357,7 +365,14 @@ $\zeta(t)$ replaces the regressor in the orthogonality condition. One common
 finite-sample form is
 
 ~~~math
-\widehat{\theta}_{\mathrm{IV}}=\left[\sum_{t=1}^{N}\zeta(t)\varphi^\top(t)\right]^{-1}\left[\sum_{t=1}^{N}\zeta(t)y(t)\right].
+\widehat{\theta}_{\mathrm{IV}}
+=
+\left[
+\sum_{t=1}^{N}\zeta(t)\varphi^\top(t)
+\right]^{-1}
+\left[
+\sum_{t=1}^{N}\zeta(t)y(t)
+\right].
 ~~~
 
 An admissible instrument must satisfy two different requirements:
