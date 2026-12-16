@@ -56,7 +56,7 @@ Theory for the User*, 2nd edition, Prentice Hall, 1999.
 | Gaussian criterion | Negative Gaussian log likelihood containing a quadratic error and covariance terms. | $\frac{1}{2}\log\det\Lambda+\frac{1}{2}\varepsilon^\top\Lambda^{-1}\varepsilon$. | (7.87) |
 | Fisher information | Curvature or expected score information about the unknown parameter. | $\mathcal{I}(\theta)$. | (7.78)–(7.80) |
 | Cramér--Rao inequality | Lower bound on covariance for regular unbiased estimators. | $\mathrm{Cov}(\widehat{\theta})\succeq\mathcal{I}^{-1}(\theta)$. | (7.79)–(7.80) |
-| MAP estimate | Estimate maximizing likelihood multiplied by a prior density. | $\widehat{\theta}_{\mathrm{MAP}}=\arg\max_{\theta}f_y(\theta;y^N)g(\theta)`$. | (7.76)–(7.77) |
+| MAP estimate | Estimate maximizing likelihood multiplied by a prior density. | $`\widehat{\theta}_{\mathrm{MAP}}=\arg\max_{\theta}f_y(\theta;y^N)g(\theta)`$. | (7.76)–(7.77) |
 | AIC | Information criterion that adds a parameter-count penalty to a fitted likelihood. | Fit term plus $\dim(\theta)/N$. | (7.105)–(7.106) |
 | Regularization | Penalty that discourages large or poorly determined parameter values. | $V_N(\theta)+\delta\lVert\theta-\theta^{*}\rVert^2$. | (7.107) |
 
