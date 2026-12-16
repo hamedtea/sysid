@@ -49,47 +49,47 @@ After studying this chapter, you should be able to:
 Let the model structure be a mapping from an admissible parameter domain to a
 set of candidate models:
 
-$$
+~~~math
 \mathcal{M}^{*}
 =
 \left\{
 \mathcal{M}(\theta):
 \theta\in D_{\mathcal{M}}
 \right\}.
-$$
+~~~
 
 The data record is denoted by
 
-$$
+~~~math
 Z^N=\{u(1),y(1),\ldots,u(N),y(N)\}.
-$$
+~~~
 
-For a one-step predictor, only data available before time $`t`$ may be used:
+For a one-step predictor, only data available before time $t$ may be used:
 
-$$
+~~~math
 \widehat{y}(t\mid\theta)
 =
 g\left(\theta,Z^{t-1}\right).
-$$
+~~~
 
 For a linear model, the predictor can be expressed with parameter-dependent
 filters:
 
-$$
+~~~math
 \widehat{y}(t\mid\theta)
 =
 W_y(q,\theta)y(t)
 +W_u(q,\theta)u(t),
-$$
+~~~
 
 where the filters are understood in their causal prediction form. The
 prediction error is
 
-$$
+~~~math
 \varepsilon(t,\theta)
 =
 y(t)-\widehat{y}(t\mid\theta).
-$$
+~~~
 
 The data record, predictor, and prediction horizon must be kept fixed when
 candidate parameter values are compared. Otherwise the reported criterion
@@ -101,11 +101,11 @@ values do not refer to the same estimation problem.
 
 An identification method is a rule that maps a data record to an estimate:
 
-$$
+~~~math
 \widehat{\theta}_N
 =
 \mathcal{E}_N(Z^N).
-$$
+~~~
 
 The model structure describes what can be represented; the estimation method
 describes how one member of that structure is selected. For example, ARX,
@@ -120,48 +120,48 @@ misleading result when the data do not excite its parameters.
 
 ### Section 7.2 — Prediction-error methods
 
-A stable prefilter $`L(q)`$ and a loss function $`\ell`$ define the filtered error
+A stable prefilter $L(q)$ and a loss function $\ell$ define the filtered error
 and finite-sample criterion:
 
-$$
+~~~math
 \varepsilon_F(t,\theta)
 =
 L(q)\varepsilon(t,\theta),
-$$
+~~~
 
-$$
+~~~math
 V_N(\theta,Z^N)
 =
 \frac{1}{N}
 \sum_{t=1}^{N}
 \ell\left(\varepsilon_F(t,\theta)\right).
-$$
+~~~
 
 The prediction-error estimate is
 
-$$
+~~~math
 \widehat{\theta}_N
 =
 \underset{\theta\in D_{\mathcal{M}}}{\operatorname{arg\,min}}
 \;V_N(\theta,Z^N).
-$$
+~~~
 
 For scalar output and quadratic loss,
 
-$$
+~~~math
 \ell(\varepsilon)=\frac{1}{2}\varepsilon^2.
-$$
+~~~
 
-For a $`p`$-dimensional output, a weighted quadratic loss is
+For a $p$-dimensional output, a weighted quadratic loss is
 
-$$
+~~~math
 \ell_t(\varepsilon)
 =
 \frac{1}{2}
 \varepsilon^\top\Lambda_t^{-1}\varepsilon,
 \qquad
 \Lambda_t\succ0.
-$$
+~~~
 
 The weighting matrix gives the output components a common criterion. It must
 be chosen from information available to the estimator and kept fixed when
@@ -171,16 +171,16 @@ change the definition of the target.
 
 For a vector error sequence, the unweighted sample second-moment matrix is
 
-$$
+~~~math
 Q_N(\theta)
 =
 \frac{1}{N}
 \sum_{t=1}^{N}
 \varepsilon(t,\theta)\varepsilon^\top(t,\theta).
-$$
+~~~
 
 The quadratic scalar criterion can equivalently be written using
-$`\frac{1}{2}\operatorname{tr}(Q_N\Lambda^{-1})`$. A prefilter changes the
+$\frac{1}{2}\operatorname{tr}(Q_N\Lambda^{-1})$. A prefilter changes the
 frequency weighting of the error; it is therefore part of the estimator, not
 just a plotting operation.
 
@@ -188,26 +188,26 @@ just a plotting operation.
 
 A linear regression is linear in the unknown parameter vector:
 
-$$
+~~~math
 \widehat{y}(t\mid\theta)
 =
 \varphi^\top(t)\theta+\mu(t),
-$$
+~~~
 
-where $`\varphi(t)`$ is known and $`\mu(t)`$ is a known offset. With
-$`\mu(t)=0`$, the quadratic criterion becomes
+where $\varphi(t)$ is known and $\mu(t)$ is a known offset. With
+$\mu(t)=0$, the quadratic criterion becomes
 
-$$
+~~~math
 V_N(\theta)
 =
 \frac{1}{N}
 \sum_{t=1}^{N}
 \left[y(t)-\varphi^\top(t)\theta\right]^2.
-$$
+~~~
 
 Define the normal-equation quantities
 
-$$
+~~~math
 R_N
 =
 \frac{1}{N}
@@ -219,32 +219,32 @@ f_N
 \frac{1}{N}
 \sum_{t=1}^{N}
 \varphi(t)y(t).
-$$
+~~~
 
-If $`R_N`$ is nonsingular, the least-squares solution is
+If $R_N$ is nonsingular, the least-squares solution is
 
-$$
+~~~math
 \widehat{\theta}_{\mathrm{LS}}=R_N^{-1}f_N.
-$$
+~~~
 
 The formula describes the solution; numerical code should normally use QR or
-SVD rather than explicitly forming $`R_N^{-1}`$. If the regression matrix is
+SVD rather than explicitly forming $R_N^{-1}$. If the regression matrix is
 rank deficient, the parameterization, excitation, or regularization must be
 reconsidered.
 
 For multiple outputs, write the data equation as
 
-$$
+~~~math
 Y=\Phi\Theta+E.
-$$
+~~~
 
 When the design has full column rank,
 
-$$
+~~~math
 \widehat{\Theta}_{\mathrm{LS}}
 =
 \left(\Phi^\top\Phi\right)^{-1}\Phi^\top Y.
-$$
+~~~
 
 Least squares is a PEM special case: use a linear predictor, a quadratic loss,
 and no additional prefilter. Its estimate can nevertheless be biased when the
@@ -257,57 +257,57 @@ regressor--noise correlation.
 A statistical model specifies both the predictor and a probability law for
 the resulting errors. The likelihood of the observed record is written as
 
-$$
+~~~math
 f_y\left(y^N;\theta\right),
-$$
+~~~
 
 and the maximum-likelihood estimate is defined by Eq. (7.70):
 
-$$
+~~~math
 \widehat{\theta}_{\mathrm{ML}}
 =
 \underset{\theta\in D_{\mathcal{M}}}{\operatorname{arg\,max}}
 \;f_y\left(y^N;\theta\right).
-$$
+~~~
 
-The observed record $`y^N`$ is held fixed while the likelihood is maximized
-over $`\theta`$. The prior density $`g(\theta)`$ does not appear in Eq. (7.70);
+The observed record $y^N$ is held fixed while the likelihood is maximized
+over $\theta$. The prior density $g(\theta)$ does not appear in Eq. (7.70);
 including it changes the estimator from maximum likelihood (ML) to
 maximum a posteriori (MAP).
 
 The simple Gaussian example associated with Eq. (7.71) assumes independent
-observations with a common unknown mean $`\theta_0`$ and known variances
-$`\lambda_t`$:
+observations with a common unknown mean $\theta_0$ and known variances
+$\lambda_t$:
 
-$$
+~~~math
 y(t)\sim\mathcal{N}\left(\theta_0,\lambda_t\right),
 \qquad t=1,\ldots,N.
-$$
+~~~
 
 For comparison, the corresponding MAP form is
 
-$$
+~~~math
 \widehat{\theta}_{\mathrm{MAP}}
 =
 \underset{\theta}{\operatorname{arg\,max}}
 \;f_y\left(y^N;\theta\right)g(\theta).
-$$
+~~~
 
 Equivalently, one minimizes the negative log likelihood. Under a conditional
-independence description with error density $`f_e`$,
+independence description with error density $f_e$,
 
-$$
+~~~math
 V_N^{\mathrm{ML}}(\theta)
 =
 -\frac{1}{N}
 \sum_{t=1}^{N}
 \log f_e\left(\varepsilon(t,\theta),t;\theta\right).
-$$
+~~~
 
-For Gaussian errors with covariance $`\Lambda_t`$, the terms depending on the
+For Gaussian errors with covariance $\Lambda_t$, the terms depending on the
 error have the form
 
-$$
+~~~math
 \frac{1}{2}
 \log\det\Lambda_t
 +
@@ -315,7 +315,7 @@ $$
 \varepsilon^\top(t,\theta)
 \Lambda_t^{-1}
 \varepsilon(t,\theta).
-$$
+~~~
 
 Least squares and maximum likelihood coincide only under the corresponding
 Gaussian and covariance assumptions, with the same predictor, initial-state
@@ -329,29 +329,29 @@ regularization adds an explicit penalty or constraint.
 At the correct parameter, a prediction error should contain no predictable
 component in the selected past data. A sample correlation vector is
 
-$$
+~~~math
 g_N(\theta)
 =
 \frac{1}{N}
 \sum_{t=1}^{N}
 \zeta(t,\theta)
 a\left(\varepsilon_F(t,\theta)\right).
-$$
+~~~
 
-The population requirement is $`g_N(\theta)\to0`$ at the true parameter under
-the relevant assumptions. The vector $`\zeta`$ may contain delayed inputs,
-outputs, or reconstructed signals; $`a`$ is a chosen scalar or vector
+The population requirement is $g_N(\theta)\to0$ at the true parameter under
+the relevant assumptions. The vector $\zeta$ may contain delayed inputs,
+outputs, or reconstructed signals; $a$ is a chosen scalar or vector
 transformation. If there are more correlation equations than unknowns, an
 estimator can minimize a weighted norm such as
 
-$$
+~~~math
 \widehat{\theta}
 =
 \underset{\theta\in D_{\mathcal{M}}}{\operatorname{arg\,min}}
 \;g_N^\top(\theta)Q g_N(\theta),
 \qquad
 Q\succeq0.
-$$
+~~~
 
 Correlation equations are useful both as estimation conditions and as model
 diagnostics. A small residual can result from weak excitation or an
@@ -360,11 +360,11 @@ reported.
 
 ### Section 7.6 — Instrumental-variable methods
 
-For a scalar linear regression with equation error $`v(t)`$, an instrument
-$`\zeta(t)`$ replaces the regressor in the orthogonality condition. One common
+For a scalar linear regression with equation error $v(t)$, an instrument
+$\zeta(t)$ replaces the regressor in the orthogonality condition. One common
 finite-sample form is
 
-$$
+~~~math
 \widehat{\theta}_{\mathrm{IV}}
 =
 \left[
@@ -373,18 +373,18 @@ $$
 \left[
 \sum_{t=1}^{N}\zeta(t)y(t)
 \right].
-$$
+~~~
 
 An admissible instrument must satisfy two different requirements:
 
-$$
+~~~math
 \mathbb{E}\left[\zeta(t)\varphi^\top(t)\right]
 \text{ has full column rank},
-$$
+~~~
 
-$$
+~~~math
 \mathbb{E}\left[\zeta(t)v(t)\right]=0.
-$$
+~~~
 
 The first is relevance: the instrument must contain information about the
 regressor. The second is exogeneity: the instrument must not contain the
@@ -399,34 +399,34 @@ also considers the case in which Fourier-domain input--output pairs are the
 data supplied to a parametric estimator. A linear frequency-domain model can
 be written as
 
-$$
+~~~math
 Y_N(\omega_k)
 =
 G\left(\mathrm{e}^{\mathrm{i}\omega_k},\theta\right)U_N(\omega_k)
 +
 H\left(\mathrm{e}^{\mathrm{i}\omega_k},\theta\right)E_N(\omega_k).
-$$
+~~~
 
 With a fixed noise weighting, a residual criterion has the form
 
-$$
+~~~math
 V_N^{\mathrm{fd}}(\theta)
 =
 \frac{1}{N_\omega}
 \sum_{k=1}^{N_\omega}
 r_k^*(\theta)W_k r_k(\theta),
-$$
+~~~
 
 where
 
-$$
+~~~math
 r_k(\theta)
 =
 Y_N(\omega_k)
 -G\left(\mathrm{e}^{\mathrm{i}\omega_k},\theta\right)U_N(\omega_k).
-$$
+~~~
 
-If the noise transfer function depends on $`\theta`$, the likelihood also
+If the noise transfer function depends on $\theta$, the likelihood also
 contains model-dependent weighting and determinant or normalization terms. A
 frequency-domain fit is therefore defined by the frequency samples, the
 weights, the noise assumptions, and the treatment of unexcited frequencies;
@@ -436,7 +436,7 @@ the plotted ETFE alone is not an estimator specification.
 
 The methods in this chapter share the following pipeline:
 
-$$
+~~~math
 \text{data record}
 \longrightarrow
 \text{predictor}
@@ -446,7 +446,7 @@ $$
 \text{criterion or orthogonality equations}
 \longrightarrow
 \text{parameter estimate}.
-$$
+~~~
 
 Their differences are assumptions and weighting choices, not unrelated model
 definitions:
