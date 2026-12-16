@@ -143,7 +143,7 @@ $$
 $$
 \widehat{y}(t\mid\theta)
 =
-\varphi^\mathsf{T}(t)\theta.
+\varphi^\top(t)\theta.
 $$
 
 $$
@@ -151,7 +151,7 @@ R_N
 =
 \frac{1}{N}
 \sum_{t=1}^{N}
-\varphi(t)\varphi^\mathsf{T}(t),
+\varphi(t)\varphi^\top(t),
 \qquad
 f_N
 =
@@ -173,8 +173,8 @@ Y=\Phi\Theta+E,
 \qquad
 \widehat{\Theta}_{\mathrm{LS}}
 =
-\left(\Phi^\mathsf{T}\Phi\right)^{-1}
-\Phi^\mathsf{T}Y.
+\left(\Phi^\top\Phi\right)^{-1}
+\Phi^\topY.
 $$
 
 ### Statistical and correlation branches
@@ -207,7 +207,7 @@ $$
 =
 \left[
 \sum_{t=1}^{N}
-\zeta(t)\varphi^\mathsf{T}(t)
+\zeta(t)\varphi^\top(t)
 \right]^{-1}
 \left[
 \sum_{t=1}^{N}
@@ -227,9 +227,9 @@ H\left(\mathrm{e}^{\mathrm{i}\omega_k},\theta\right)
 E(\omega_k).
 $$
 
-The branch is connected to Chapter 6 through the finite Fourier transform,
-the empirical transfer-function estimate, spectral weighting, and Parseval's
-relation.
+The branch is connected to [Chapter 6](../06-nonparametric-time-and-frequency-domain-methods/)
+through the finite Fourier transform, the empirical transfer-function
+estimate, spectral weighting, and Parseval's relation.
 
 ## Important distinction
 
@@ -237,6 +237,14 @@ The diagram shows several estimation methods, not several unrelated
 definitions of a model. They all start from a model structure and a predictor.
 What changes is the rule used to judge the prediction error and obtain the
 parameter estimate.
+
+## Related chapters
+
+- [Chapter 2 — Time-invariant linear systems](../02-time-invariant-linear-systems/)
+- [Chapter 3 — Simulation, prediction, and control](../03-simulation-prediction-control/)
+- [Chapter 4 — Models of linear time-invariant systems](../04-models-of-linear-time-invariant-systems/)
+- [Chapter 5 — Models for time-varying and nonlinear systems](../05-models-for-time-varying-and-nonlinear-systems/)
+- [Chapter 6 — Nonparametric time- and frequency-domain methods](../06-nonparametric-time-and-frequency-domain-methods/)
 
 ## Reference
 
